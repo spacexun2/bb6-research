@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
-\usepackage[letterpaper,hmargin=1in,vmargin=0.81in]{geometry}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.76in]{geometry}
 \usepackage[hidelinks]{hyperref}
 \input{glyphtounicode}
 \pdfgentounicode=1
@@ -200,7 +200,9 @@ and \eqref{eq:arc} to the factors yields
 This is the resultant argument familiar from integer Chebyshev
 problems on lemniscates \cite[Theorem 1.4]{prit05}.
 
-Next, let $n_\zeta$ be the number of roots, with multiplicity, in a
+We adapt the root count from disjoint short arcs in
+\cite[Section~5]{qiu-linear} to arcs of length on the order of $m^{-s}$.
+Let $n_\zeta$ be the number of roots, with multiplicity, in a
 fixed disk about $\zeta$. Choose all the disks disjoint.
 For any complex $\beta$, the fraction of the short arc on which
 $|y-\beta|<m^{-s}e^{-t}$ is at most $\min(1,C_\zeta e^{-t})$
@@ -270,7 +272,8 @@ gives divergence for $F_0$ and hence for $F_-$ and $F_+$.
 
 If $d_m\log m/m$ fails to tend to infinity, take a subsequence with
 finite limit $c$ and apply the lower bound, which is positive there.
-For the converse put
+For the converse, adapt the product construction of
+\cite[Section~6]{qiu-linear} by putting
 \[
  R_m=\left\lceil\frac{2m\log 2}{s\log m}\right\rceil,
  \qquad Q_m(Y)=\prod_{k=1}^{K_m}(1-Y^k)^{R_m},
@@ -564,13 +567,14 @@ and the interval in Theorem~\ref{thm:squares} may still have a gap between the a
 \section{Related work}
 
 Hajdu and Tijdeman classify the integer kernel of the line sums on a
-rectangle \cite{ht}. The argument here uses that classification at
-the minimum width and asks how the least $\ell^1$ mass depends on
-extra height. Pritsker's integer Chebyshev results use the same
-resultant mechanism on common lemniscate levels \cite{prit05,prit21}.
-For the weights considered here, the heights can vary among roots
-in one orbit, and the degree budget must account for both nearby
-zeros and shared exact factors.
+rectangle \cite{ht}. At minimum width we study how its least
+nonzero $\ell^1$ mass depends on height. For consecutive linear slopes,
+the exact rate is known at every finite scaled height
+\cite[Theorem~1]{qiu-linear}. A linear period visits every residue, so
+the peak depends only on the order of the root. Polynomial slopes
+can give different heights within an orbit. Pritsker's integer
+Chebyshev results apply resultants on common lemniscate levels
+\cite{prit05,prit21}.
 
 Bell, Borwein, and Richmond proved exponential lower bounds for
 unweighted products associated with quadratic polynomials
@@ -582,12 +586,10 @@ gives the exact interval for the degree-constrained minimum.
 \section{Reproducibility}
 
 The \href{https://github.com/spacexun2/bb6-research/tree/main/cards/006-polynomial-slopes}{code and reproduction instructions}
-include three checks. The witness script compares the fifth-order
-peaks with rational intervals and checks selected finite arrays by
-exact integer expansion. The period certificate checks every phase
-class left after the quadratic Gauss-sum estimate. A separate script
-checks the same classification by bracketing the unique critical
-point between consecutive zero phases.
+cover three checks. The scripts verify the fifth-order peak comparison
+and finite arrays, certify every phase class left by the Gauss-sum
+estimate, and independently recover the classification by bracketing
+critical points between consecutive zero phases.
 
 \paragraph{AI assistance.}
 Codex assisted with the derivation, computation, and preparation of
@@ -596,7 +598,7 @@ comparisons.
 
 \begin{thebibliography}{9}
 \small
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{0pt}
 \bibitem{ht}
 L. Hajdu and R. Tijdeman,
 \emph{Algebraic aspects of discrete tomography},
@@ -619,6 +621,12 @@ J. Anal. Math. 96 (2005), 151--190.
 I. E. Pritsker,
 \emph{Heights of polynomials over lemniscates},
 \href{https://arxiv.org/abs/2101.06708}{arXiv:2101.06708} (2021).
+
+\bibitem{qiu-linear}
+Xiang Qiu,
+\emph{Minimum-mass switching components at minimum width},
+research note, revision 1 (2026).
+\href{https://github.com/spacexun2/bb6-research/blob/5c9a8c6807c04a058df12175207cecfd84177aa9/cards/005-switching-components/note.pdf}{Archived manuscript}.
 
 \bibitem{ng}
 D. Niedbala Giraudin,
