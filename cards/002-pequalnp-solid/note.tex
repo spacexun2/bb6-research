@@ -1,0 +1,226 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=.92in]{geometry}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,calc}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={How Three Gates Were Saved in a 6 x 6 Table},pdfauthor={Xiang Qiu}}
+\newtheorem{theorem}{Theorem}
+\title{How Three Gates Were Saved in a $6\times6$ Table\\[3pt]
+\large A finite certificate for a monotone circuit}
+\author{Xiang Qiu}
+\date{29 November 2026\\Version 1.0.0}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+For the $6\times6$ table in pequalnp unit \texttt{L-meta-66650}, we give
+a 15-gate binary AND/OR circuit. Sharing two partial disjunctions saves
+three gates over the stated baseline. The submitted Lean 4
+certificate checks the legal wiring, the gate budget, and all 36
+inputs with exactly one active row and one active column. We show that
+15 gates are necessary within the fixed grouped-row architecture used
+by the construction. In the unrestricted architecture, the minimum
+lies between 11 and 15 gates.
+\end{abstract}
+
+\section{Model and source}
+
+Let $r_0,\ldots,r_5$ and $c_0,\ldots,c_5$ be Boolean inputs. For a pair
+$(i,j)$ with $0\leq i,j<6$, let $(e_i,e_j)$ denote the input that sets
+exactly $r_i$ and $c_j$ to one. A circuit represents a Boolean matrix
+$M$ if its output on $(e_i,e_j)$ equals $M_{ij}$ for every pair. We
+count AND and OR gates of fan-in at most two. Gate inputs must refer
+to original input wires or to earlier gates, and a wire may feed more
+than one later gate. Repeated operands are allowed. A one-input gate
+copies its input. An AND or OR with no inputs yields 1 or 0, respectively,
+and counts as a gate. Input wires do not count as gates.
+
+The table in \texttt{L-meta-66650} is encoded by bit $6i+j$ of the
+integer $16498078690$, with the least significant bit numbered zero.
+The left part of Table~\ref{tab:matrix} gives its 36 cells. The task
+page asks for at most 17 gates and reports an 18-gate construction based
+on grouping identical neighborhoods \cite{desk}. We reconstruct an
+18-gate instance of that baseline explicitly below.
+
+\begin{table}[htbp]
+\centering
+\begin{tabular}{c|rrrrrr@{\qquad}c}
+\toprule
+Row & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & Group \\
+\midrule
+$0$ & 0 & 1 & 0 & 0 & 0 & 1 & $0$ \\
+$1$ & 1 & 1 & 1 & 1 & 0 & 0 & $1$ \\
+$2$ & 1 & 1 & 0 & 1 & 0 & 0 & $2$ \\
+$3$ & 1 & 1 & 1 & 0 & 1 & 0 & $3$ \\
+$4$ & 1 & 1 & 1 & 0 & 1 & 0 & $3$ \\
+$5$ & 1 & 1 & 1 & 1 & 0 & 0 & $1$ \\
+\bottomrule
+\end{tabular}
+\caption{The table, with 21 entries equal to one. The four groups are
+the classes of identical rows, numbered in order of first occurrence.}
+\label{tab:matrix}
+\end{table}
+
+This is a singleton-generator specialization of the bipartite graph
+circuit framework of Pudl\'ak, R\"odl, and Savick\'y \cite[Sec.~3]{prs}.
+Row and column choices test membership in a fixed bipartite relation.
+Their model allows any row or column subset as a generator. Here only
+the individual input wires are free. Sharing disjunctions also arises
+in the study of Boolean OR
+operators \cite[Sec.~1]{js}. Their circuit measure there counts wires
+in a model with unrestricted fan-in. The gate counts in this note use
+the binary model above. The contribution is an explicit certificate
+and a restricted optimality argument for this table.
+
+\section{The baseline and the shared construction}
+
+The four row groups and their sets of accepted columns are
+\begin{align*}
+R_0=\{0\},   &\qquad S_0=\{1,5\},\\
+R_1=\{1,5\}, &\qquad S_1=\{0,1,2,3\},\\
+R_2=\{2\},   &\qquad S_2=\{0,1,3\},\\
+R_3=\{3,4\}, &\qquad S_3=\{0,1,2,4\}.
+\end{align*}
+Write $X_t=\bigvee_{i\in R_t}r_i$ and $Y_t=\bigvee_{j\in S_t}c_j$.
+Both circuits compute the same expression
+\begin{equation}\label{eq:rectangles}
+ F=\bigvee_{t=0}^3(X_t\land Y_t).
+\end{equation}
+On $(e_i,e_j)$ exactly one row selector $X_t$ is true, for the group
+containing $i$. Its corresponding $Y_t$ is true exactly when $j\in S_t$.
+In fact, distribution of AND over OR in \eqref{eq:rectangles} also
+shows that $F$ is the full edge function
+$\bigvee_{M_{ij}=1}(r_i\land c_j)$ on arbitrary Boolean inputs.
+
+For the baseline, build each $Y_t$ separately. This costs
+$1+3+2+3=9$ OR gates. The two nonsingleton row groups cost one OR each.
+Four AND gates form the rectangle terms, and three OR gates merge them.
+Figure~\ref{fig:baseline} shows an 18-gate circuit with these counts.
+
+\input{circuits.tex}
+\BaselineCircuit
+
+For the shared construction, compute
+\[
+  P=c_0\lor c_1,\qquad Q=P\lor c_2
+\]
+once. Then use
+\[
+  Y_0=c_1\lor c_5,\quad Y_1=Q\lor c_3,\quad
+  Y_2=P\lor c_3,\quad Y_3=Q\lor c_4.
+\]
+Sharing $P$ across three column selectors saves two gates. Sharing $Q$
+across two selectors saves one more. The column bank now has six OR
+gates and the other counts are unchanged, giving $6+2+4+3=15$.
+
+\SharedCircuit
+
+\section{Gate bounds}
+
+Call a circuit \emph{grouped-row} for this table if it has a row-only
+binary OR bank outputting the four $X_t$, a separate column-only
+binary OR bank outputting the four $Y_t$, one AND for each paired
+output, and a final binary OR network on the four AND outputs. Both
+banks may share internal wires. Bank outputs are the specified
+disjunctions as Boolean functions of their respective input banks.
+
+\begin{theorem}\label{thm:bounds}
+The minimum size among grouped-row circuits for this table is 15.
+For fan-in-at-most-two AND/OR circuits representing this table, with
+no grouped-row restriction, the minimum is at least 11 and at most 15.
+\end{theorem}
+
+\begin{proof}
+In a column-only OR bank each wire computes the disjunction on a
+support set. A gate takes the union of its two input supports, so
+both inputs to a gate computing a given support are subsets of it.
+The four distinct sets $S_t$ all have size at least two and therefore
+require four distinct output gates. If the bank has at most five
+gates, it has at most one other gate. No other designated output
+support is a proper subset of $S_2=\{0,1,3\}$. The first gate with
+support $S_2$ cannot take that same support as an input. Thus the bank
+needs its one extra gate to produce a two-element subset of $S_2$.
+Likewise, no other designated output support is a proper subset of
+$S_3=\{0,1,2,4\}$. The first gate with support $S_3$ can use only the
+two-element intermediate and singleton inputs. The union of two such
+available supports has size at most three, a contradiction. Hence at
+least six column gates are needed. The row bank needs two distinct
+OR outputs for $R_1$ and $R_3$. The four rectangle terms require four
+AND gates and their binary OR requires at least three OR gates. The
+15-gate construction attains this sum.
+
+For the unrestricted lower bound, consider any row $i$. There are
+a column $j$ and another row $i'$ with $M_{ij}=1$ and $M_{i'j}=0$,
+as may be checked from Table~\ref{tab:matrix}. If $r_i$ were absent
+from the output's ancestor subgraph, switching from $(e_i,e_j)$ to
+$(e_{i'},e_j)$ would only turn on an input of that subgraph, or leave
+its inputs unchanged. Monotonicity would prohibit the observed drop
+from one to zero. The analogous argument applies to each column:
+every column has a one and each row containing a one also has a zero.
+Thus all 12 inputs are ancestors of the output. If the ancestor
+subgraph has $g$ gates, its underlying undirected graph has $12+g$
+vertices and is connected. Its edges number at least $12+g-1$ and at
+most $2g$, by fan-in. Therefore $g\geq11$. The shared construction
+gives the unrestricted upper bound as well.
+\end{proof}
+
+\section{Machine verification and reproducibility}
+
+The Lean theorem \texttt{PEqualNP.Outside.L\_meta\_66650} gives a circuit
+witness for the exact posted proposition \cite{lean}. Its four clauses
+check AND/OR gate types and fan-in at most two, backward references from
+12 input wires, size at most 17, and equality with the target table for
+every pair in \texttt{Fin 6} by \texttt{Fin 6}. The witness has 15 gates.
+Lean discharges the gate-type and fan-in clause with \texttt{simp} and
+the other three clauses with \texttt{decide +kernel}. In the posted
+semantics, an invalid output reference always evaluates to zero, so
+agreement on any of the table's one entries also entails a valid output.
+An axiom audit of
+the theorem reported \texttt{propext} and \texttt{Quot.sound}. The lower bounds
+in Theorem~\ref{thm:bounds} use the written proof above.
+
+The reproduction files accompany this note \cite{archive}.
+Run \texttt{python verify.py} next to the supplied Lean file. The
+independent verifier checks the named inputs, backward references, and
+gate counts of both circuits. It compares them against the explicit
+matrix on the 36 promised inputs and against its edge function on all
+$2^{12}$ Boolean inputs. It also verifies the row and column witnesses
+used for the 11-gate lower bound. For Lean 4.36.0, use the project
+environment pinned by the commit in \cite{lean} and the instructions
+in the accompanying README.
+
+\paragraph{AI assistance.}
+OpenAI Codex was used for the circuit search, Lean implementation,
+manuscript preparation, and an independent agent review. The author is
+responsible for the content.
+
+\begin{thebibliography}{9}
+\bibitem{prs}
+P.~Pudl\'ak, V.~R\"odl, and P.~Savick\'y.
+Graph complexity. \emph{Acta Informatica}, 25:515--535, 1988.
+\url{https://doi.org/10.1007/BF00279952}.
+
+\bibitem{js}
+S.~Jukna and I.~Sergeev.
+Complexity of linear Boolean operators.
+\emph{Foundations and Trends in Theoretical Computer Science},
+9(1):1--123, 2013. \url{https://doi.org/10.1561/0400000063}.
+
+\bibitem{desk}
+pequalnp proof desk. Unit \texttt{L-meta-66650}, accessed 29 November 2026.
+\url{https://pequalnp.com/desk/row?gap=L-meta-66650}.
+
+\bibitem{lean}
+X.~Qiu. Lean certificate for \texttt{L-meta-66650}, 2026.
+\href{https://github.com/open-goat/pequalnp-proofs/pull/68210}{GitHub PR 68210}.
+\href{https://github.com/spacexun2/pequalnp-proofs/blob/2a52a999434980c0dbe83d5ffb562d9c0bace2df/lean/PEqualNP/Outside/L_meta_66650.lean}{Source at commit \texttt{2a52a99}}.
+
+\bibitem{archive}
+X.~Qiu. Reproduction materials for BB6 Research card 002, version 1.0.0.
+\url{https://github.com/spacexun2/bb6-research/releases/tag/002-v1.0.0}.
+\end{thebibliography}
+\end{document}

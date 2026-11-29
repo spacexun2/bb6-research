@@ -1,0 +1,88 @@
+\tikzset{
+  cardwire/.style={draw=black!64,line width=.55pt},
+  cardarrow/.style={cardwire,-{Stealth[length=2.0mm,width=1.35mm]}},
+  cardor/.style={draw=blue!48!black,fill=blue!4,rounded corners=1.7pt,
+    minimum width=12mm,minimum height=5.8mm,inner xsep=2.8pt,font=\small},
+  cardand/.style={cardor,draw=orange!55!black,fill=orange!8,minimum width=7.5mm},
+  cardshared/.style={cardor,draw=teal!70!black,fill=teal!12,line width=.8pt},
+  cardlabel/.style={font=\scriptsize,text=black!72},
+  cardheading/.style={font=\footnotesize\bfseries,text=black!76}
+}
+
+\newcommand{\CardJoin}{%
+  \node[cardand] (a0) at (7.10,6.05) {$\land$};
+  \node[cardand] (a1) at (7.10,4.30) {$\land$};
+  \node[cardand] (a3) at (7.10,2.55) {$\land$};
+  \node[cardand] (a2) at (7.10,.80) {$\land$};
+  \node[font=\small] (x0) at (7.10,6.82) {$r_0$};
+  \node[cardor] (x1) at (7.10,5.07) {$r_1\lor r_5$};
+  \node[cardor] (x3) at (7.10,3.32) {$r_3\lor r_4$};
+  \node[font=\small] (x2) at (7.10,1.57) {$r_2$};
+  \foreach \i in {0,1,2,3}{
+    \draw[cardarrow] (y\i.east) -- node[cardlabel,above,pos=.48] {$Y_{\i}$} (a\i.west);
+    \draw[cardarrow] (x\i.south) -- (a\i.north);
+  }
+  \node[cardor,minimum width=7.5mm] (m01) at (8.92,5.175) {$\lor$};
+  \node[cardor,minimum width=7.5mm] (m23) at (8.92,1.675) {$\lor$};
+  \node[cardor,minimum width=7.5mm] (out) at (10.30,3.425) {$\lor$};
+  \foreach \i/\target/\offset in {0/m01/1.4pt,1/m01/-1.4pt,3/m23/1.4pt,2/m23/-1.4pt}{
+    \draw[cardarrow] (a\i.east) -- ++(.40,0) |- ([yshift=\offset]\target.west);
+  }
+  \draw[cardarrow] (m01.east) -- ++(.30,0) |- ([yshift=1.4pt]out.west);
+  \draw[cardarrow] (m23.east) -- ++(.30,0) |- ([yshift=-1.4pt]out.west);
+  \draw[cardarrow] (out.east) -- (11.06,3.425) node[anchor=west,font=\small] {$F$};
+  \node[cardheading] at (2.98,7.54) {Column selectors};
+  \node[cardheading] at (7.10,7.54) {Row selection};
+  \node[cardheading] at (9.67,7.54) {Output OR};
+}
+
+\newcommand{\BaselineCircuit}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.14cm,y=.64cm]
+  \node[cardor] (y0) at (5.10,6.05) {$c_1\lor c_5$};
+  \node[cardor] (p1) at (1.18,4.30) {$c_0\lor c_1$};
+  \node[cardor] (q1) at (3.10,4.30) {$\lor\,c_2$};
+  \node[cardor] (y1) at (5.10,4.30) {$\lor\,c_3$};
+  \node[cardor] (p3) at (1.18,2.55) {$c_0\lor c_1$};
+  \node[cardor] (q3) at (3.10,2.55) {$\lor\,c_2$};
+  \node[cardor] (y3) at (5.10,2.55) {$\lor\,c_4$};
+  \node[cardor] (p2) at (1.18,.80) {$c_0\lor c_1$};
+  \node[cardor] (y2) at (5.10,.80) {$\lor\,c_3$};
+  \foreach \from/\to in {p1/q1,q1/y1,p3/q3,q3/y3,p2/y2}{
+    \draw[cardarrow] (\from.east) -- (\to.west);
+  }
+  \CardJoin
+\end{tikzpicture}
+\caption{The 18-gate baseline. Each box is one binary gate. An OR box
+labelled $\lor\,c_j$ combines its incoming wire with input $c_j$.
+Column-selector chains are separate, even when a partial result recurs.}
+\label{fig:baseline}
+\end{figure}}
+
+\newcommand{\SharedCircuit}{%
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[x=1.14cm,y=.64cm]
+  \node[cardor] (y0) at (5.10,6.05) {$c_1\lor c_5$};
+  \node[cardshared] (p) at (1.18,3.425) {$c_0\lor c_1$};
+  \node[cardshared] (q) at (3.10,3.425) {$\lor\,c_2$};
+  \node[cardor] (y1) at (5.10,4.30) {$\lor\,c_3$};
+  \node[cardor] (y3) at (5.10,2.55) {$\lor\,c_4$};
+  \node[cardor] (y2) at (5.10,.80) {$\lor\,c_3$};
+  \coordinate (pbranch) at (2.12,3.425);
+  \coordinate (qbranch) at (4.12,3.425);
+  \draw[cardarrow] (p.east) -- node[cardlabel,above,pos=.40] {$P$} (q.west);
+  \draw[cardarrow] (pbranch) |- (y2.west);
+  \draw[cardwire] (q.east) -- node[cardlabel,above,pos=.50] {$Q$} (qbranch);
+  \draw[cardarrow] (qbranch) |- (y1.west);
+  \draw[cardarrow] (qbranch) |- (y3.west);
+  \fill[teal!70!black] (pbranch) circle[radius=1.05pt];
+  \fill[teal!70!black] (qbranch) circle[radius=1.05pt];
+  \CardJoin
+\end{tikzpicture}
+\caption{The 15-gate circuit. The shared outputs $P$ and $Q$ feed
+several selectors. The row-selection and output gates are the same as
+in Figure~\ref{fig:baseline}.}
+\label{fig:shared}
+\end{figure}}
