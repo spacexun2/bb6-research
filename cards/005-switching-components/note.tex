@@ -1,0 +1,465 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\hypersetup{pdftitle={Minimum-mass switching components at minimum width},
+            pdfauthor={Xiang Qiu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\T}{\mathbb T}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\definecolor{curveblue}{HTML}{215C77}
+\definecolor{gridgray}{HTML}{DDE4E8}
+\title{Minimum-mass switching components at minimum width}
+\author{Xiang Qiu}
+\date{29 November 2026 \\ BB6 Research Note 005}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two integer-valued images can have the same line sums in $m$
+consecutive lattice directions. We fix their horizontal span at the
+minimum that permits such ambiguity and ask how the least nonzero
+$\ell^1$ difference depends on the available height. If the extra
+vertical span is asymptotic to $c\,m/\log m$ for $c>0$, the minimum
+mass is $\exp((\lambda_c+o(1))m)$, with an explicit piecewise linear
+rate $\lambda_c$ determined by roots of unity. The same formula
+covers $c=0$ when the extra span is $o(m/\log m)$. Subexponential mass
+is possible exactly when the extra span divided by $m/\log m$ tends
+to infinity. The upper bounds use explicit integer multipliers. The
+lower bounds count how many zeros any multiplier needs near each
+of several separated short arcs.
+\end{abstract}
+
+\section{Setting and result}
+
+Fix integers $m\ge 2$ and $d\ge 0$, and put $H_m=m(m-1)/2$. For an
+integer array $A$ supported on
+\[
+  \{0,\ldots,m\}\times\{0,\ldots,H_m+d\},
+\]
+the line sums in direction $(1,j)$ are the sums of $A(x,y)$ over
+$y-jx=b$, for every integer $b$. Call $A$ a switching component if
+it is nonzero and these sums vanish for all $0\le j<m$. Its mass is
+$\norm{A}_1=\sum_{x,y}\abs{A(x,y)}$. The positive and negative parts
+are two multisets with identical projections and $\norm{A}_1/2$
+points each, counted with multiplicity. A span is the maximum
+coordinate on the support minus the minimum in that coordinate.
+A box of horizontal span $m$ has $m+1$ columns. Write $L_m(d)$ for
+the minimum mass. Section~\ref{sec:reduction} verifies that $m$ is the
+minimum horizontal span and $H_m$ is the minimum vertical span
+when the horizontal span is $m$. The parameter $d$ is the extra
+vertical span beyond that minimum. All logarithms are natural.
+
+\begin{theorem}\label{thm:rate}
+Let $(d_m)$ be any sequence of nonnegative integers. Put
+$a_q=(\log 2)/q$, let $\varphi(q)$ denote Euler's totient function,
+and write $(u)_+=\max(u,0)$.
+\begin{enumerate}
+\item If $d_m\log m/m\to c<\infty$, then
+\begin{equation}\label{eq:rate}
+  \frac{\log L_m(d_m)}{m}\longrightarrow\lambda_c,\qquad
+  c=\sum_{q\ge 1}\varphi(q)(a_q-\lambda_c)_+ ,
+\end{equation}
+where the equation has a unique solution $\lambda_c\in(0,\log 2]$.
+\item The minimum mass satisfies $\log L_m(d_m)=o(m)$ if and only if
+$d_m\log m/m\to\infty$. In that case an explicit integer
+construction is available. In particular,
+$d_m=\lceil m/(\log m)^{1/3}\rceil=o(m)$ suffices.
+\end{enumerate}
+\end{theorem}
+
+In the first two regimes, $\lambda_c=\log 2-c$ for
+$0\le c\le(\log 2)/2$, and $\lambda_c=(3\log 2/2-c)/2$ for
+$(\log 2)/2\le c\le5(\log 2)/6$. Each breakpoint occurs when a new
+order of root of unity begins to contribute to the sum in
+\eqref{eq:rate}. Figure~\ref{fig:rate} shows the first seven segments.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=3.5cm,y=2.6cm,>=stealth]
+  \draw[gridgray] (0,.5) -- (2.5,.5);
+  \draw[gridgray] (0,1) -- (2.5,1);
+  \draw[gridgray] (.5,0) -- (.5,.5);
+  \draw[gridgray] ({5/6},0) -- ({5/6},{1/3});
+  \draw[->] (0,0) -- (2.57,0) node[right] {$c/\log 2$};
+  \draw[->] (0,0) -- (0,1.15) node[above] {$\lambda_c/\log 2$};
+  \node[below left,inner sep=2pt] at (0,0) {$0$};
+  \foreach \p/\lab in {{1/2}/{$1/2$},1/{$1$}} {
+    \draw (-.025,\p) -- (.025,\p);
+    \node[left,inner sep=4pt] at (0,\p) {\lab};
+  }
+  \foreach \p/\lab in {{1/2}/{$1/2$},{5/6}/{$5/6$},2/{$2$}} {
+    \draw (\p,-.035) -- (\p,.035);
+    \node[below,inner sep=4pt] at (\p,0) {\lab};
+  }
+  \draw[curveblue,very thick]
+    (0,1) -- ({1/2},{1/2}) -- ({5/6},{1/3}) -- ({7/6},{1/4}) --
+    ({22/15},{1/5}) -- ({9/5},{1/6}) -- ({73/35},{1/7}) --
+    ({337/140},{1/8});
+  \foreach \xx/\yy in {{1/2}/{1/2},{5/6}/{1/3},{7/6}/{1/4},
+                        {22/15}/{1/5},{9/5}/{1/6},{73/35}/{1/7}}
+    \fill[curveblue] (\xx,\yy) circle[radius=1.5pt];
+\end{tikzpicture}
+\caption{The initial part of the exact rate curve in \eqref{eq:rate}.
+Both axes are in units of $\log 2$. The line is piecewise linear.}
+\label{fig:rate}
+\end{figure}
+
+\paragraph{Relation to previous work.}
+Hajdu and Tijdeman described the integer kernel of line-sum
+operators on rectangles in terms of switching polynomials
+\cite[Theorem~1]{ht}. Ghiglione considered minimizing the
+coefficient mass of integer polynomial multiples
+\cite[\S3.5, (3.29)]{ghiglione}. For the same consecutive directions
+up to an integer shear, her counting argument gives multiset
+witnesses of mass $O(m^4)$ in boxes of horizontal span $O(m^2)$
+\cite[\S3.7, Theorem~3.7.4]{ghiglione}. Lester and
+S{\o}rensen discuss the sorted-projection formulation and the
+consecutive directions in Holub's question \cite[\S\S\,1.1 and 7]{ls}.
+In our coordinates, $y-jx$ is the dot product of $(y,-x)$ with $(1,j)$.
+Their Theorem~1.3 bounds the size of confusable pairs for every
+planar direction list with unrestricted support.
+Theorem~\ref{thm:rate} determines the optimal growth rate when
+the horizontal span is held at $m$.
+Analytically, the problem is an integer polynomial extremum with a
+weight that varies with $m$. Related problems include weighted integer
+Chebyshev polynomials on a fixed set \cite[\S2]{pritsker} and
+weighted residual polynomials on a fixed circular arc
+\cite[Theorem~4.1]{ceirz}.
+
+\section{Polynomial formulation}\label{sec:reduction}
+
+Associate $A$ with $\sum_{x,y}A(x,y)X^xY^y$ and use the notation
+$\norm{\cdot}_1$ also for coefficient mass. Substitution of
+$X=Y^{-j}$ gives a Laurent polynomial whose coefficient at $Y^b$
+is the line sum over $y-jx=b$. Vanishing is equivalent to
+divisibility by $1-XY^j$ in $\Q(Y)[X]$. The divisor is primitive in
+$\Z[Y][X]$, so Gauss's lemma gives divisibility in $\Z[X,Y]$.
+The factors for the different directions are pairwise
+nonassociate irreducibles, giving divisibility by their product
+\[
+  P_m(X,Y)=\prod_{j=0}^{m-1}(1-XY^j).
+\]
+This is the specialization of the switching-polynomial description
+in \cite[Theorem~1 and the lemma in \S4]{ht}. Conversely, every
+multiple has zero line sums by the same substitutions.
+
+Translate the support so the minimum coordinate in each direction
+is zero. Degrees in each variable add under multiplication.
+Since $\deg_X P_m=m$, a smaller horizontal span is impossible,
+and at span $m$ the quotient lies in $\Z[Y]$. Since
+$\deg_Y P_m=H_m$, the allowed extra span is exactly the quotient's
+degree budget. The constant quotient $1$ attains both minimum spans.
+Thus
+\begin{equation}\label{eq:L}
+  L_m(d)=\min_{\substack{0\ne Q\in\Z[Y]\\\deg Q\le d}}
+          \norm{P_mQ}_1.
+\end{equation}
+The objective takes positive integer values, and $Q=1$ is feasible.
+At each fixed $X$-degree the terms of $P_m$ all have the same sign,
+so $\norm{P_m}_1=2^m$ \cite[Lemma~3.7.1]{ghiglione}.
+In particular $L_m(0)=2^m$.
+
+Put $\T=\{z\in\mathbb C:\abs z=1\}$ and
+$w_m(y)=\max_{x\in\T}\abs{P_m(x,y)}$. For $D=\deg Q$, the
+coefficient triangle inequality and the coefficient formula on
+$\T^2$ give
+\begin{equation}\label{eq:norms}
+  \norm{w_m Q}_{\infty,\T}\ \le\ \norm{P_mQ}_1\
+  \le\ (m+1)(H_m+D+1)\norm{w_m Q}_{\infty,\T}.
+\end{equation}
+For the right inequality, each coefficient is a Fourier coefficient
+of $P_mQ$ and is thus bounded by its supremum on $\T^2$. Both
+constructions below have $D=O(m)$, so this factor contributes
+only $O(\log m)$ to the logarithm of the upper bound.
+
+\section{The weight near and away from roots of unity}
+\label{sec:weight}
+
+For a primitive $q$th root $\zeta$, the identity
+$\prod_{j=0}^{q-1}(1-u\zeta^j)=1-u^q$ follows from the factorization
+of $z^q-1$. Its absolute-value form is the rational-angle identity
+for the shifted Sudler product
+\cite[p.~5054, identity preceding (2.6)]{ab}. A full block achieves
+modulus $2$, so its peak contributes $a_q$ per factor. We use the
+following estimates on neighborhoods of these roots.
+
+\begin{lemma}\label{lem:weight}
+For fixed $q$ and each primitive $q$th root $\zeta$, the following
+estimates hold.
+\begin{align}
+  m^{-1}\log w_m(y)&\le a_q+O_q(\abs{y-\zeta}+m^{-1}),
+    && y\in\T, \label{eq:nearup}\\
+  m^{-1}\log w_m(\zeta e^{it})&\ge a_q-\eta,
+    && \abs{t}\le\sigma/m . \label{eq:neardown}
+\end{align}
+In \eqref{eq:neardown}, any $\eta>0$ is allowed, with
+$\sigma>0$ depending only on $q,\eta$, for sufficiently large $m$.
+Also, for any $\eta>0$ there is a fixed $K$ such that for all large $m$,
+\begin{equation}\label{eq:away}
+ \min_{1\le k\le K}\abs{1-y^k}\ge\frac{\log m}{m}
+ \quad\Longrightarrow\quad m^{-1}\log w_m(y)\le\eta .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For \eqref{eq:nearup}, partition the product into full blocks of
+length $q$ and a remainder. In block $b$, set $u=xy^{bq}$.
+Replacing $y^j$ by $\zeta^j$ for the $j$th factor of that block
+changes the product by at most
+$2^{q-1}\sum_{j<q}j\abs{y-\zeta}$. This follows by telescoping
+factor replacements and using $\abs{1-uz}\le 2$ for $u,z\in\T$.
+The product at $\zeta$ has modulus at most~$2$, and the remainder
+has modulus at most $2^q$. This proves \eqref{eq:nearup}.
+
+For \eqref{eq:neardown}, fix $x$ with $x^q=-1$. At $y=\zeta$,
+every full block has modulus $2$. All of its factors have modulus
+at least $s_q=2\sin(\pi/(2q))>0$. This also bounds each factor in
+the remainder from below, so
+$\log\abs{P_m(x,\zeta)}=ma_q+O_q(1)$.
+For $\abs t\le\sigma/m$, any one factor changes by at most $\sigma$.
+If $\sigma<s_q/2$, the decrease in the logarithm of the modulus per
+factor is at most $2\sigma/s_q$. First choose $\sigma$ to make
+this less than $\eta/2$, then absorb the $O_q(1)$ term by taking
+$m$ large.
+
+To prove \eqref{eq:away}, fix $0<\rho<1$. For $z\in\T$,
+$\abs{1-\rho z}^2=(1-\rho)^2+\rho\abs{1-z}^2$, giving
+\[
+ \log\abs{1-z}
+ \le -\tfrac12\log\rho
+     -\sum_{k\ge1}\frac{\rho^k}{k}\operatorname{Re}(z^k).
+\]
+The inequality allows $-\infty$ on the left. Substitute $z=xy^j$,
+sum over $0\le j<m$, and divide by $m$. For $k\le K$ use
+$\abs{\sum_{j=0}^{m-1}y^{jk}}\le2/\abs{1-y^k}$ under the
+hypothesis of \eqref{eq:away}. For $k>K$ use the bound $m$.
+The resulting upper bound is
+\[
+ -\tfrac12\log\rho+\sum_{k>K}\frac{\rho^k}{k}
+             +\frac{2}{\log m}\sum_{k\le K}\frac{\rho^k}{k}.
+\]
+Choose $\rho$ close to $1$, then fix $K$ large, then take $m$ large.
+The bound is uniform in $x$, and $K$ may be replaced by any
+larger fixed integer.
+\end{proof}
+
+\section{Upper bound at finite scaled height}\label{sec:upper}
+
+For $0<\alpha\le\log 2$ set
+$b_q=(a_q-\alpha)_+$ and $F(\alpha)=\sum_q\varphi(q)b_q$.
+If $\Phi_q$ is the $q$th cyclotomic polynomial, use the multiplier
+\begin{equation}\label{eq:cyclo}
+ Q_{m,\alpha}(Y)
+   =\prod_{q:\,b_q>0}\Phi_q(Y)^{\lceil b_q m/\log m\rceil}.
+\end{equation}
+This has degree $F(\alpha)m/\log m+O_\alpha(1)$.
+Only finitely many $q$ are active and their factors are bounded
+on $\T$, so $\log\abs{Q_{m,\alpha}(y)}\le O_\alpha(m/\log m)$
+uniformly. For $y$ within $O(\log m/m)$ of a primitive $q$th root
+$\zeta$, the factor $\Phi_q$ has modulus at most $O_q(\log m/m)$.
+Indeed it contains $Y-\zeta$, and the other fixed factors have
+modulus at most $2$. It follows that in this neighborhood
+\begin{equation}\label{eq:qup}
+  m^{-1}\log\abs{Q_{m,\alpha}(y)}\le -b_q+o(1).
+\end{equation}
+If $b_q=0$, the global bound proves the same inequality.
+
+Apply \eqref{eq:away} with $\eta=\alpha/2$ and $K$ large enough
+to include the active $q$. Off the set in \eqref{eq:away} some
+$k\le K$ satisfies $\abs{1-y^k}<\log m/m$. With $\zeta$ the
+nearest $k$th root, write $y=\zeta e^{it}$, where $\abs t\le\pi/k$.
+Then $\abs{1-y^k}\ge 2k\abs{t}/\pi$. Hence $y$ is within
+$O(\log m/m)$ of a primitive root of order $q\le K$.
+Equations~\eqref{eq:nearup} and \eqref{eq:qup} give
+$m^{-1}\log(w_m(y)\abs{Q_{m,\alpha}(y)})\le a_q-b_q+o(1)
+\le\alpha+o(1)$. On the set in \eqref{eq:away} the bound is
+$\alpha/2+o(1)$. All errors here are uniform on their respective
+sets because there are finitely many fixed orders. By \eqref{eq:norms},
+\begin{equation}\label{eq:uppermass}
+ \log\norm{P_m Q_{m,\alpha}}_1\le (\alpha+o(1))m .
+\end{equation}
+
+The function $F$ is locally a finite sum on $(0,\log 2]$, is
+continuous, and is strictly decreasing by the $q=1$ term.
+It takes the value zero at $\log 2$ and tends to infinity
+as $\alpha\downarrow0$, since $\sum_q\varphi(q)/q$ diverges
+already over primes. This gives the stated unique $\lambda_c$.
+For $c>0$, any fixed $\alpha>\lambda_c$ up to $\log 2$ has
+$F(\alpha)<c$, so \eqref{eq:cyclo} is within budget for
+sufficiently large $m$. Equation~\eqref{eq:uppermass} and
+$\alpha\downarrow\lambda_c$ give the upper limit. For $c=0$ use
+the bare product.
+
+\section{Lower bound from disjoint short arcs}\label{sec:lower}
+
+Consider finitely many distinct centers $\zeta\in\T$, each with
+an arc $I_\zeta=\{\zeta e^{it}:\abs{t}\le\sigma_\zeta/m\}$ for
+fixed $\sigma_\zeta>0$. Choose pairwise disjoint open disks of
+fixed positive radii about the centers. Write $\langle f\rangle_I$
+for the normalized average with respect to angle on an arc.
+For $0\ne Q\in\Z[Y]$ of degree $D$, let $n_\zeta$ count its
+zeros in the disk about $\zeta$, with multiplicity. We claim that
+uniformly in $Q$,
+\begin{equation}\label{eq:av}
+  \big\langle\log\abs Q\big\rangle_{I_\zeta}
+       \ge -n_\zeta\log m-O(D).
+\end{equation}
+
+The leading coefficient contributes a nonnegative logarithm.
+Each zero outside the fixed disk has distance bounded away from
+zero on the arc when $m$ is sufficiently large. For any complex
+number $\beta$ and $s\ge 0$, points of the arc with
+$\abs{y-\beta}<e^{-s}/m$ are pairwise at chordal distance at most
+$2e^{-s}/m$. On arcs shorter than a semicircle the corresponding
+angle differences are at most $\pi e^{-s}/m$. Thus the fraction
+of angles in that set is at most $\min(1,C_\zeta e^{-s})$.
+Integrating the fractions over $s\ge0$ bounds
+$\langle(-\log(m\abs{y-\beta}))_+\rangle_{I_\zeta}$ by a constant.
+In particular, a zero inside the disk contributes at least
+$-\log m-O(1)$ to the average. Sum these bounds over all zeros,
+using integrability at any isolated zero on the arc, to obtain
+\eqref{eq:av}.
+
+Now suppose $d_m\log m/m\to c<\infty$ and the lower limit of
+$m^{-1}\log L_m(d_m)$ is less than $\lambda_c$. Then for some
+$0<b<\lambda_c$ there are infinitely many $m$ with a feasible
+$Q$ satisfying $\log\norm{P_mQ}_1\le bm$. Fix
+$b<\alpha<\lambda_c$ and take as centers all primitive roots of
+orders with $a_q>\alpha$. Choose their arcs by \eqref{eq:neardown}
+with $\eta=\alpha-b$. By \eqref{eq:norms} and
+\eqref{eq:neardown}, each arc centered at a primitive $q$th root
+has $\log\abs{Q(y)}\le -(a_q-\alpha)m$ throughout.
+Equation~\eqref{eq:av} now forces
+$n_\zeta\log m\ge (a_q-\alpha)m-O(D)$ for each such center.
+Since the disks are disjoint, $\sum_\zeta n_\zeta\le D$. Hence
+\[
+ d_m\log m\ge D\log m\ge F(\alpha)m-O(D).
+\]
+The error is $o(m)$ because $D\le d_m=O(m/\log m)$.
+This contradicts $F(\alpha)>c$ and proves the lower limit.
+The strict choices of $\alpha$ in the two bounds also cover the
+breakpoints where $\lambda_c=a_q$.
+
+\section{Subexponential mass}\label{sec:subexp}
+
+If $d_m\log m/m$ fails to tend to infinity, it has a subsequence
+with a finite limit $c$. The preceding argument applies along
+that subsequence and gives a positive limit $\lambda_c$ there.
+
+For the converse, assume $d_m\log m/m\to\infty$ and set
+\begin{align}
+  R_m&=\left\lceil\frac{2m\log 2}{\log m}\right\rceil,\nonumber\\
+  K_m&=\max\left\{K\in\Z:\ 0\le K\le\lfloor(\log m)^{1/3}\rfloor,\
+                  \frac{R_mK(K+1)}2\le d_m\right\},\nonumber\\
+  Q_m(Y)&=\prod_{k=1}^{K_m}(1-Y^k)^{R_m}.
+  \label{eq:grow}
+\end{align}
+Every fixed $K$ eventually meets the constraints, so $K_m\to\infty$.
+The actual degree is $R_m K_m(K_m+1)/2=O(m/(\log m)^{1/3})$,
+and on $\T$ the logarithm of the multiplier's modulus is bounded
+above by $R_m K_m\log 2=o(m)$.
+
+If $\abs{1-y^k}\le m^{-1/2}$ for some $k\le K_m$, the corresponding
+factor in \eqref{eq:grow} has modulus at most
+$m^{-R_m/2}\le 2^{-m}$. This absorbs $w_m(y)\le 2^m$.
+All the other factors contribute at most $\exp(o(m))$.
+Otherwise $\abs{1-y^k}>m^{-1/2}$ for all $k\le K_m$. For any
+fixed $\eta>0$ and its cutoff $K$ in \eqref{eq:away}, eventually
+$K_m\ge K$ and $m^{-1/2}\ge\log m/m$. Thus on these points
+$w_m(y)\le\exp(\eta m)$ and the multiplier again contributes at
+most $\exp(o(m))$. Let $\eta\downarrow0$ and use
+\eqref{eq:norms}. This proves $\log\norm{P_mQ_m}_1=o(m)$ and
+completes Theorem~\ref{thm:rate}.
+
+\newpage
+\section*{Finite checks and provenance}
+
+The accompanying \texttt{check\_witnesses.py} uses integer
+coefficient arithmetic to verify line sums, spans, and masses of
+selected products. For \eqref{eq:cyclo} at
+$\alpha=(\log 2)/3$, it returns the following examples.
+Each row reports the mass of the constructed witness.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$m$ & Extra span used & Witness mass\\
+\midrule
+12 & 4 & 186\\
+24 & 5 & 5,556\\
+48 & 8 & 3,416,096\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script also verifies the bare product and examples of
+\eqref{eq:grow}. The exact minima for $2\le m\le6$ and $0\le d\le2$
+are enumerated by \texttt{verify\_small\_minima.py}.
+For the small witness $(1-Y)P_4$, the map
+$(x,y)\mapsto(y-x+1,4-x)$ sends its two signed supports to the
+six-point sets of Alpers and Larman \cite[example following
+Theorem~2.2]{al}.
+The asymptotic claims follow from the analytic proof.
+OpenAI Codex assisted with the literature search, proof development,
+writing, and computations. Separate AI assistants checked the proof,
+references, and finite computations.
+
+\begin{thebibliography}{9}
+\bibitem{ht}
+L.~Hajdu and R.~Tijdeman,
+\emph{Algebraic aspects of discrete tomography},
+J. Reine Angew. Math. \textbf{534} (2001), 119--128.
+\href{https://doi.org/10.1515/crll.2001.037}{doi:10.1515/crll.2001.037}.
+
+\bibitem{ghiglione}
+V.~Ghiglione,
+\emph{Switching Components in Discrete Tomography:
+Characterization, Constructions, and Number-Theoretical Aspects},
+Ph.D. thesis, Technical University of Munich, accepted 2019.
+\url{https://mediatum.ub.tum.de/doc/1453778/882647.pdf}.
+
+\bibitem{ls}
+C.~G.~Lester and R.~H.~S{\o}rensen,
+\emph{How many sorted projections determine any $n$ points in
+$\mathbb R^k$?},
+2026 preprint.
+\href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4}.
+
+\bibitem{pritsker}
+I.~E.~Pritsker,
+\emph{Small polynomials with integer coefficients},
+J. Anal. Math. \textbf{96} (2005), 151--190.
+\href{https://arxiv.org/abs/math/0101166}{arXiv:math/0101166}.
+
+\bibitem{ceirz}
+J.~S.~Christiansen, B.~Eichinger, O.~Rubin, and M.~Zinchenko,
+\emph{Weighted residual polynomials on a circular arc},
+2026 preprint.
+\href{https://arxiv.org/abs/2602.05428v1}{arXiv:2602.05428v1}.
+
+\bibitem{ab}
+C.~Aistleitner and B.~Borda,
+\emph{A conjecture of Zagier and the value distribution of
+quantum modular forms},
+J. Eur. Math. Soc. \textbf{27} (2025), 5043--5092.
+\href{https://doi.org/10.4171/JEMS/1468}{doi:10.4171/JEMS/1468}.
+
+\bibitem{al}
+A.~Alpers and D.~G.~Larman,
+\emph{The smallest sets of points not determined by their X-rays},
+Bull. Lond. Math. Soc. \textbf{47} (2015), 171--176.
+\href{https://doi.org/10.1112/blms/bdu111}{doi:10.1112/blms/bdu111}.
+\end{thebibliography}
+
+\end{document}
