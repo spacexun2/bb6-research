@@ -2,7 +2,7 @@
 
 **Xiang Qiu · 30 November 2026**
 
-[English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_next_peak.py) · [Independent peak check](crosscheck_next_peak.py)
+[English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_next_peak.py) · [Independent peak check](crosscheck_next_peak.py) · [Lean certificate for order 48](lean/Order48.lean)
 
 Fix the horizontal span at the smallest value that permits two integer multisets to have identical projections. This note asks how increasing the available height changes the least nonzero mass of the difference. For directions \((1,f(j))\) from a fixed integer polynomial of degree at least two, the note gives upper and lower bounds on the exponential rate, an exact small-budget regime, and a necessary and sufficient condition for subexponential mass. For square slopes, it proves that treating individual roots of unity independently underestimates the rate throughout a range of budgets.
 
@@ -28,6 +28,21 @@ The witness script checks the two fifth-order peak heights and verifies finite a
 The independent script checks 9,370 primitive numerators up to order 175. It brackets the unique maximum between each pair of consecutive zero phases. It independently certifies \(2.891129104679765<c_*<2.891129104770867\).
 
 To rebuild the PDF, run `pdflatex -halt-on-error note.tex` twice with a TeX Live installation that includes Latin Modern, AMS-LaTeX, booktabs, geometry, and hyperref.
+
+### Lean 4 check for order 48
+
+The Lean kernel checks the four signed-square classes and residue count totals, the rational comparisons for the bounding constants, the interval-product comparisons, and the lower witness for the winning class. It also proves the dyadic coverage argument under the midpoint splitting property.
+
+Section 6.2 supplies the written analysis that relates the integer comparisons to the real period product. Together they bound the three losing peaks above by \(0.326\) and the winning peak between \(0.36898\) and \(0.36899\). The all-order classification and the exact mass rate also use the Python certificates and the written proofs.
+
+Run from the directory containing this README with [elan](https://github.com/leanprover/elan) installed. The toolchain file pins Lean 4.34.0, and the certificate uses only the Lean standard library.
+
+~~~sh
+cd lean
+lean Order48.lean
+~~~
+
+The axiom audit printed by the file reports no dependencies for the finite arithmetic theorems and only `propext` and `Quot.sound` for the coverage lemmas.
 
 ## Closest prior results
 

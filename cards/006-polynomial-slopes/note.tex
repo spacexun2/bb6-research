@@ -552,6 +552,23 @@ upper threshold $\lambda$. A lower witness uses the reverse
 comparison with an upper bound for the exponential. This yields a
 finite certificate, with the deepest grid of width $2^{-19}$.
 
+\paragraph{Lean kernel check at order 48.}
+The \href{https://github.com/spacexun2/bb6-research/blob/main/cards/006-polynomial-slopes/lean/Order48.lean}{Lean certificate}
+checks the partition of the sixteen primitive numerators, their
+residue count totals, the
+rational constant comparisons, and the scaled integer bounds for
+the four representatives. In the upper bounds the threshold is
+$e^{48\cdot0.326}$ for $a=1,5,7$ and $e^{48\cdot0.36899}$ for
+$a=11$. The witness at $a=11$ and $t=894/1536$ uses a lower bound
+strictly greater than $e^{48\cdot0.36898}$.
+The Lean proof also shows that an accepted dyadic tree supplies
+a bounding cell for every phase whose interval membership splits
+at midpoints. For real $t\in[0,1]$ this follows by comparison with
+the midpoint at each split. The written sine, exponential, and
+Lipschitz estimates above turn the integer comparisons into bounds
+on the real period product. The other orders use the phase
+certificates and Gauss-sum bound described above.
+
 \paragraph{The twelfth-order peak in closed form.}
 At numerator $a=1$, the residues modulo 12 are $0,9$ with
 multiplicity two and $1,4$ with multiplicity four. Numerator $5$
