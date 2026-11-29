@@ -1,6 +1,6 @@
 # 005 · Minimum-mass switching components at minimum width
 
-Xiang Qiu · Research note · 29 November 2026
+Xiang Qiu · Research note · Revision 1 · 29 November 2026
 
 - [English research note (PDF)](note.pdf) · [LaTeX source](note.tex)
 - [Construction verifier](check_witnesses.py) · [Exact finite minima verifier](verify_small_minima.py)
@@ -17,7 +17,11 @@ The minimum mass is subexponential in $m$ exactly when $d_m\log m/m\to\infty$. T
 
 ## Relation to previous work
 
-Hajdu and Tijdeman give the integer switching-polynomial description. Ghiglione computes the mass of the bare product and gives a counting proof of polynomial-mass witnesses in wider boxes for the same directions up to a shear. Lester and Sørensen discuss the consecutive directions in Holub's sorted-projection question. The literature, public code, and formal libraries checked through 29 November 2026 did not yield the height-dependent rate at minimum horizontal span. [Switching polynomials](https://doi.org/10.1515/crll.2001.037) · [Ghiglione thesis, §3.7](https://mediatum.ub.tum.de/doc/1453778/882647.pdf) · [Sorted projections, §7](https://arxiv.org/html/2611.06470v4#S7)
+Hajdu and Tijdeman give the integer switching-polynomial description. Ghiglione computes the mass of the bare product and proves a wider-box result for the same directions up to a shear. Theorem 3.7.2 gives binary witnesses of mass $O(m^4\log^4 m)$ in a square of side $O(m^2\log^2 m)$. Lester and Sørensen discuss the consecutive directions in Holub's sorted-projection question. The literature, public code, and formal libraries checked through 29 November 2026 did not yield the height-dependent rate at minimum horizontal span. [Switching polynomials](https://doi.org/10.1515/crll.2001.037) · [Ghiglione thesis, Theorem 3.7.2](https://d-nb.info/118325928X/34/#page=77) · [Sorted projections, §7](https://arxiv.org/html/2611.06470v4#S7)
+
+## Revision history
+
+**Revision 1 · 29 November 2026.** The background comparison now uses Ghiglione's binary bound in Theorem 3.7.2. The first posted version relied on the multiset count preceding (3.37) to support an $O(m^4)$ comparison. Distributing total multiplicity $r$ over $2r$ sites gives $\binom{3r-1}{r}$ distinct multisets. The displayed $\binom{2r^2}{r}$ counts choices among labeled copies and can count a single multiset several times. This counting step is outside the proof of the minimum-width theorem. [Thesis, p. 66](https://d-nb.info/118325928X/34/#page=78) · [First posted version](https://github.com/spacexun2/bb6-research/tree/325d4869b555bd8af7f0a79c5d2d3783db65b876/cards/005-switching-components)
 
 ## Reproduce the computations
 
