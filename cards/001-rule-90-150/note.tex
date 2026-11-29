@@ -1,0 +1,248 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Maximum Transients in Rule 90 Rings with Two Rule 150 Sites},
+  pdfauthor={BB6 Research}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\tr}{tr}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Lbit}{\operatorname{lowbit}}
+\title{Maximum Transients in Rule 90 Rings\\with Two Rule 150 Sites}
+\author{BB6 Research}
+\date{29 November 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider a periodic binary cellular automaton in which all but two sites
+use Rule 90, and the two marked sites use Rule 150. For even ring length
+$n$ and shorter distance $d$ between the marks, the maximum transient
+is $\min\{\Lbit(d)-1,\Lbit(n)/2\}$, where $\Lbit(m)$ is the largest power
+of two dividing $m$. We derive the entire zero-primary kernel growth from
+a two-dimensional transfer matrix and explain how the even-ring result
+also follows from Cattell's cyclic parity theorem. For odd rings the
+transient is the zero order of an explicit polynomial. A final section
+gives a one-mark formula and records exact computational checks.
+\end{abstract}
+
+\section{Model and statements}
+
+Fix $n\geq 3$ and index the sites by $\mathbb Z/n\mathbb Z$, so the two
+neighbors of each site are distinct. For a set
+of marked sites with indicator $a_i$, synchronous updating on $\F^n$
+is given by the linear map $B$ with
+\[
+ (Bu)_i=u_{i-1}+a_i u_i+u_{i+1}.
+\]
+The maximum transient $\tau$ is the greatest, over all initial states,
+of the number of steps before first reaching a cycle. The stable image
+of $B$ is the set of cyclic states. Indeed, $B$ acts bijectively on its
+stable image, and every cyclic state has a preimage of arbitrary depth.
+Consequently $\tau$ is the least $t\geq 0$ for which
+$\rank B^t=\rank B^{t+1}$. Equivalently it is the length of the largest
+nilpotent Jordan block, or zero when $B$ is invertible.
+
+Write $v_x(P)$ for the order of a nonzero polynomial $P$ at zero and put
+$L(m)=\Lbit(m)=2^{v_2(m)}$ for positive integers $m$. Define $F_0=0$,
+$F_1=1$ and $F_{k+1}=xF_k+F_{k-1}$ over $\F$.
+
+\begin{theorem}\label{thm:two}
+For two marked sites, rotate so that they are $0$ and $d$ with
+$1\leq d\leq\lfloor n/2\rfloor$, and put $e=n-d$. The characteristic
+polynomial of $B$ is $xF_n+F_dF_e$. If $n$ is even, put
+$h=\min\{L(d)-1,L(n)/2\}$. Then for every integer $t\geq0$,
+\[
+ \dim_{\F}\ker B^t = 2\min(t,h),\qquad \tau=h .
+\]
+If $n$ is odd, put $h=v_x(xF_n+F_dF_e)$. Then for every integer $t\geq0$,
+\[
+ \dim_{\F}\ker B^t = \min(t,h),\qquad \tau=h .
+\]
+Thus for even $n$ the zero-primary part has two blocks of size $h$ if
+$h>0$, and for odd $n$ it has one block of size $h$.
+\end{theorem}
+
+\begin{corollary}\label{cor:distance}
+Fix $n\geq3$. The identity $\tau=L(d)-1$ holds for every allowed $d$ precisely when
+$n=6$ or $n$ is a power of two. The first even counterexample is
+$(n,d)=(10,4)$, with $\tau=1$ instead of $3$.
+\end{corollary}
+
+\section{Transfer calculation}
+
+For $t\geq1$, let $R_t=\F[x]/(x^t)$. Writing $u$ as a polynomial in $x$
+shows that the coefficient of $x^{t-1}$ identifies the solutions of
+$(xI+B)u=0$ in $R_t^n$ with $\ker B^t$ over $\F$. In fact, each lower
+coefficient is $B$ times the next coefficient and the constant term is
+killed by $B$. In the site index the same equations read
+\[
+ \binom{u_{i+1}}{u_i}
+ = T_{a_i}\binom{u_i}{u_{i-1}},\qquad
+ T_b=\begin{pmatrix}x+b&1\\1&0\end{pmatrix}.
+\]
+Set $M=T_{a_{n-1}}\cdots T_{a_0}$ and $w=(u_0,u_{n-1})^{\mathsf T}$.
+The pair $w$ determines a periodic solution exactly when $(M+I)w=0$.
+Therefore
+\begin{equation}\label{eq:kernel}
+ \dim_{\F}\ker B^t=\dim_{\F}\ker_{R_t}(M+I).
+\end{equation}
+The corresponding polynomial identity $\det(xI+B)=\tr M$ also follows
+from Cattell's cyclic continuant and transfer product
+\cite[Lemma 3.27 and Lemma 5.5]{cattell}. Their formulas give the same sum
+of the full open-chain polynomial and the polynomial of its interior.
+Each $T_b$ has determinant one, so $\det(M+I)=\tr M$ in characteristic two.
+
+Set
+\[
+ A=T_0,\qquad U=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ Q=UAU+A=\begin{pmatrix}1&0\\x+1&1\end{pmatrix}.
+\]
+Then $T_1=AU$, $U^2=I$, and $A^2=I+xA$. Induction gives
+$A^m=F_m A+F_{m-1}I$ for $m\geq1$. Squaring this identity and comparing
+its $A$ coefficient gives $F_{2m}=xF_m^2$. Since $F_m(0)=1$ for odd $m$,
+\begin{equation}\label{eq:orders}
+ v_x(F_m)=L(m)-1.
+\end{equation}
+This order also appears in Sutner's factorization for uniform additive
+automata \cite[eqs.~(2)--(3)]{sutner}.
+
+For the two marks the product is $M=A^e U A^d U$. Since
+$U A^d U=A^d+F_d Q$, multiplication on the left by the invertible
+$A^{-e}$ transforms $M+I$ into
+\begin{equation}\label{eq:closure}
+ N=F_d Q+A^{-e}(A^n+I).
+\end{equation}
+Also $\tr A=x$, $\tr Q=0$ and $\tr(AQ)=1$. Taking the trace of
+$M=A^n+F_d A^e Q$ gives $\det(M+I)=xF_n+F_d F_e$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:two}]
+For even $n$, write $n=2^s b$ with $b$ odd, and set $q=2^{s-1}$.
+Repeated squaring yields $A^{2^s}+I=x^q A^q$, so
+\[
+ A^n+I=x^q A^q\sum_{j=0}^{b-1} A^{j2^s}.
+\]
+Let $J=A(0)$. Because $J^2=I$ and $b$ is odd, the sum evaluates to $I$
+at $x=0$. Thus the second term of \eqref{eq:closure}, divided by $x^q$,
+is invertible at zero. The same holds for the first term divided by
+$x^p$, where $p=L(d)-1$, by \eqref{eq:orders} and $\det Q=1$.
+If $p\ne q$, the leading matrix at order $\min(p,q)$ is therefore
+invertible. Equality is possible only for $p=q=1$. In that case $d,e$
+are even and the leading matrix is $Q(0)+J$, whose determinant is one.
+In all cases $N=x^h V$ with $V$ invertible over every $R_t$. The kernel
+in \eqref{eq:kernel} has dimension $2\min(t,h)$, as required.
+
+\pagebreak[3]
+For odd $n$, $d$ and $e$ have opposite parity, so $M(0)$ is $J$ or $UJU$.
+In either case $M(0)+I$ has rank one. An entry of $M+I$ is therefore a unit
+in $R_t$. Pivoting on it makes the block equivalent to
+$\operatorname{diag}(1,\det(M+I))$ up to unit factors. This gives
+$\min(t,v_x(xF_n+F_dF_e))$ in \eqref{eq:kernel}. The determinant is
+nonzero and contains only odd powers, since the powers in $F_j$ have parity
+$j-1$ and $xF_n$ has leading term $x^n$. In particular its zero order is
+positive and odd. The claims about blocks follow because a nilpotent
+block of length $r$ contributes $\min(t,r)$ to the $t$-th kernel.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:distance}]
+For a power of two $n$, $L(d)\le d\le n/2$, so the distance term is
+strictly smaller. For $n\equiv 2\pmod 4$, the ring term is one. All
+distances for $n=6$ satisfy the formula, while $d=4$ defeats it for
+$n\geq10$. For $4\mid n$ with an odd factor greater than one, choose
+$d=L(n)\le n/2$. This gives $L(d)-1>L(n)/2$.
+
+For odd $n$, $\tau$ is positive, so odd $d$ already defeats the
+distance formula. If $4\mid d$, the product $F_dF_e$ has order at
+least three and $xF_n$ has order one, giving $\tau=1$. If $d\equiv2
+\pmod4$, the degree-one terms of $xF_n$ and $F_dF_e$ cancel,
+giving $\tau\geq3$ instead of $1$. Thus no allowed distance on an odd
+ring satisfies the distance formula.
+\end{proof}
+
+\paragraph{One marked site.}
+Here $M=A^nU$ and its trace is $(x+1)F_n$, using
+$\tr(AU)=x+1$ and $\tr U=0$. For odd $n$ it has no zero root. For even
+$n$, $M(0)+I=U+I$ has rank one, so the unit-pivot argument shows that
+$\tau=L(n)-1$ in this case as well.
+
+\section{Relation to prior work}
+
+The periodic characteristic polynomial and its factor forms are treated
+by Cattell \cite[pp.~51--56 and 86--87]{cattell} and by Nandi and Pal
+Chaudhuri \cite[\S3 and appendix]{nandi}. The same determinant for
+marked cycles follows from the loop-subset expansion of Sinha, Kaur and
+Zaslavsky \cite[Theorem~3.1]{sinha}. The use of the zero order of the
+minimal polynomial for the transient is standard
+\cite[\S3, p.~251]{sutner}.
+
+There is also a short route from Cattell's Theorem~3.28 to equal zero
+blocks for any even ring with an even number of marks. To see this,
+write $D=M+I=x^k W$ with $k$ the minimum entry order and
+$W(0)=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)\ne0$.
+Apply the parity theorem to the cyclic rule word and to the words with
+$0$, $1$, and a pair consisting of $0$ and $1$ appended, in the order
+giving the products $T_0M,T_1M,T_0T_1M$. After adding the traces of
+$I,T_0,T_1,T_0T_1$ respectively, the traces of $D,T_0D,T_1D,T_0T_1D$
+are squares multiplied by $1,x,x+1,x(x+1)$, respectively. When $k$
+is even, the coefficients at order $k$ in the second and fourth traces
+vanish, giving $c=b$ and $f=a+b$. When $k$ is odd the first and third
+give $f=a$ and $c=a+b$. In either case
+$\det W(0)=a^2+ab+b^2=1$ over $\F$. Thus \eqref{eq:kernel} gives two
+equal local exponents and $\tau=\tfrac12 v_x(\det D)$.
+For two marks, if $L(d)<L(n)$ then $L(e)=L(d)$ and the product term
+$F_dF_e$ has lower order. If $L(d)\geq L(n)$, both arc lowbits are at
+least $L(n)$ and one is strictly larger, so $xF_n$ has lower order.
+This recovers the even-ring formula from the earlier parity theorem
+and the explicit determinant. The note records these specializations
+and an alternative direct calculation of kernel growth. The literature
+checked for this note establishes the general tools and some small
+examples. Priority for the closed distance formula remains unresolved.
+
+\clearpage
+\section{Reproducibility}
+
+The accompanying Python script uses only the standard library and exact
+binary arithmetic. It checks 20,972 configurations through polynomial
+transfer products and an independent open-chain continuant for the
+characteristic polynomial. A separate calculation iterates bases of
+the images over $\F$ for 4,366 configurations. This covers every
+listed configuration for $3\leq n\leq128$ plus boundary distances at
+$n=255,256,257,384,510,512,513$. For the 32 configurations with
+$3\leq n\leq10$, it also evaluates all initial states using the literal
+site rule. The two-mark scan covers every shorter distance for
+$3\leq n\leq257$ and for powers of two up to $4096$, with boundary
+samples up to $8193$. For $(n,d)=(10,4)$ the rank history is
+$10,8,8$.
+
+\paragraph{AI assistance.}
+GPT via Codex assisted with exploration, algebraic derivation, literature
+search, computational checks and preparation of this note. The proofs,
+citations and reproduction files are supplied for independent inspection.
+
+\begin{thebibliography}{9}
+\bibitem{cattell}
+K.~M. Cattell, \emph{Characteristic Polynomials of One-Dimensional
+Linear Hybrid Cellular Automata}, PhD thesis, University of Victoria,
+1995. \href{https://dspace.library.uvic.ca/bitstream/handle/1828/9439/Cattell_KevinMichael_PhD_1995.pdf?isAllowed=y\&sequence=1}{University of Victoria digital copy}.
+
+\bibitem{nandi}
+S. Nandi and P. Pal Chaudhuri, Analysis of periodic and intermediate
+boundary 90/150 cellular automata, \emph{IEEE Trans. Comput.}
+45 (1996), 1--12. \href{https://doi.org/10.1109/12.481481}{doi:10.1109/12.481481}.
+\href{https://www.academia.edu/44047824/Analysis_of_periodic_and_intermediate_boundary_90_150_cellular_automata}{Full-text copy}.
+
+\bibitem{sinha}
+D. Sinha, B. Kaur and T. Zaslavsky, The characteristic polynomial of a
+graph containing loops, \emph{Discrete Appl. Math.} 300 (2021),
+97--106. \href{https://people.math.binghamton.edu/zaslav/Tpapers/cpgl.pdf}{Author manuscript}.
+
+\bibitem{sutner}
+K. Sutner, Decomposition of additive cellular automata,
+\emph{Complex Systems} 13 (2001), 245--270.
+\href{https://content.wolfram.com/sites/13/2018/02/13-3-4.pdf}{Journal PDF}.
+\end{thebibliography}
+\end{document}
