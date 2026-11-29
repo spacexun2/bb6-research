@@ -5,5 +5,5 @@ Research notes, proofs, and reproducible experiments from the BB6 hobby research
 | Project | Result | Public materials |
 | --- | --- | --- |
 | 001 · Rule 90/150 rings | Maximum transient lengths for one or two marked sites, with a distance formula for even rings | [Research note and reproduction files](cards/001-rule-90-150/) · [001-v1.1.0](https://github.com/spacexun2/bb6-research/releases/tag/001-v1.1.0) |
-| 003 · Instantaneous uniform mixing on the 21-cycle | Alternative valuation proof of the known no-mixing theorem | [Research note and exact verifiers](cards/003-c21-uniform-mixing/) |
+| 003 · Instantaneous uniform mixing on the 21-cycle | Alternative valuation proof of the known no-mixing theorem | [Research note and exact verifiers](cards/003-c21-uniform-mixing/) · [PDF](cards/003-c21-uniform-mixing/note.pdf) |
 | Busy Beaver BB(6) · Holdout #696 | Machine-checked right-boundary safety and progress results, with obstructions to several local proof strategies. The halting question remains open. | [Project repository](https://github.com/spacexun2/bb6-holdout-696) · [v1.3 companion note and evidence](https://github.com/spacexun2/bb6-holdout-696/releases/tag/v1.3) |

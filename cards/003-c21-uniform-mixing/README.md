@@ -2,6 +2,9 @@
 
 Xiang Qiu · Research note · 29 November 2026
 
+- [English short note (PDF)](note.pdf) · [LaTeX source](note.tex)
+- [Valuation verifier](c21_valuation_certificate.py) · [All-real-time verifier](c21_all_real_certificate.py) · [Spectral exponents](phase_basis.py)
+
 **Theorem.** Let $A$ be the adjacency matrix of the unweighted cycle $C_{21}$. For every real $t$, some entry of $e^{itA}$ has squared modulus different from $1/21$.
 
 An earlier proof in the trureturing Lean project establishes the same theorem for $e^{-itA}$, which is equivalent by replacing $t$ with $-t$. It uses an integer Laurent identity to exclude common roots of ten Laurent polynomials in $(\mathbb C^\times)^6$. This note gives an independently derived route using valuations, exact finite enumeration, and Gelfond–Schneider. The Lean proof covers the theorem and its rational-time restriction. The priority of the valuation route remains open. [8 October 2026 source commit](https://github.com/the-omega-institute/trureturing/commit/2a86a344c02d8d9e83f18c134795bda0a319d723) · [Lean proof and theorem statement, lines 895–935](https://github.com/the-omega-institute/trureturing/blob/687878cf845802aba2692eeb304cb960d1306431/D5/S3/Quantum/Dynamics/CycleUniformMixing/CycleTwentyOneNoUniformMixing.lean#L895-L935)
@@ -82,3 +85,7 @@ The first run should exclude all nonzero weights with $v_0=0$. The second should
 An independent AI reviewer checked the valuation extension and the final transcendence step, ran the all-real verifier under Python 3.12.10, and reproduced both enumerations with a separate spectrum calculation modulo the cyclotomic polynomial $\Phi_{21}$ and integer elimination. The reviewer also independently subtracted the full Laurent polynomials for each of the six witnesses. The review covered the valuation proof and its finite checks. Method priority remains unassessed by this review.
 
 This note and its verification scripts were prepared with AI assistance.
+
+## Build the PDF
+
+In this directory, run `pdflatex -halt-on-error note.tex` twice with a standard LaTeX installation.

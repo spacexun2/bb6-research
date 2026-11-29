@@ -1,0 +1,247 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\hypersetup{pdftitle={An Alternative Proof of No Instantaneous Uniform Mixing on the 21-Cycle},
+  pdfauthor={Xiang Qiu}}
+\newtheorem{theorem}{Theorem}
+\title{An Alternative Proof of No Instantaneous\\Uniform Mixing on the 21-Cycle}
+\author{Xiang Qiu}
+\date{29 November 2026\\BB6 Research Note 003}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The continuous-time quantum walk on the unweighted cycle $C_{21}$ has
+no instant of exact uniform mixing. This known theorem has a public Lean
+proof in the trureturing project. We give an alternative proof. If the
+mixing equations hold, two finite valuation checks force the spectral
+phases to be algebraic. One check reduces to six weights, each excluded
+by a Laurent polynomial difference with a unique lowest term.
+Gelfond--Schneider then excludes every nonzero real time. The finite
+checks are reproducible with Python and exact arithmetic.
+\end{abstract}
+
+\begin{theorem}\label{thm:mixing}
+Let $A$ be the adjacency matrix of the unweighted cycle $C_{21}$. For every
+$t\in\mathbb R$, some entry of $e^{itA}$ has squared modulus different from
+$1/21$.
+\end{theorem}
+
+The earlier Lean proof establishes the same theorem with $e^{-itA}$.
+The two conventions agree after replacing $t$ by $-t$. The Lean proof
+uses an integer Laurent identity to exclude common roots of ten
+polynomials in $(\mathbb C^\times)^6$ \cite[lines 895--935]{trureturing}.
+The present proof starts from the same spectral equations and uses the
+valuations of the actual exponential phases. We make no claim of
+priority for the theorem or for the valuation method.
+
+\section{Spectral equations}
+
+Let $\zeta=e^{2\pi i/21}$, $x=\zeta+\zeta^{-1}$,
+$\lambda_j=\zeta^j+\zeta^{-j}$ and $z_j=e^{it\lambda_j}$, with indices
+taken modulo~21. The Fourier basis diagonalizes $A$ with eigenvalues
+$\lambda_j$. The first row of $e^{itA}$ is an inverse discrete Fourier
+transform of $(z_j)$ up to a choice of sign in the Fourier convention.
+The Fourier coefficients of its squared moduli are proportional to the
+circular autocorrelations of $(z_j)$. Since $|z_j|=1$, exact uniform
+mixing implies $\sum_j z_j/z_{j+s}=0$ for every $s\ne0$.
+The reflection $z_{-j}=z_j$ identifies the equations at $s$ and $-s$
+\cite[Theorem~2.3]{cao-zhu}.
+
+Define $D_0=2$, $D_1=x$ and $D_{j+1}=xD_j-D_{j-1}$. Then
+$D_j(x)=\lambda_j$. The real field $\mathbb Q(x)$ has index two in
+$\mathbb Q(\zeta)$ because $\zeta$ is non-real and satisfies
+$Z^2-xZ+1=0$ over $\mathbb Q(x)$. Thus $x$ has degree six over
+$\mathbb Q$. The roots of $1+\sum_{j=1}^{10}D_j$ are the ten distinct
+numbers $2\cos(2\pi j/21)$ for $1\le j\le10$, by the geometric sum
+over the 21st roots of unity. Removing the factors $x+1$ and
+$x^3+x^2-2x-1$ for orders three and seven gives the minimal polynomial
+\[
+ x^6-x^5-6x^4+6x^3+8x^2-8x+1.
+\]
+Let $b_j\in\mathbb Z^6$ list the coefficients of the remainder of $D_j$
+modulo this polynomial, in ascending degree. Set $X_k=e^{itx^k}$ for
+$0\le k\le5$, with $x^0=1$, and write
+$X^m=\prod_{k=0}^5 X_k^{m_k}$ for $m\in\mathbb Z^6$. Then $z_j=X^{b_j}$.
+
+Uniform mixing requires the equations
+\begin{equation}\label{eq:correlations}
+ S_s(X)=\sum_{j=0}^{20}X^{b_j-b_{j+s}}=0,\qquad 1\le s\le10.
+\end{equation}
+Every sum uses the full 21 starting positions on the ring. The script
+\texttt{phase\_basis.py} computes the integer exponents.
+
+\section{Valuations and the finite checks}
+
+Put $K=\mathbb Q(X_0,\ldots,X_5)$. If $u\in K$ is transcendental over
+$\mathbb Q$, take a transcendence basis containing $u$ and let $F$
+be the field generated over $\mathbb Q$ by the other basis elements.
+The extension $K/F(u)$ is finite and separable. The order of vanishing
+at $u=0$ on $F(u)$ extends to a discrete valuation $\nu$ on $K$ with
+$\nu(u)>0$ and $\nu$ trivial on $\mathbb Q^\times$
+\cite[Remark~15.113.6]{stacks}. This valuation vanishes on every nonzero
+algebraic number in $K$. Indeed, a positive or negative valuation would
+give a unique term of lowest valuation in its minimal polynomial,
+at the constant or leading term, respectively.
+
+Write $v_k=\nu(X_k)$ and $w_j=b_j\cdot v=\nu(z_j)$. A sum of nonzero
+terms can vanish only if its minimum valuation occurs at least twice.
+If $\ell=\min_j w_j<h=\max_j w_j$ and a shift $s$ has exactly one
+ordered pair $(j,j+s)$ from a minimum to a maximum, then
+$w_j-w_{j+s}=\ell-h$ occurs exactly once. This makes $S_s(X)=0$
+impossible. The count ranges over the whole ring. A shift with zero
+minimum-to-maximum pairs imposes no restriction at this step.
+
+By reflection we label only $j=0,\ldots,10$, assigning each position
+to a minimum, an interior value or a maximum. Both extreme labels
+must occur. The labels prescribe $w_j=\ell$, $\ell<w_j<h$ or $w_j=h$.
+The verifiers expand the labels to all 21 positions, apply the pair
+count, and use rational Gaussian elimination on the equalities.
+Substituting the equalities into the strict inequalities either
+rules out the labeling or leaves a system to check. With one free
+variable, an open interval whose greatest lower bound is at least
+its least upper bound is empty. Assignments on a boundary have their
+own extreme labels and are covered by the same enumeration.
+
+\subsection{Algebraicity of all phases if \texorpdfstring{$X_0$}{X0} is algebraic}
+\label{sec:zero}
+
+Assume \eqref{eq:correlations} and that $X_0$ is algebraic. If some
+$z_j$ is transcendental, use the valuation above with $u=z_j$.
+Then $v_0=0$, so $w_0=w_7=w_{14}=0$ because $\lambda_0=2$ and
+$\lambda_7=\lambda_{14}=-1$. Since $\sum_j\lambda_j=0$, the product of
+the phases is one and $\sum_j w_j=0$. At least one weight is nonzero,
+so zero lies strictly between the two extremes. Scale the weights
+by their positive maximum to set $h=1$ and write $\ell=-a$ for $a>0$.
+
+The nine remaining reflection representatives have
+$3^9-2\cdot 2^9+1=18{,}660$ labelings with both extremes present.
+Of these, $1{,}570$ pass the pair count. The verifier finds inconsistent
+equalities for $1{,}442$ and a false constant strict inequality for each
+of the remaining $128$. This excludes the assumed valuation, so every
+$z_j$ is algebraic.
+
+\newpage
+\subsection{Algebraicity of \texorpdfstring{$X_0$}{X0} under the mixing equations}
+\label{sec:one}
+
+If $X_0$ is transcendental, use the valuation with $u=X_0$ and rescale
+by $\nu(X_0)>0$ to get $v_0=1$. Then $w_0=2$ and $w_7=-1$, so position
+0 is interior or maximal, and position 7 is minimal or interior.
+Both extremes occur precisely in $4\cdot3^9-4\cdot2^9+1=76{,}685$
+of the allowed labelings. The finite check yields the following counts.
+
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\hline
+Labelings with both extremes & 76,685\\
+Pass the ordered-pair count & 13,371\\
+\quad Inconsistent equalities & 12,021\\
+\quad False constant strict inequality & 1,296\\
+\quad Empty open interval for the only free variable & 48\\
+\quad Feasible singleton weight & 6\\
+\hline
+\end{tabular}
+\end{center}
+
+For each surviving weight $v$, every original $S_s$ has at least two
+lowest terms. The table gives a difference $S_i-X^mS_j$ with a unique
+lowest term at weight $-3$. The verifier subtracts the full Laurent
+polynomials and combines equal exponents before checking the minimum.
+A difference must vanish at a common root, so the unique lowest term
+excludes the corresponding weight.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\hline
+$v$ & $(i,j)$ & Shift $m$ & Unique lowest term\\
+\hline
+$(1,-1,1,-4,1,-15)$ & $(8,10)$ & $(5,-12,-5,7,1,-1)$ & $-X^{(7,-14,-9,8,2,-1)}$\\
+$(1,-1,1,-4,4,-13)$ & $(4,5)$ & $(2,-5,-4,5,1,-1)$ & $-X^{(0,-7,0,9,0,-2)}$\\
+$(1,-1,4,-2,14,-6)$ & $(2,8)$ & $(-5,9,2,-6,0,1)$ & $-X^{(-8,23,3,-17,0,3)}$\\
+$(1,0,4,-1,13,-6)$ & $(2,10)$ & $(0,-3,-3,1,1,0)$ & $X^{(4,0,-5,0,1,0)}$\\
+$(1,2,1,7,1,27)$ & $(1,5)$ & $(0,-4,0,5,0,-1)$ & $X^{(-2,-1,1,0,0,0)}$\\
+$(1,2,2,5,8,14)$ & $(1,4)$ & $(-2,1,4,0,-1,0)$ & $-X^{(-1,-8,7,6,-2,-1)}$\\
+\hline
+\end{tabular}
+\end{center}
+
+All six possibilities are excluded. Hence \eqref{eq:correlations}
+forces $X_0$ to be algebraic.
+
+\section{Excluding real times}
+
+\begin{proof}[Proof of Theorem~\ref{thm:mixing}]
+At $t=0$, $e^{itA}$ is the identity. At a hypothetical mixing time
+$t\ne0$, Sections~\ref{sec:zero} and \ref{sec:one} make both $e^{it}$
+and $e^{it\lambda_3}$ algebraic. Here $\lambda_3=2\cos(2\pi/7)$ is an
+algebraic irrational. Its polynomial $Y^3+Y^2-2Y-1$ follows from
+the geometric sum over the seventh roots and has no rational root.
+The exponential form of Gelfond--Schneider says that for
+$y=it\ne0$ and irrational $\lambda_3$, at least one of
+$\lambda_3$, $e^y$ and $e^{\lambda_3 y}$ is transcendental
+\cite[Theorem~3.3]{godsil}. This contradicts their algebraicity.
+\end{proof}
+
+\newpage
+\section{Reproduction and review}
+
+The \href{https://github.com/spacexun2/bb6-research/tree/main/cards/003-c21-uniform-mixing}
+{card 003 directory in the BB6 Research repository} includes both
+verifiers and their shared spectral code. From that directory, run
+the following commands with Python~3 and its standard library. Keep
+assertions enabled.
+
+\begin{verbatim}
+python -E -S -B c21_valuation_certificate.py
+python -E -S -B c21_all_real_certificate.py
+\end{verbatim}
+
+The first check excludes all nonzero weights with $v_0=0$. The second
+finds six candidate weights and verifies all six exclusions. The
+\texttt{--supports} option on the second command prints the lowest terms
+of the original equations. Both programs use exact arithmetic.
+
+\paragraph{AI assistance and independent checks.}
+Codex assisted with the derivation, certificate code, literature search
+and preparation of the note. A separate AI reviewer reproduced both
+enumerations using the spectrum modulo the cyclotomic polynomial
+$\Phi_{21}$ and integer elimination, verified the six full Laurent
+differences, and checked the valuation and transcendence steps. This
+review covered the alternative proof and its computations.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{trureturing}
+trureturing project,
+\emph{CycleTwentyOneNoUniformMixing}, Lean source.
+\href{https://github.com/the-omega-institute/trureturing/commit/2a86a344c02d8d9e83f18c134795bda0a319d723}
+{Initial commit \texttt{2a86a34}, 8 October 2026}.
+\href{https://github.com/the-omega-institute/trureturing/blob/687878cf845802aba2692eeb304cb960d1306431/D5/S3/Quantum/Dynamics/CycleUniformMixing/CycleTwentyOneNoUniformMixing.lean#L895-L935}
+{Fixed source at \texttt{687878c}, lines 895--935},
+in \url{https://github.com/the-omega-institute/trureturing}.
+
+\bibitem{cao-zhu}
+X. Cao and C. Zhu, \emph{Uniform mixing and $\varepsilon$-uniform mixing
+on cycles}, 2026. \href{https://arxiv.org/html/2607.04207v1#S2.Thmtheorem3}{arXiv:2607.04207v1}.
+
+\bibitem{godsil}
+C. Godsil, N. Mullin and A. Roy,
+\emph{Uniform Mixing and Association Schemes}, 2014.
+\href{https://arxiv.org/pdf/1301.5889v2#page=6}{arXiv:1301.5889v2}.
+
+\bibitem{stacks}
+The Stacks Project, \emph{Extensions of discrete valuation rings},
+Remark~15.113.6. \url{https://stacks.math.columbia.edu/tag/0EXQ}.
+\end{thebibliography}
+\end{document}
