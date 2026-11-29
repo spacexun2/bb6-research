@@ -1,6 +1,6 @@
 # Conjugate constraints on minimum-mass switching components
 
-**Xiang Qiu · 30 November 2026 · Revision 1**
+**Xiang Qiu · 30 November 2026**
 
 [English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_next_peak.py) · [Independent peak check](crosscheck_next_peak.py)
 
@@ -37,5 +37,3 @@ To rebuild the PDF, run `pdflatex -halt-on-error note.tex` twice with a TeX Live
 - Bell, Borwein, and Richmond prove exponential lower bounds for unweighted products associated with quadratic sequences. Here the minimization includes an integer multiplier with a given degree budget. [Theorems 2.6–2.7](https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8625.pdf#page=13)
 
 Codex assisted with the derivation, computation, and preparation of this research note. Separate AI reviewers checked the proofs and the exact certificates.
-
-Revision 1 extends the square-slope interval from the previous upper budget of approximately \(0.773114\) and incorporates the first multiplicity obstruction at order 48. [Previous PDF](https://github.com/spacexun2/bb6-research/blob/4066b13cf6fc81a1ba045eb1c1435bababe150c2/cards/006-polynomial-slopes/note.pdf)
