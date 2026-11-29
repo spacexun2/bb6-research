@@ -1,5 +1,7 @@
 # 001 · Maximum Transients in Rule 90 Rings with Two Rule 150 Sites
 
+Xiang Qiu · [Version 1.0.1](https://github.com/spacexun2/bb6-research/releases/tag/001-v1.0.1)
+
 We consider ring lengths $n\geq 3$. For even $n$ with two Rule 150 sites at shorter distance $d$, the maximum transient is the smaller of $\mathrm{lowbit}(d)-1$ and $\mathrm{lowbit}(n)/2$. Here $\mathrm{lowbit}(m)$ is the largest power of two dividing $m$. The smallest even counterexample to using the distance term alone is $n=10,d=4$, where the maximum transient is $1$.
 
 The note gives a direct proof, treats odd rings and the single-site case, and explains how Cattell's cyclic parity theorem also yields the even-ring formula. It is a research note with attribution to the prior literature.
