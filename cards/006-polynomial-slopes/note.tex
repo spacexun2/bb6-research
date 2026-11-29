@@ -17,7 +17,7 @@
 \newcommand{\Res}{\operatorname{Res}}
 \title{Conjugate constraints on minimum-mass switching components}
 \author{Xiang Qiu}
-\date{30 November 2026 \\ BB6 Research Note 006}
+\date{30 November 2026}
 
 \begin{document}
 \maketitle
@@ -561,29 +561,16 @@ independent-root budget gives a strictly smaller exponent here.
 Other positive square-slope budgets outside the initial regime
 and the interval in Theorem~\ref{thm:squares} may still have a gap between the available bounds.
 
-\section{Related results and reproducibility}
+\section{Related work}
 
 Hajdu and Tijdeman classify the integer kernel of the line sums on a
 rectangle \cite{ht}. The argument here uses that classification at
 the minimum width and asks how the least $\ell^1$ mass depends on
-extra height. Note 005 proves the exact rate for consecutive linear
-slopes \cite{card005}. There the period visits every residue, so
-the peak depends only on the order of the root. The polynomials
-studied here can give different peak heights within one cyclotomic
-orbit. Pritsker's integer Chebyshev results use the same resultant
-mechanism on common lemniscate levels \cite{prit05,prit21}. In this
-problem the weight varies by orbit member, and the degree budget
-must account for both near roots and common exact roots. These
-comparisons describe the scope of the sources checked.
-
-The companion files are in card 006 of
-\href{https://github.com/spacexun2/bb6-research/tree/main/cards/006-polynomial-slopes}{\texttt{spacexun2/bb6-research}}.
-The witness script checks the fifth-order peak comparison with
-rational intervals and checks selected finite arrays by exact integer
-expansion. The period certificate checks every phase class left after
-the quadratic Gauss-sum estimate. A separate script checks the same
-classification by bracketing the unique critical point between
-consecutive zero phases.
+extra height. Pritsker's integer Chebyshev results use the same
+resultant mechanism on common lemniscate levels \cite{prit05,prit21}.
+For the weights considered here, the heights can vary among roots
+in one orbit, and the degree budget must account for both nearby
+zeros and shared exact factors.
 
 Bell, Borwein, and Richmond proved exponential lower bounds for
 unweighted products associated with quadratic polynomials
@@ -591,6 +578,16 @@ unweighted products associated with quadratic polynomials
 applies Niedbala Giraudin's resultant certificate
 \cite[Section 3.1]{ng}. The classification of the active orders
 gives the exact interval for the degree-constrained minimum.
+
+\section{Reproducibility}
+
+The \href{https://github.com/spacexun2/bb6-research/tree/main/cards/006-polynomial-slopes}{code and reproduction instructions}
+include three checks. The witness script compares the fifth-order
+peaks with rational intervals and checks selected finite arrays by
+exact integer expansion. The period certificate checks every phase
+class left after the quadratic Gauss-sum estimate. A separate script
+checks the same classification by bracketing the unique critical
+point between consecutive zero phases.
 
 \paragraph{AI assistance.}
 Codex assisted with the derivation, computation, and preparation of
@@ -622,12 +619,6 @@ J. Anal. Math. 96 (2005), 151--190.
 I. E. Pritsker,
 \emph{Heights of polynomials over lemniscates},
 \href{https://arxiv.org/abs/2101.06708}{arXiv:2101.06708} (2021).
-
-\bibitem{card005}
-X. Qiu,
-\emph{Minimum-mass switching components at minimum width},
-BB6 Research Note 005, revision 1 (2026).
-\href{https://github.com/spacexun2/bb6-research/tree/5c9a8c6807c04a058df12175207cecfd84177aa9/cards/005-switching-components}{\texttt{spacexun2/bb6-research}, commit \texttt{5c9a8c6}}.
 
 \bibitem{ng}
 D. Niedbala Giraudin,

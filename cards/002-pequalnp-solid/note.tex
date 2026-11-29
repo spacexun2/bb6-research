@@ -171,7 +171,7 @@ gives the unrestricted upper bound as well.
 \section{Machine verification and reproducibility}
 
 The Lean theorem \texttt{PEqualNP.Outside.L\_meta\_66650} gives a circuit
-witness for the exact posted proposition \cite{lean}. Its four clauses
+witness for the exact posted proposition. Its four clauses
 check AND/OR gate types and fan-in at most two, backward references from
 12 input wires, size at most 17, and equality with the target table for
 every pair in \texttt{Fin 6} by \texttt{Fin 6}. The witness has 15 gates.
@@ -183,15 +183,20 @@ An axiom audit of
 the theorem reported \texttt{propext} and \texttt{Quot.sound}. The lower bounds
 in Theorem~\ref{thm:bounds} use the written proof above.
 
-The reproduction files accompany this note \cite{archive}.
-Run \texttt{python verify.py} next to the supplied Lean file. The
+The Lean certificate is available in
+\href{https://github.com/open-goat/pequalnp-proofs/pull/68210}{pull request 68210}
+and at the
+\href{https://github.com/spacexun2/pequalnp-proofs/blob/2a52a999434980c0dbe83d5ffb562d9c0bace2df/lean/PEqualNP/Outside/L_meta_66650.lean}{pinned source revision \texttt{2a52a99}}.
+The \href{https://github.com/spacexun2/bb6-research/releases/tag/002-v1.0.0}{reproduction archive, version 1.0.0}
+includes the Lean file, verifier, and instructions. Run
+\texttt{python verify.py} next to the supplied Lean file. The
 independent verifier checks the named inputs, backward references, and
 gate counts of both circuits. It compares them against the explicit
 matrix on the 36 promised inputs and against its edge function on all
 $2^{12}$ Boolean inputs. It also verifies the row and column witnesses
 used for the 11-gate lower bound. For Lean 4.36.0, use the project
-environment pinned by the commit in \cite{lean} and the instructions
-in the accompanying README.
+environment from the pinned source revision and the instructions in
+the reproduction archive.
 
 \paragraph{AI assistance.}
 OpenAI Codex was used for the circuit search, Lean implementation,
@@ -214,13 +219,5 @@ Complexity of linear Boolean operators.
 pequalnp proof desk. Unit \texttt{L-meta-66650}, accessed 29 November 2026.
 \url{https://pequalnp.com/desk/row?gap=L-meta-66650}.
 
-\bibitem{lean}
-X.~Qiu. Lean certificate for \texttt{L-meta-66650}, 2026.
-\href{https://github.com/open-goat/pequalnp-proofs/pull/68210}{GitHub PR 68210}.
-\href{https://github.com/spacexun2/pequalnp-proofs/blob/2a52a999434980c0dbe83d5ffb562d9c0bace2df/lean/PEqualNP/Outside/L_meta_66650.lean}{Source at commit \texttt{2a52a99}}.
-
-\bibitem{archive}
-X.~Qiu. Reproduction materials for BB6 Research card 002, version 1.0.0.
-\url{https://github.com/spacexun2/bb6-research/releases/tag/002-v1.0.0}.
 \end{thebibliography}
 \end{document}
