@@ -1,0 +1,381 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\ifdefined\pdfgentounicode
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+\hypersetup{pdftitle={Random Flip Distances on Four-Row Domino Boards},
+  pdfauthor={Xiang Qiu}}
+\newtheorem{theorem}{Theorem}
+\DeclareMathOperator{\Var}{Var}
+\definecolor{tileblue}{HTML}{139195}
+\definecolor{tilegray}{HTML}{E7EDF2}
+\definecolor{varblue}{HTML}{276485}
+\definecolor{varorange}{HTML}{BB5624}
+\title{Random Flip Distances on Four-Row Domino Boards}
+\author{Xiang Qiu}
+\date{29 November 2026\\BB6 Research Note 004}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Take two independent uniform domino tilings of an open $4\times n$
+rectangle, and let $D_n$ be the fewest flips from one to the other.
+A transfer matrix on pairs of column states gives the distance
+generating function for every $n$. The mean and variance grow linearly
+with coefficients $1.026596439823190\ldots$ and $1.120067603069141\ldots$,
+respectively, each evaluated exactly in a quartic number field. The
+variance coefficient is strictly positive. Correlations between cuts
+account for about one fifth of it.
+\end{abstract}
+
+\begin{theorem}\label{thm:moments}
+Let $n\ge1$ be an integer. Tile a $4\times n$ rectangle with $1\times2$
+dominoes. Choose two tilings independently and uniformly, allowing
+them to coincide. One flip rotates the two parallel dominoes in a
+$2\times2$ square. For their shortest flip distance $D_n$,
+\[
+ \mathbb E[D_n]=\mu n+O(1),\qquad \Var(D_n)=\sigma^2 n+O(1).
+\]
+If $r$ is the largest real root of $p(x)=x^4-x^3-5x^2-x+1$, then
+\begin{align*}
+ \mu &=
+ \frac{2(46r^3-46r^2-276r+473)}{725},\\
+ \sigma^2 &=
+ \frac{2(505351938r^3-900604840r^2-1626154850r+482780317)}
+      {320105625}>0.
+\end{align*}
+\end{theorem}
+
+\section{Distance across a cut}\label{sec:cuts}
+
+Number the rows $i=0,1,2,3$ from top to bottom and the vertical cuts
+$j=0,\ldots,n$ from left to right. For a tiling $T$, write $a_j(T)$ for
+the four-bit mask of horizontal dominoes crossing cut $j$. Bit $i$
+records whether row $i$ is crossed. The two boundary masks are zero.
+
+Normalize each tiling height function at the same corner. At the
+starting boundary vertex of a cut the two heights agree. Along that
+cut, the standard checkerboard orientation alternates on successive
+unit edges. In the oriented direction the height increment is $1$
+on an uncrossed edge and $-3$ on a crossed edge, and in the reverse
+direction both signs reverse. Hence at the $k$th interior vertex of
+cut $j$ the difference of the two heights, divided by $4$, equals
+\[
+ s_k(a_j(U))-s_k(a_j(V))\quad\text{up to a common sign},\qquad
+ s_k(a)=\sum_{i=0}^{k-1}(-1)^i a_i,\quad 1\le k\le3.
+\]
+Put $d(a,b)=\sum_{k=1}^3 |s_k(a)-s_k(b)|$. On a simply connected
+board, shortest flip distance is one quarter of the sum of the
+absolute height differences over all vertices
+\cite[Theorem~3.2]{saldanha,overview}. Boundary differences vanish,
+so on the rectangle
+\begin{equation}\label{eq:distance}
+ D_n(U,V)=\sum_{j=1}^n d(a_j(U),a_j(V)).
+\end{equation}
+The final cut contributes zero. Absolute values remove the sign
+from the parity of the cut. Figure~\ref{fig:tilings} illustrates the
+weight on a single cut.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=.45cm,y=.45cm]
+  \tikzset{tile/.style={draw=black!75,line width=.55pt,fill=tilegray},
+    marked/.style={tile,fill=tileblue!33},
+    cut/.style={draw=varblue,densely dashed,line width=.55pt},
+    arrow/.style={<->,>=stealth,draw=black!70,line width=.65pt}}
+  \begin{scope}
+    \draw[tile] (0,0) rectangle (1,2);
+    \draw[tile] (1,0) rectangle (2,2);
+    \draw[marked] (0,2) rectangle (2,3);
+    \draw[marked] (0,3) rectangle (2,4);
+    \draw[cut] (1,-.12) -- (1,4.17);
+    \node[below,font=\small] at (1,-.18) {$U\colon\ a=3$};
+  \end{scope}
+  \begin{scope}[xshift=5.5cm]
+    \draw[tile] (0,0) rectangle (1,2);
+    \draw[tile] (1,0) rectangle (2,2);
+    \draw[tile] (0,2) rectangle (1,4);
+    \draw[tile] (1,2) rectangle (2,4);
+    \draw[cut] (1,-.12) -- (1,4.17);
+    \node[below,font=\small] at (1,-.18) {$a=0$};
+  \end{scope}
+  \begin{scope}[xshift=11cm]
+    \draw[marked] (0,0) rectangle (2,1);
+    \draw[marked] (0,1) rectangle (2,2);
+    \draw[tile] (0,2) rectangle (1,4);
+    \draw[tile] (1,2) rectangle (2,4);
+    \draw[cut] (1,-.12) -- (1,4.17);
+    \node[below,font=\small] at (1,-.18) {$V\colon\ a=12$};
+  \end{scope}
+  \draw[arrow] (2.6,2) -- node[above,font=\small]{flip the top square} (11.6,2);
+  \draw[arrow] (14.85,2) -- node[above,font=\small]{flip the bottom square} (23.82,2);
+\end{tikzpicture}
+\caption{Two $4\times2$ tilings and a shortest path between them.
+The dashed lines mark the internal cut. The endpoints have profiles
+$(1,0,0)$ and $(0,0,1)$, so the cut weight is $2$.
+Starting at the all-vertical tiling, the top and bottom flips change
+its height rank by the same amount, yet the endpoints are two flips apart.}
+\label{fig:tilings}
+\end{figure}
+
+\section{The exact generating function}\label{sec:generating}
+
+Left and right masks for one column are compatible when their
+bitwise intersection is empty and every consecutive run of unclaimed
+rows has even length. These runs have unique vertical fillings.
+Starting from the empty mask, the following table lists the six
+reachable states and all their successors. The one-tiling transfer
+is also given in Propp's enumeration \cite[problem~1(a)]{propp}.
+
+\begin{center}
+\begin{tabular}{@{}rll@{}}
+\toprule
+Mask $a$ & $(s_1(a),s_2(a),s_3(a))$ & Compatible right masks\\
+\midrule
+0  & $(0,0,0)$  & $0,3,9,12,15$\\
+3  & $(1,0,0)$  & $0,12$\\
+6  & $(0,-1,0)$ & $9$\\
+9  & $(1,1,1)$  & $0,6$\\
+12 & $(0,0,1)$  & $0,3$\\
+15 & $(1,0,1)$  & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Let $A$ be the resulting $0/1$ compatibility matrix. The
+successor table is closed and all its states are reachable from $0$.
+A length-$n$ path from $0$ back to $0$ fixes all horizontal dominoes
+and the unique vertical filling in each column. This is a bijection
+with the tiling set $\mathcal T_n$.
+
+For ordered pairs of masks let $B=A\otimes A$, $o=(0,0)$, and
+$K=\operatorname{diag}(d(a,b))_{(a,b)}$. Set $M(t)=B\exp(tK)$,
+so each transition carries the weight of its arrival state.
+The path bijection and \eqref{eq:distance} give
+\begin{equation}\label{eq:mgf}
+ (M(t)^n)_{oo}=\sum_{(U,V)\in\mathcal T_n^2}e^{tD_n(U,V)},
+ \qquad
+ \mathbb E[e^{tD_n}]=\frac{(M(t)^n)_{oo}}{(B^n)_{oo}}.
+\end{equation}
+Replacing $\exp(tK)$ by $\operatorname{diag}(z^{d(a,b)})$
+gives the full ordered distance histogram as coefficients in $z$.
+
+\section{Linear growth of the first two cumulants}\label{sec:asymptotic}
+
+The matrix $A$ is symmetric, every state reaches $0$ in at most
+two steps, and $0$ has a self-loop. By padding through that loop
+there is a path of length four between every pair of states.
+Thus $A^4$ and $B^4=A^4\otimes A^4$ are entrywise positive.
+Write $\lambda=\rho(B)$ and let $v$ be a positive
+Perron eigenvector. The root $\lambda$ is simple and every other
+eigenvalue has modulus strictly below $\lambda$.
+
+Near $t=0$ in the complex plane, the simple eigenvalue of $M(t)$
+and its rank-one projection extend analytically to $\lambda(t)$ and
+$P(t)$. This follows by choosing a fixed contour isolating $\lambda$
+in the resolvent formula, with $\lambda(t)=\operatorname{tr}(M(t)P(t))$.
+Shrink to a closed disk on which $\lambda(t)\ne0$ and the remaining
+spectrum of $T(t)=M(t)/\lambda(t)$ lies inside a fixed circle of
+radius $\eta<1$. Integrating $z^n(zI-T(t))^{-1}$ around that
+circle gives
+\[
+ T(t)^n=P(t)+R_n(t),\qquad \sup_t\|R_n(t)\|=O(\eta^n).
+\]
+The resolvent is uniformly bounded on the circle and the parameter
+disk. At zero $P(0)_{oo}=v_o^2/(v^\top v)>0$. After shrinking again,
+$P(t)_{oo}$ has an analytic logarithm. In \eqref{eq:mgf} we can
+therefore take analytic logarithms near zero for all sufficiently
+large $n$, obtaining
+\[
+ \log\mathbb E[e^{tD_n}]
+ = n\bigl(\log\lambda(t)-\log\lambda(0)\bigr)
+   +\log P(t)_{oo}-\log P(0)_{oo}+O(\eta^n).
+\]
+The error is analytic and uniform on a disk. Cauchy's estimates
+keep its first two derivatives at zero of order $O(\eta^n)$.
+We obtain $\mu=(\log\lambda)'(0)$ and
+$\sigma^2=(\log\lambda)''(0)$ with $O(1)$ errors in the moments,
+including the effects of the empty endpoints.
+
+\section{Exact evaluation and positive variance}\label{sec:exact}
+
+Take
+\[
+ u=\left(1,\frac1{r-1},\frac1{r^2-1},\frac r{r^2-1},
+          \frac1{r-1},\frac1r\right)^\top
+\]
+in the table's state order. The table gives $Au=ru$, with the
+first row requiring $r=1+2/(r-1)+r/(r^2-1)+1/r$,
+equivalent to $p(r)=0$. The remaining rows follow directly.
+Since $p(2)<0$ and $p$ is monic, $r>2$ and $u$ is positive.
+Thus $r=\rho(A)$, $v=u\otimes u$ and $\lambda=r^2$.
+Set $N=v^\top v$.
+
+Choose a local analytic right eigenvector $v(t)$ with
+$v^\top v(t)=N$ and $v(0)=v$. Put $g=v'(0)$ and $w=(K-\mu I)v$.
+Differentiating $M(t)v(t)=\lambda(t)v(t)$ and using $M'(0)=BK$
+and $v^\top B=\lambda v^\top$ give
+\begin{equation}\label{eq:first}
+ \mu=\frac{v^\top Kv}{N},\qquad
+ (\lambda I-B)g=Bw,\qquad v^\top g=0.
+\end{equation}
+A second derivative, projected on $v$, uses $M''(0)=BK^2$ and
+gives $\lambda''(0)/\lambda=(v^\top K^2v+2v^\top Kg)/N$.
+Subtracting $\mu^2$ yields
+\begin{equation}\label{eq:variance}
+ \sigma^2=\frac{w^\top(w+2g)}{N}
+ =\frac{w^\top(\lambda I+B)(\lambda I-B)^{-1}w}{N},
+\end{equation}
+where the inverse acts on $v^\perp$. In an orthonormal eigenbasis of
+$B$ on $v^\perp$, each squared component of $w$ has coefficient
+$(\lambda+\beta)/(\lambda-\beta)>0$ before division by $N$, because
+every non-Perron eigenvalue $\beta$ has $|\beta|<\lambda$.
+The costs include $d(0,0)=0$ and $d(0,3)=1$, and all entries of $v$
+are positive. Hence $w\ne0$ and $\sigma^2>0$.
+
+For exact evaluation, reduce all operations modulo $p$ over
+$\mathbb Q$. Irreducibility follows by reduction modulo~2. The
+polynomial $x^4+x^3+x^2+x+1$ has no root in $\mathbb F_2$ and
+has remainder $x+1$ modulo the only monic irreducible quadratic
+$x^2+x+1$. Over $\mathbb Q[x]/(p)$, compute $v,N,\mu,w$ and solve
+\[
+ (\lambda I-B+vv^\top)g=Bw.
+\]
+On $v^\perp$ the matrix is the invertible $\lambda I-B$, and
+on the span of $v$ its eigenvalue is $N$. Since $Bw\perp v$,
+the solution is the $g$ in \eqref{eq:first}. The accompanying
+script builds the states and weights, checks the eigenvector and
+linear system, solves exactly, and evaluates \eqref{eq:variance}
+as a polynomial of degree at most three in $r$. It verifies both
+expressions in Theorem~\ref{thm:moments} by exact equality.
+This computation and the analytic argument prove the theorem.
+
+\section{The contribution of correlations}\label{sec:covariance}
+
+For a pair state $s$ at cut $j$, the probability is exactly
+$(B^j)_{os}(B^{n-j})_{so}/(B^n)_{oo}$. The spectral gap yields
+$v_s^2/N+O(\theta^j+\theta^{n-j})$ for some $\theta<1$.
+The sum of errors over the cuts is bounded. The limiting
+single-cut variance is $w^\top w/N=0.895877703202645\ldots$.
+Consequently the sum of the individual variances contributes
+this coefficient to the linear term, and twice the sum of
+cross-cut covariances contributes the difference
+$2w^\top g/N=0.224189899866496\ldots$, shown in
+Figure~\ref{fig:variance}.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[x=10.6cm,y=1cm]
+  \fill[varblue] (0,0) rectangle (.8958777032,.48);
+  \fill[varorange] (.8958777032,0) rectangle (1.1200676031,.48);
+  \node[font=\small,text=white] at (.44794,.24) {$0.89588$};
+  \node[font=\small,text=white] at (1.00797,.24) {$0.22419$};
+  \node[font=\small,anchor=north] at (.44794,-.12) {Single-cut variances};
+  \node[font=\small,anchor=north,align=center] at (1.00797,-.12) {Cross-cut\\covariances};
+  \node[font=\small,anchor=south east] at (1.1200676031,.55) {Total $1.12007$};
+\end{tikzpicture}
+\caption{Contributions to the coefficient of $n$ in $\Var(D_n)$.
+Treating the cuts as independent drops the orange term and
+underestimates the coefficient by about $20\%$.}
+\label{fig:variance}
+\end{figure}
+
+\section{Prior work and scope}\label{sec:prior}
+
+The height-distance formula and rectangular diameters are classical
+\cite{saldanha,parlier}. General partial-cube first- and second-moment
+formulas use halfspace sizes and their intersections
+\cite[Corollaries~3--4]{gutman}. For width two the flip graph is a
+Fibonacci cube, whose entire ordered distance generating function
+is known \cite[Theorem~4.1]{mollard}. In width four, Propp's
+six-state matrix counts one tiling at a time \cite{propp}.
+The recent rectangular rank computation uses distances from the
+lowest tiling \cite{hughes}. Rank differences alone leave out the
+relative height profiles of the two tilings, as Figure~\ref{fig:tilings}
+shows. The SCOPE calculation concerns distances within winding
+sectors of one $4\times6$ torus \cite{scope}. The closest Lean source
+we located formalizes transfer-matrix tiling counts \cite{lean}.
+
+The searches through 29 November 2026 covered publications,
+preprints, public code, and formal proof libraries. Within the
+sources checked, we found no evaluated formulas for these two
+coefficients in the open $4\times n$ model. The new calculation
+weights paired column states by absolute height differences and
+evaluates the first two distance cumulants for that family.
+The search used public repositories and indexed results, with
+limited access to global code search.
+
+\newpage
+\section{Reproduction and independent checks}
+
+The \href{https://github.com/spacexun2/bb6-research/tree/main/cards/004-domino-flip-distance}
+{card 004 repository directory} contains the sources and both scripts.
+Run these commands in that directory with Python 3.10 or later.
+The first uses the standard library. The second uses SymPy 1.14.0.
+
+\begin{verbatim}
+python -B flip_bfs.py 6
+uv run --with sympy==1.14.0 python -B verify_moments.py
+\end{verbatim}
+
+The first script enumerates tilings, generates actual flip edges and
+runs breadth-first search from each tiling. The second compares every
+distance count against the integer transfer for $n=1,\ldots,6$, totaling
+$89{,}429$ ordered pairs, then verifies the two algebraic coefficients.
+This exhaustive small-size computation checks the implementation.
+Equations \eqref{eq:distance} and \eqref{eq:mgf} establish the
+correspondence for arbitrary $n$.
+
+\paragraph{AI assistance.}
+Codex assisted with the proof, literature search, code and manuscript.
+A separate AI reviewer reconstructed
+the small tilings and their vertex heights and recovered the two
+exact constants by implicit characteristic-polynomial differentiation,
+independent of the eigenvector-derivative linear system used here.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{saldanha} N. C. Saldanha, C. Tomei, M. A. Casarin Jr. and
+D. Romualdo, \emph{Spaces of domino tilings}, Discrete Comput. Geom.
+14 (1995), 207--233. \href{https://doi.org/10.1007/BF02570703}{doi:10.1007/BF02570703}.
+
+\bibitem{overview} N. C. Saldanha and C. Tomei, \emph{An overview of
+domino and lozenge tilings}, 1998. \href{https://arxiv.org/pdf/math/9801111#page=12}{arXiv:math/9801111}.
+
+\bibitem{parlier} H. Parlier and S. Zappa, \emph{Distances in domino
+flip graphs}, 2016. \href{https://arxiv.org/abs/1608.07072}{arXiv:1608.07072}.
+
+\bibitem{gutman} S. Klav\v{z}ar and I. Gutman, \emph{A theorem on
+Wiener-type invariants for isometric subgraphs of hypercubes}, Appl.
+Math. Lett. 19 (2006), 1129--1133.
+\href{https://users.fmf.uni-lj.si/klavzar/preprints/AML-2006-scan.pdf}{doi:10.1016/j.aml.2005.12.004}.
+
+\bibitem{mollard} S. Klav\v{z}ar and M. Mollard, \emph{Wiener index and
+Hosoya polynomial of Fibonacci and Lucas cubes}, MATCH Commun. Math.
+Comput. Chem. 68 (2012), 311--324.
+\href{https://users.fmf.uni-lj.si/klavzar/preprints/FibonacciWiener-revised.pdf}{Author's copy}.
+
+\bibitem{propp} J. Propp, \emph{Math 491, Problem Set \#10 (Solutions)}.
+\url{https://faculty.uml.edu/jpropp/491/A10.pdf}.
+
+\bibitem{hughes} T. B. Hughes, \emph{Domino flips on a rectangle},
+Math Discoveries, version 1, 24 November 2026.
+\href{https://mathdiscoveries.org/static/papers/domino-flips/2026-11-24-v1/domino-flips-2026-11-24-v1-paper.pdf}{Versioned manuscript}.
+
+\bibitem{scope} SCOPE2026, \emph{Complete winding-sector flip metric
+of domino tilings on the $4\times6$ torus}, November 2026.
+\href{https://github.com/SCOPE-Science/SCOPE2026/blob/e5ed2121afd39d963228ba06fcfc94f4053516ce/2026/11/02/complete-winding-sector-flip-metric-of-domino-tilings-on-the-4-t--65307c7ee5da/RESULT.md#L33}
+{Result and verification, commit \texttt{e5ed212}}.
+
+\bibitem{lean} Lshiqi67, \emph{domino-tilings-a232622}, Lean source,
+\href{https://github.com/Lshiqi67/domino-tilings-a232622/blob/011aa32d115b33884e5f4c3cb93469d1b0621d8e/lean/Domino/OddHeight/Count.lean#L113}
+{\texttt{OddHeight/Count.lean}, line 113, commit \texttt{011aa32}}.
+\end{thebibliography}
+\end{document}
