@@ -1,38 +1,41 @@
 # Conjugate constraints on minimum-mass switching components
 
-**BB6 Research Note 006 · Xiang Qiu · 30 November 2026**
+**Xiang Qiu · 30 November 2026 · Revision 1**
 
-[English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_peaks.py) · [Independent peak check](crosscheck_peaks.py)
+[English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_next_peak.py) · [Independent peak check](crosscheck_next_peak.py)
 
 Fix the horizontal span at the smallest value that permits two integer multisets to have identical projections. This note asks how increasing the available height changes the least nonzero mass of the difference. For directions \((1,f(j))\) from a fixed integer polynomial of degree at least two, the note gives upper and lower bounds on the exponential rate, an exact small-budget regime, and a necessary and sufficient condition for subexponential mass. For square slopes, it proves that treating individual roots of unity independently underestimates the rate throughout a range of budgets.
 
-## A two-piece exact rate for square slopes
+## An exact rate interval for square slopes
 
-Let \(m\) be the number of directions, \(d_m\) the extra vertical span, and \(c=\lim d_m\log m/m\). The rate in Theorem 2 is exact on an interval whose endpoints are approximately \(0.6525\) and \(0.7731\). It is affine with slope \(-2/27\) until the twelfth cyclotomic orbit begins to contribute just above \(c_\ast\approx0.67515\). At the breakpoint the rate is exactly \(\log(64(2+\sqrt3))/12\). The slope from there to the upper endpoint is \(-2/31\). The theorem specifies the exact constants and covers both endpoints and the breakpoint. The complete finite-budget curve for square slopes is open in this note.
+Let \(m\) be the number of directions, \(d_m\) the extra vertical span, and \(c=\lim d_m\log m/m\). Theorem 2 gives the exact rate from \(c\approx0.652474\) to \(c_*\approx2.8911291047\), including both endpoints. The rate is affine on seven pieces. The breakpoints occur as orders 12, 13, 24, 20, 11, and 15 begin to contribute. At the first breakpoint the rate is exactly \(\log(64(2+\sqrt3))/12\).
 
-The proof uses a resultant bound adapted from the proof of Theorem 7 in Niedbala Giraudin's preprint. For the square-slope interval, a quadratic Gauss-sum estimate excludes all orders \(q\ge128\). An integer and rational arithmetic certificate covers every phase for the remaining 127 orders. [Preprint, Section 3.1](https://arxiv.org/html/2610.00386v3#S3.SS1)
+The proof uses a resultant bound adapted from the proof of Theorem 7 in Niedbala Giraudin's preprint. Among the orders that contribute, at least half of the primitive roots attain the peak for their order. Order 48 first violates this condition as the budget increases. Its peak is attained by four of sixteen primitive roots, and its contribution is zero at \(c_*\). Whether the formula remains exact beyond \(c_*\) is open here. [Preprint, Section 3.1](https://arxiv.org/html/2610.00386v3#S3.SS1)
 
 ## Reproduce
 
-Run from this directory with Python 3.9 or later. All three scripts use only the standard library. Assertions must be enabled.
+Run from this directory with Python 3.9 or later. The scripts use only the standard library. Assertions must be enabled.
 
 ```sh
 python -I -B verify_witnesses.py
 python -I -B verify_peaks.py
-python -I -B crosscheck_peaks.py
+python -I -B verify_next_peak.py
+python -I -B crosscheck_next_peak.py
 ```
 
-The witness script checks the comparison of the two fifth-order peak heights and verifies finite integer arrays against their prescribed spans and line sums. The square-period certificate checks 254 phase classes, certifies the eight relevant orders, and prints rational enclosures for the two endpoint budgets and the breakpoint. Its comparisons use exact integers and fractions. The decimals in its output summarize those comparisons.
+The witness script checks the two fifth-order peak heights and verifies finite arrays against their prescribed spans and line sums. The extended certificate reuses the rational interval routines in the earlier peak script. It covers the whole circle in 368 phase classes for orders 1 through 175 and checks the constants in the analytic bound for every order at least 176.
 
-The independent script checks all 4,958 primitive numerators below order 128, reusing identical or reflected residue multisets. It brackets the unique maximum between each pair of consecutive zeros and separately confirms the thresholds. It does not read the other scripts.
+The independent script checks 9,370 primitive numerators up to order 175. It brackets the unique maximum between each pair of consecutive zero phases. It independently certifies \(2.891129104679765<c_*<2.891129104770867\).
 
 To rebuild the PDF, run `pdflatex -halt-on-error note.tex` twice with a TeX Live installation that includes Latin Modern, AMS-LaTeX, booktabs, geometry, and hyperref.
 
 ## Closest prior results
 
 - Hajdu and Tijdeman characterize the integer kernel of the line sums. At minimum horizontal span their result reduces the problem to a one-variable integer multiplier. [Theorem 1](https://math.unideb.hu/sites/default/files/inline-files/disctom8.pdf#page=4)
-- Note 005 determines the exact rate for consecutive linear slopes, where all primitive roots of one order have the same peak height. [Fixed revision of Note 005](https://github.com/spacexun2/bb6-research/tree/5c9a8c6807c04a058df12175207cecfd84177aa9/cards/005-switching-components)
+- Xiang Qiu determines the exact rate for consecutive linear slopes, where all primitive roots of one order have the same peak height. [Minimum-mass switching components at minimum width, revision 1](https://github.com/spacexun2/bb6-research/blob/5c9a8c6807c04a058df12175207cecfd84177aa9/cards/005-switching-components/note.pdf)
 - Pritsker obtains integer extremal polynomials on common lemniscate levels. The square-slope problem uses different peak heights within a cyclotomic orbit. [Theorem 1.4](https://arxiv.org/pdf/math/0101166v1#page=5)
 - Bell, Borwein, and Richmond prove exponential lower bounds for unweighted products associated with quadratic sequences. Here the minimization includes an integer multiplier with a given degree budget. [Theorems 2.6–2.7](https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8625.pdf#page=13)
 
-Codex assisted with the derivation, computation, and preparation of this research note. The proofs and the exact certificate were checked by separate AI reviewers.
+Codex assisted with the derivation, computation, and preparation of this research note. Separate AI reviewers checked the proofs and the exact certificates.
+
+Revision 1 extends the square-slope interval from the previous upper budget of approximately \(0.773114\) and incorporates the first multiplicity obstruction at order 48. [Previous PDF](https://github.com/spacexun2/bb6-research/blob/4066b13cf6fc81a1ba045eb1c1435bababe150c2/cards/006-polynomial-slopes/note.pdf)

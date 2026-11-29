@@ -17,7 +17,7 @@
 \newcommand{\Res}{\operatorname{Res}}
 \title{Conjugate constraints on minimum-mass switching components}
 \author{Xiang Qiu}
-\date{30 November 2026}
+\date{30 November 2026 \\ Revision 1}
 
 \begin{document}
 \maketitle
@@ -33,8 +33,10 @@ growth threshold for subexponential mass. For square slopes, a pair of
 unequal peak heights within the fifth cyclotomic orbit proves that pricing
 the individual roots of unity independently can underestimate the rate.
 For square slopes we also determine the exact rate on a budget
-interval from about $0.6525$ to $0.7731$. Its two affine pieces meet
-when the twelfth roots of unity begin to contribute.
+interval from about $0.6525$ to $2.8911$, including both endpoints.
+The rate has seven affine pieces. As the budget increases, the
+first orbit to violate the multiplicity condition for the lower
+bound has order 48. Four of its sixteen roots attain its highest peak.
 \end{abstract}
 
 \section{Setting and main bounds}
@@ -319,38 +321,41 @@ $c>F_0(\bar a_5)/2$, evaluate at $\lambda_0(c)<\bar a_5$ to get
 $F_-(\lambda_0(c))>2c$. Strict decrease proves the claimed separation
 $\lambda_-(c)>\lambda_0(c)$.
 
-\section{An exact two-piece rate for square slopes}\label{sec:squares}
+\section{An exact rate interval for square slopes}\label{sec:squares}
 
 For $f(j)=j^2$, write $L_m(d)=L_{f,m}(d)$ and use the corresponding
 peaks $A_q$. The interval below includes the influence of the unequal fifth-order
 peaks.
 
 \begin{theorem}\label{thm:squares}
-Let $T=\{1,3,4,5,7,8,16\}$ and $S=\sum_{q\in T}\varphi(q)A_q$.
-For each $\lambda\in[9/20,229/500]$, put
+Let $T=\{1,3,4,5,7,8,11,12,13,15,16,20,24\}$.
+The orders with $A_q>A_{48}$ are exactly those in $T$. At each of
+these orders at least half the primitive roots attain the maximum
+for that order. At order 48 exactly four of the sixteen primitive
+roots attain it, with numerators $11,13,35,37$.
+
+For each $\lambda\in[A_{48},229/500]$, put
 \begin{equation}\label{eq:exact-curve}
- 2c=S-27\lambda+4(A_{12}-\lambda)_+.
+ 2c=F_+(\lambda)=\sum_{q\in T}\varphi(q)(A_q-\lambda)_+.
 \end{equation}
 For every sequence of nonnegative integer budgets with
 $d_m\log m/m\to c$, the limit $m^{-1}\log L_m(d_m)$ exists and equals
-$\lambda$. The two affine pieces meet at
-$c_*=(S-27A_{12})/2$, where
-$A_{12}=\frac{1}{12}\log\bigl(64(2+\sqrt3)\bigr)$.
+$\lambda$. The upper budget endpoint $c_*=\tfrac12 F_+(A_{48})$
+is included.
 Every budget in this interval lies above $F_0(\bar a_5)/2$.
 \end{theorem}
 
-Write $c_{\min}=(S-27\cdot0.458)/2$ and
-$c_{\max}=(S+4A_{12}-31\cdot0.450)/2$. Inverting
-\eqref{eq:exact-curve} gives
+Let $r_i$ be the exponent values in Table~\ref{tab:budget}, in
+decreasing order starting at $i=0$, and put $c_i=F_+(r_i)/2$.
+On $[c_i,c_{i+1}]$ the exact rate is
 \[
- \lim_{m\to\infty}\frac{\log L_m(d_m)}m=
- \begin{cases}
- (S-2c)/27, & c_{\min}\le c\le c_*,\\
- (S+4A_{12}-2c)/31, & c_*\le c\le c_{\max}.
- \end{cases}
+ \lambda(c)=r_i-\frac{2(c-c_i)}{N_i},
+ \qquad (N_0,\ldots,N_6)=(27,31,43,51,59,69,77).
 \]
-Table~\ref{tab:budget} gives certified enclosures for the budgets.
-The heights $A_q$ are exact constants. For
+Here $N_i$ is the sum of the totients of the active orders on the
+interior of the interval. For order 12 we obtain
+$A_{12}=\frac{1}{12}\log\bigl(64(2+\sqrt3)\bigr)$.
+All the heights $A_q$ have finite algebraic specifications. For
 $P(X)=\prod_{j<q}(1-X\zeta^{j^2})$, the squared modulus on the unit
 circle is the Laurent polynomial $W(X)=P(X)\overline P(X^{-1})$,
 with the bar denoting coefficient conjugation. The maximum is attained
@@ -364,12 +369,17 @@ set of algebraic critical points determines each period maximum.
 \toprule
  & Growth exponent $\lambda$ & Scaled height budget $c$ \\
 \midrule
-First endpoint & $0.458$ & $(0.652310,0.652660)$ \\
-Change of slope & $A_{12}$ & $(0.674855,0.675515)$ \\
-Last endpoint & $0.450$ & $(0.772930,0.773320)$ \\
+First endpoint & $0.458$ & $0.652474$ \\
+Order 12 & $A_{12}$ & $0.675152$ \\
+Order 13 & $A_{13}$ & $1.223567$ \\
+Order 24 & $A_{24}$ & $1.332263$ \\
+Order 20 & $A_{20}$ & $1.572759$ \\
+Order 11 & $A_{11}$ & $1.818919$ \\
+Order 15 & $A_{15}$ & $2.241874$ \\
+Last endpoint & $A_{48}$ & $2.891129$ \\
 \bottomrule
 \end{tabular}
-\caption{Certified budgets for the exact square-slope interval.}
+\caption{Endpoints and changes of slope. Budget values are rounded.}
 \label{tab:budget}
 \end{table}
 
@@ -445,50 +455,74 @@ Squaring the modulus and taking the difference $h$ between the
 two indices makes the sum over the old index vanish unless
 $q\mid 2kah$. There are $\gcd(2k,q)$ such differences.
 Consequently $|G_q(ka)|^2\leq \gcd(2k,q)/q\leq2k/q$.
-Using \eqref{eq:fourier-upper} with $\rho=1/2$ yields
+Using \eqref{eq:fourier-upper} with $\rho=3/4$ yields
 \[
- A_q\leq \frac{\log 2}{2}+
- \sqrt{\frac{2}{q}}\sum_{k\geq 1}\frac{2^{-k}}{\sqrt k}
- \leq \frac{\log 2}{2}+\sqrt{\frac2q}
-        \left(\frac12+\frac{1}{4\sqrt2}+\frac{1}{4\sqrt3}\right).
+ A_q\leq \frac12\log(4/3)+
+ \sqrt{\frac{2}{q}}\sum_{k\geq 1}\frac{(3/4)^k}{\sqrt k}
+ \leq \frac12\log(4/3)+\sqrt{\frac2q}
+        \left(\frac34+\frac{9}{16\sqrt2}+\frac{27}{64\sqrt3}
+                    +\frac{81}{128}\right).
 \]
-For $q\geq128$ this is strictly less than $9/20$, as may be
-checked with $\log 2<0.694$, $\sqrt2>1.41$, and $\sqrt3>1.73$.
+In the last step the tail uses $\sqrt{k}\geq2$ for $k\geq4$.
+For $q\geq176$, the bounds $\tfrac12\log(4/3)<0.144$,
+$\sqrt{2/q}<0.107$, $\sqrt2>1.41$, and $\sqrt3>1.73$ give
+$A_q<0.3689$.
 
-For $q<128$, multiplication of $a$ by a unit square permutes the
+For $q<176$, multiplication of $a$ by a unit square permutes the
 indices of the period. The substitution $a\mapsto-a$ complex
 conjugates the period product after conjugating the free phase.
 It suffices to check one representative per coset of the
 subgroup of signed squares in $(\Z/q\Z)^\times$, with the unique
-root used at $q=1$. At the active
-orders this subgroup has index at most two, so any maximizing
-representative supplies at least half of the orbit.
+root used at $q=1$.
 
-The script \texttt{verify\_peaks.py} checks all 254 representative
-periods. For each $q$ outside $T\cup\{12\}$ it proves
-$A_q<0.450$. For the eight other orders it proves the enclosures
+The script \texttt{verify\_next\_peak.py} checks all 368 representative
+periods for $q<176$. For each $q$ outside $T\cup\{48\}$ it proves
+$A_q<0.3689$. For the orders in the table it proves the enclosures
 in Table~\ref{tab:peaks}. Each upper bound covers every phase for
 every representative. Each lower bound comes from one explicit
-phase. The precision in the table suffices for identifying all
-active orders and the only internal change of slope.
+phase. At every order in $T$ except 24, a single signed-square
+coset contains at least half the primitive roots.
+
+\paragraph{Order 24.}
+Write $M_a$ for the multiset of $aj^2\bmod q$ as $j$ ranges over
+one period. At $q=24$ the map $r\mapsto12-r$ sends $M_5$ to
+$M_7$, preserving multiplicities. Changing the phase parameter
+from $t$ to $-t-12/24$ therefore identifies the two period
+products in modulus. The two corresponding signed-square cosets
+have union $\{5,7,17,19\}$. The certificate bounds all other
+cosets below $0.338$, while a phase witness gives $A_{24}>0.41587$.
+Exactly four of the eight primitive roots attain the highest peak.
+
+\paragraph{Order 48.}
+The coset representatives are $1,5,7,11$. The first three peaks
+are below $0.326$. The witness $a=11$ and $t=894/1536$ gives
+$A_{48}>0.36898$. The highest peak occurs precisely in the
+coset $\{11,13,35,37\}$, which contains four of the sixteen
+primitive roots.
 
 \begin{table}[ht]
 \centering
-\begin{tabular}{rrrc}
+\begin{tabular}{rrcc}
 \toprule
-Order $q$ & $\varphi(q)$ & Signed-square coset size & Certified interval for $A_q$ \\
+Order $q$ & $\varphi(q)$ & Certified interval for $A_q$ & Witness $(a,1536t)$ \\
 \midrule
-1  & 1 & 1 & $(0.69314,0.69316)$ \\
-3  & 2 & 2 & $(0.56335,0.56337)$ \\
-4  & 2 & 2 & $(0.61396,0.61399)$ \\
-5  & 4 & 2 & $(0.52359,0.52361)$ \\
-7  & 6 & 6 & $(0.46137,0.46140)$ \\
-8  & 4 & 2 & $(0.49385,0.49387)$ \\
-12 & 4 & 2 & $(0.45631,0.45633)$ \\
-16 & 8 & 4 & $(0.47311,0.47314)$ \\
+1  & 1  & $(0.69314,0.69316)$ & $(0,768)$ \\
+3  & 2  & $(0.56335,0.56337)$ & $(1,440)$ \\
+4  & 2  & $(0.61396,0.61399)$ & $(1,576)$ \\
+5  & 4  & $(0.52359,0.52361)$ & $(1,768)$ \\
+7  & 6  & $(0.46137,0.46140)$ & $(4,317)$ \\
+8  & 4  & $(0.49385,0.49387)$ & $(3,320)$ \\
+11 & 10 & $(0.39810,0.39812)$ & $(1,518)$ \\
+12 & 4  & $(0.45631,0.45633)$ & $(1,640)$ \\
+13 & 12 & $(0.42093,0.42095)$ & $(1,768)$ \\
+15 & 8  & $(0.38584,0.38586)$ & $(1,270)$ \\
+16 & 8  & $(0.47311,0.47314)$ & $(3,899)$ \\
+20 & 8  & $(0.40644,0.40646)$ & $(1,576)$ \\
+24 & 8  & $(0.41587,0.41590)$ & $(5,576)$ \\
+48 & 16 & $(0.36898,0.36899)$ & $(11,894)$ \\
 \bottomrule
 \end{tabular}
-\caption{The orders that can contribute on the stated exponent interval.}
+\caption{The orders with $A_q\geq A_{48}$ and a lower-bound witness at each order.}
 \label{tab:peaks}
 \end{table}
 
@@ -516,7 +550,7 @@ used here. Cells are bisected until every cell product upper bound
 is strictly below the lower bound for $e^{q\lambda}$ at the order's
 upper threshold $\lambda$. A lower witness uses the reverse
 comparison with an upper bound for the exponential. This yields a
-finite certificate, with the deepest grid of width $2^{-18}$.
+finite certificate, with the deepest grid of width $2^{-19}$.
 
 \paragraph{The twelfth-order peak in closed form.}
 At numerator $a=1$, the residues modulo 12 are $0,9$ with
@@ -542,10 +576,10 @@ This proves the claimed value of $A_{12}$.
 
 \subsection{Inverting the budget}
 
-For the target $\lambda$, let $\mathcal A=\{q:A_q>\lambda\}$.
-The order classification shows
-$F_+(\lambda)=S-27\lambda+4(A_{12}-\lambda)_+$ and every member of
-$\mathcal A$ satisfies the highest-peak multiplicity hypothesis.
+For the target $\lambda\in[A_{48},229/500]$, let
+$\mathcal A=\{q:A_q>\lambda\}$. This set is contained in $T$ and
+every member satisfies the highest-peak multiplicity hypothesis.
+The order classification gives \eqref{eq:exact-curve}.
 Theorem~\ref{thm:bounds}(1) gives upper rate at most $\lambda$.
 If the lower rate were below $\lambda$, choose $b,\alpha$ with
 the lower rate below $b<\alpha<\lambda$. Use \eqref{eq:sharp-lower}
@@ -555,14 +589,18 @@ multipliers. Dividing by $m$ and passing to the limit gives
  2c\ \geq\ \sum_{q\in\mathcal A}\varphi(q)(A_q-\alpha)
  \ >\ F_+(\lambda)=2c.
 \]
-This contradiction includes both endpoints and the change of slope.
-The script also certifies $\bar a_5>0.458$ by bounding the two
-fifth-order peak heights below. Hence
+This contradiction includes both endpoints and every change of slope.
+At $\lambda=A_{48}$ the order-48 term is zero, so its roots are
+outside $\mathcal A$. For $c>c_*$ the proposed rate $\lambda_+(c)$
+is below $A_{48}$. Order 48 is then active and the half-orbit
+hypothesis of the degree bound fails. Whether the rate still
+equals $\lambda_+(c)$ beyond $c_*$ remains open here.
+
+The fifth-order calculation certifies $\bar a_5>0.458$ by
+bounding both peak heights below. Hence
 $2c=F_+(\lambda)\geq F_0(\lambda)>F_0(\bar a_5)$ throughout the
 interval. Theorem~\ref{thm:bounds}(3) then implies that the
 independent-root budget gives a strictly smaller exponent here.
-Other positive square-slope budgets outside the initial regime
-and the interval in Theorem~\ref{thm:squares} may still have a gap between the available bounds.
 
 \section{Related work}
 
@@ -586,10 +624,12 @@ gives the exact interval for the degree-constrained minimum.
 \section{Reproducibility}
 
 The \href{https://github.com/spacexun2/bb6-research/tree/main/cards/006-polynomial-slopes}{code and reproduction instructions}
-cover three checks. The scripts verify the fifth-order peak comparison
-and finite arrays, certify every phase class left by the Gauss-sum
-estimate, and independently recover the classification by bracketing
-critical points between consecutive zero phases.
+include a finite-array check, the phase certificates, and an independent
+stationary-point check. The latter brackets the unique critical point
+between each pair of consecutive zero phases, and obtains
+\[
+ 2.891129104679765<c_*<2.891129104770867.
+\]
 
 \paragraph{AI assistance.}
 Codex assisted with the derivation, computation, and preparation of
