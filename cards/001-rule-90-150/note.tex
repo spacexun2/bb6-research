@@ -14,7 +14,7 @@
 \newcommand{\Lbit}{\operatorname{lowbit}}
 \title{Maximum Transients in Rule 90 Rings\\with Two Rule 150 Sites}
 \author{Xiang Qiu}
-\date{29 November 2026}
+\date{29 November 2026\\Version 1.1.0}
 
 \begin{document}
 \maketitle
@@ -163,6 +163,21 @@ giving $\tau\geq3$ instead of $1$. Thus no allowed distance on an odd
 ring satisfies the distance formula.
 \end{proof}
 
+\begin{corollary}[Random initial state]\label{cor:random}
+In the even-ring case of Theorem~\ref{thm:two}, suppose the maximum
+transient $h$ is positive. If the initial state is drawn uniformly from
+$\F^n$, its transient $T$ satisfies $\Pr(T=h)=3/4$.
+\end{corollary}
+
+\begin{proof}
+After $h-1$ steps the state is uniform on $\operatorname{im} B^{h-1}$,
+since every point in that image has the same number of preimages. The
+cyclic states form $\operatorname{im} B^h$. By the kernel dimensions in
+Theorem~\ref{thm:two}, this subspace has codimension two in
+$\operatorname{im} B^{h-1}$. Therefore $\Pr(T\leq h-1)=1/4$. Since
+$T\leq h$ for every initial state, $\Pr(T=h)=3/4$.
+\end{proof}
+
 \paragraph{One marked site.}
 Here $M=A^nU$ and its trace is $(x+1)F_n$, using
 $\tr(AU)=x+1$ and $\tr U=0$. For odd $n$ it has no zero root. For even
@@ -179,8 +194,12 @@ Zaslavsky \cite[Theorem~3.1]{sinha}. The use of the zero order of the
 minimal polynomial for the transient is standard
 \cite[\S3, p.~251]{sutner}.
 
-There is also a short route from Cattell's Theorem~3.28 to equal zero
-blocks for any even ring with an even number of marks. To see this,
+\clearpage
+\subsection*{Derivation from the parity theorem}
+
+Cattell's Theorem~3.28 can be used to show that in an even ring with
+an even number of marks, the zero blocks, if present, have equal size.
+To see this,
 write $D=M+I=x^k W$ with $k$ the minimum entry order and
 $W(0)=\left(\begin{smallmatrix}a&b\\c&f\end{smallmatrix}\right)\ne0$.
 Apply the parity theorem to the cyclic rule word and to the words with
@@ -202,11 +221,12 @@ and an alternative direct calculation of kernel growth. The literature
 checked for this note establishes the general tools and some small
 examples. Priority for the closed distance formula remains unresolved.
 
-\clearpage
 \section{Reproducibility}
 
-The accompanying Python script uses only the standard library and exact
-binary arithmetic. It checks 20,972 configurations through polynomial
+The Python script and reference data are available in
+\href{https://github.com/spacexun2/bb6-research/releases/tag/001-v1.1.0}{GitHub release 001-v1.1.0}.
+The script uses only the standard library and exact binary arithmetic.
+It checks 20,972 configurations through polynomial
 transfer products and an independent open-chain continuant for the
 characteristic polynomial. A separate calculation iterates bases of
 the images over $\F$ for 4,366 configurations. This covers every
@@ -227,7 +247,7 @@ citations and reproduction files are supplied for independent inspection.
 \bibitem{cattell}
 K.~M. Cattell, \emph{Characteristic Polynomials of One-Dimensional
 Linear Hybrid Cellular Automata}, PhD thesis, University of Victoria,
-1995. \href{https://dspace.library.uvic.ca/bitstream/handle/1828/9439/Cattell_KevinMichael_PhD_1995.pdf?isAllowed=y\&sequence=1}{University of Victoria digital copy}.
+1995. \href{https://dspace.library.uvic.ca/bitstream/handle/1828/9439/Cattell_KevinMichael_PhD_1995.pdf?isAllowed=y\&sequence=1}{University of Victoria digital repository, 1828/9439}.
 
 \bibitem{nandi}
 S. Nandi and P. Pal Chaudhuri, Analysis of periodic and intermediate
@@ -238,11 +258,13 @@ boundary 90/150 cellular automata, \emph{IEEE Trans. Comput.}
 \bibitem{sinha}
 D. Sinha, B. Kaur and T. Zaslavsky, The characteristic polynomial of a
 graph containing loops, \emph{Discrete Appl. Math.} 300 (2021),
-97--106. \href{https://people.math.binghamton.edu/zaslav/Tpapers/cpgl.pdf}{Author manuscript}.
+97--106. \href{https://arxiv.org/abs/2005.06903}{arXiv:2005.06903}
+and \href{https://people.math.binghamton.edu/zaslav/Tpapers/cpgl.pdf}{author manuscript}.
 
 \bibitem{sutner}
 K. Sutner, Decomposition of additive cellular automata,
 \emph{Complex Systems} 13 (2001), 245--270.
-\href{https://content.wolfram.com/sites/13/2018/02/13-3-4.pdf}{Journal PDF}.
+\url{https://www.complex-systems.com/abstracts/v13_i03_a04/}.
+\href{https://content.wolfram.com/sites/13/2018/02/13-3-4.pdf}{Full text}.
 \end{thebibliography}
 \end{document}
