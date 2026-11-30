@@ -1,0 +1,242 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\norm}[2]{\lVert #1\rVert_{#2}}
+
+\title{A lower bound for even exact-distance domination in grid graphs}
+\author{Xiang Qiu}
+\date{30 November 2026}
+\hypersetup{
+  pdftitle={A lower bound for even exact-distance domination in grid graphs},
+  pdfauthor={Xiang Qiu}
+}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For each even integer \(k\geq4\), an exact-distance \(k\)-dominating
+set in an \(m\)-by-\(n\) grid has at least \(\lceil mn/(4k-1)\rceil\)
+vertices. This raises the asymptotic density lower bound of Das, Das,
+and Sadhukhan from \(1/(4k)\) to \(1/(4k-1)\). In a covering of the
+infinite lattice, the new local estimate forces four shared shell
+vertices at every centre. Within each parity class, the shells become
+square perimeters.
+\end{abstract}
+
+\section{The bound}
+
+In the rectangular grid \(G_{m,n}\), the vertex set is
+\(\{0,\ldots,m-1\}\times\{0,\ldots,n-1\}\), and graph distance is
+Manhattan distance. A set \(D\) is exact-distance \(k\)-dominating
+if each vertex outside \(D\) is at distance exactly \(k\) from some
+vertex in \(D\). Thus a selected vertex covers itself and the vertices
+on its distance-\(k\) shell that belong to the grid. Write
+\(\gamma_k(m,n)\) for the minimum size of \(D\).
+
+The square-grid density \(\delta_k=\lim_{n\to\infty}\gamma_k(n,n)/n^2\)
+exists by \cite[Proposition~2.2]{dds}. For even \(k\geq4\), Das, Das,
+and Sadhukhan proved \(\delta_k\geq1/(4k)\) and singled out improving
+the overlap argument as a further direction
+\cite[Theorem~3.11 and Section~5]{dds}.
+Their upper bound is \((k-1)/(3k^2-k-1)\)
+\cite[Theorem~4.7]{dds}.
+
+\begin{theorem}\label{thm:bound}
+For all positive integers \(m,n\) and all even integers \(k\geq4\),
+\[
+  \gamma_k(m,n)\ \geq\ \left\lceil\frac{mn}{4k-1}\right\rceil.
+\]
+In particular, \(\delta_k\geq1/(4k-1)\).
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{cccc}
+\toprule
+\(k\) & Lower bound from \cite{dds} & New lower bound & Upper bound from \cite{dds} \\
+\midrule
+4 & \(1/16\) & \(1/15\) & \(3/43\) \\
+6 & \(1/24\) & \(1/23\) & \(5/101\) \\
+8 & \(1/32\) & \(1/31\) & \(7/183\) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{The local square-perimeter estimate}
+
+For \(r\geq2\) an integer and \(v\in\Z^2\), set
+\(S_r(v)=\{w\in\Z^2:\norm{w-v}{\infty}=r\}\) and
+\(T_r(v)=\{v\}\cup S_r(v)\). Set \(H=\{w\in\Z^2:\norm{w}{\infty}=1\}\).
+
+\begin{lemma}\label{lem:local}
+If \(A\subseteq\Z^2\setminus\{0\}\) satisfies
+\(H\subseteq\bigcup_{v\in A}T_r(v)\), then
+\[
+  \left|S_r(0)\cap\bigcup_{v\in A} S_r(v)\right|\ \geq\ 4.
+\]
+\end{lemma}
+
+\begin{proof}
+Discard any centre \(v\) for which \(T_r(v)\cap H=\varnothing\).
+The remaining centres have \(\norm{v}{\infty}\leq r+1\leq 2r-1\).
+If any of them lies on an axis, take it to be \((a,0)\) by symmetry.
+The top edges of its square and the square about \(0\) have
+\(2r+1-|a|\geq 2\) lattice points in common. The bottom edges share
+the same number, which gives the required four points.
+
+We may therefore assume all remaining centres have both coordinates
+nonzero. For a centre \(v=(a,b)\) with \(a,b>0\), the perimeter
+intersection consists of the two points
+\[
+  (r,b-r),\qquad (a-r,r).
+\]
+Indeed, the west and south sides of the square at \(0\) lie outside
+the square at \(v\), and the east and north sides of the square at
+\(v\) lie outside the square at \(0\). Of the four remaining sides,
+the parallel pairs do not meet, and the perpendicular pairs give
+the displayed points. They lie strictly inside the east and north
+sides of the square at \(0\) because \(1\leq a,b\leq 2r-1\).
+Reflections give the corresponding pair of points on adjacent
+sides for each quadrant. The pair determines the quadrant and
+both coordinates of \(v\), so different centres give different
+pairs.
+
+Suppose there are at most three intersection points in total.
+A pair can only join points on adjacent sides, and the side
+adjacency graph is the cycle on four sides. The graph on the
+intersection points whose edges join adjacent sides is therefore
+triangle-free. It has at most two edges on at most three vertices,
+so at most two centres remain.
+
+A single centre cannot cover \(H\). Reflect it to \((a,b)\) with
+\(a,b>0\). If \(b\geq r\), each of the three points of \(H\) in
+the row \(y=-1\) has vertical distance at least \(r+1\).
+If \(b<r\), each of the three points of \(H\) in the row \(y=1\)
+has vertical distance less than \(r\). In that row a shell point
+with \(x\in\{-1,0,1\}\) must satisfy \(a-x=r\), since
+\(a\geq1\). This gives at most one point, and the centre itself
+can contribute at most one more.
+
+For two centres, the two distinct pairs share a point. Use a
+symmetry of the square to place that point at \((r,t)\) on
+the east side, with \(-r<t<r\). Both centres have positive
+first coordinate. The second coordinate for each centre is
+\(t+r\) if positive and \(t-r\) if negative, by the intersection
+formula and its reflection.
+
+If their second coordinates have opposite signs, their absolute
+values sum to \(2r\). Reflect in the horizontal axis if necessary
+so that the positive coordinate is at least \(r\) and the
+negative coordinate has absolute value at most \(r\). The positive
+centre covers none of the three points in row \(y=-1\). For the
+negative centre that row is at vertical distance less than \(r\).
+There is at most one shell hit, by \(a-x=r\), and at most one
+additional hit at the centre itself. Thus the row is not covered.
+
+If their second coordinates have the same sign, reflect so they
+have the same positive second coordinate \(b\). For \(b\geq r\),
+row \(y=-1\) is missed by both centres. For \(b<r\), each has
+at most one shell hit in row \(y=1\). To cover all three points,
+one of the centres must be on one of the three points in that
+row. With positive first coordinate the only choice is \((1,1)\).
+It must hit a second point in that row, at \(x=1-r\), so \(r=2\)
+and this point is \((-1,1)\). To reach the remaining point
+\((0,1)\), the other centre must be \((2,1)\). But \((1,0)\)
+is at distance \(1\) from both centres and is covered by neither.
+This is the last possibility, proving the lemma.
+\end{proof}
+
+The bound in Lemma~\ref{lem:local} is attained for its local
+hypothesis. The two centres \((r-1,r-1)\) and \((1-r,1-r)\)
+cover \(H\): each point of \(H\) has a coordinate \(-1\) or \(1\),
+and the corresponding opposite centre is at distance \(r\).
+Their perimeter intersections supply two points on each of two
+disjoint pairs of sides, giving four points in total.
+
+\section{From the lattice to finite grids}
+
+We first work in \(\Z^2\) with Manhattan distance. Let \(D_*\)
+be any set whose centres cover the lattice by their closed
+exact-distance \(k\) coverage sets. Fix \(u\in D_*\) and
+write \(k=2r\). Translation by \(-u\) identifies the parity
+class of \(u\) with the points \((x,y)\) for which \(x+y\)
+is even. On this class use the bijection
+\[
+   (x,y)\longmapsto ((x+y)/2,(x-y)/2)\in\Z^2.
+\]
+Its inverse sends \((p,q)\) to \((p+q,p-q)\), and
+\(|p+q|+|p-q|=2\max(|p|,|q|)\). Consequently a
+Manhattan distance-\(k\) shell becomes a square perimeter
+of radius \(r\), and the distance-two shell of \(u\) becomes \(H\).
+A centre from the other parity class cannot cover a point of
+this class. Since \(u\) also does not cover its own distance-two
+shell, the other centres in its parity class cover \(H\).
+Lemma~\ref{lem:local} therefore implies that at least four
+vertices of the Manhattan distance-\(k\) shell of \(u\) lie
+on another selected centre's distance-\(k\) shell.
+
+Now take an exact-distance \(k\)-dominating set \(D\) of
+\(G_{m,n}\). Repeat \(D\) by translations by multiples of
+\((m,0)\) and \((0,n)\) to obtain \(D_*\). Each vertex of
+the lattice has a witness from its own translated tile, for
+grid distances agree with lattice distances inside that tile.
+This replication uses the same principle as
+\cite[Remark~5.1]{dds}. Let \(P\) be the tile of \(mn\)
+vertices and \(d=|D|\). Write
+\(B=\{0\}\cup\{b\in\Z^2:\norm{b}{1}=k\}\) and let
+\(c(x)=\sum_{b\in B}\mathbf{1}_{D_*}(x-b)\) be the
+coverage multiplicity at \(x\). The functions in this sum
+are periodic. Translating \(P\) by any \(b\) permutes the
+period classes, so
+\[
+  \sum_{x\in P} c(x)=|B|d=(4k+1)d.
+\]
+The overlap charge used in \cite[Section~3]{dds} is the
+excess \(E=\sum_{x\in P}(c(x)-1)=(4k+1)d-mn\).
+Here \(c(x)\geq1\) for every \(x\).
+Counting incidences at multiply covered points and shifting
+the tile sums, we obtain
+\[
+\begin{aligned}
+ \sum_{\substack{x\in P\\ c(x)\geq 2}}c(x)
+ &=\sum_{b\in B}\sum_{y\in P}
+      \mathbf{1}_{D_*}(y)\mathbf{1}_{\{c(y+b)\geq2\}}\\
+ &=\sum_{y\in D}\bigl|\{b\in B:c(y+b)\geq2\}\bigr|
+ \ \geq\ 4d.
+\end{aligned}
+\]
+The final inequality is the local estimate applied at each
+centre. Since \(c(x)\leq2(c(x)-1)\) when \(c(x)\geq2\), the
+same incidence sum is at most \(2E\). It follows that
+\((4k+1)d-mn\geq2d\), or \(mn\leq(4k-1)d\).
+Minimizing over \(D\) and then taking the square-grid limit
+proves Theorem~\ref{thm:bound}.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{check\_local\_overlap.py} checks the
+local estimate directly in Manhattan coordinates for every
+even \(k=4,6,\ldots,24\). It enumerates admissible unions
+with at most three shared shell vertices and checks a
+four-vertex example at each distance. The proof above is
+uniform in \(k\).
+
+\paragraph{AI assistance.}
+AI tools assisted with literature search, derivation, checking,
+and preparation of this note.
+
+\begin{thebibliography}{1}
+\bibitem{dds}
+Sandip Das, Sweta Das, and Arpan Sadhukhan.
+\emph{Exact-Distance Domination in Grid Graphs}.
+\href{https://arxiv.org/html/2607.29648v2}{arXiv:2607.29648v2},
+3 August 2026.
+\end{thebibliography}
+\end{document}
