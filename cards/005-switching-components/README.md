@@ -2,7 +2,7 @@
 
 Xiang Qiu · Research note · Revision 1 · 29 November 2026
 
-- [English research note (PDF)](note.pdf) · [LaTeX source](note.tex)
+- **[Diderot preprint (OA:a651145f)](https://projectdiderot.com/papers/a651145f-4e35-46a0-969a-a7a68e3638bc)** · [English research note (PDF)](note.pdf) · [LaTeX source](note.tex)
 - [Construction verifier](check_witnesses.py) · [Exact finite minima verifier](verify_small_minima.py)
 
 Take two different integer images with the same line sums in the directions $(1,0),\ldots,(1,m-1)$. The bounding box of their nonzero difference has the minimum horizontal span $m$, corresponding to $m+1$ columns. Let $L_m(d)$ be the smallest sum of absolute differences between the images when the vertical span is at most $m(m-1)/2+d$.
@@ -37,3 +37,17 @@ The first script checks the rectangular support and the vanishing of every requi
 An independent AI review reconstructed the key estimates, ran both scripts in isolation, and cross-checked the finite minima with a separate implementation.
 
 To rebuild the note and its figure, run `pdflatex -halt-on-error note.tex` twice with a LaTeX installation that includes TikZ, Latin Modern, and booktabs.
+
+## Citation
+
+Cite the [Diderot preprint OA:a651145f](https://projectdiderot.com/papers/a651145f-4e35-46a0-969a-a7a68e3638bc). The manuscript and reproduction files for this version are available at [GitHub commit `08f5df6`](https://github.com/spacexun2/bb6-research/tree/08f5df6ca629fc56942ad3d4548b7d3e923dec0d/cards/005-switching-components).
+
+```bibtex
+@misc{qiu2026minimummass,
+  author = {Qiu, Xiang},
+  title = {Minimum-mass switching components at minimum width},
+  year = {2026},
+  howpublished = {Diderot preprint {OA:a651145f}},
+  url = {https://projectdiderot.com/papers/a651145f-4e35-46a0-969a-a7a68e3638bc}
+}
+```
