@@ -6,11 +6,13 @@
 
 Each selected vertex covers itself and the vertices at Manhattan distance exactly $k$. For every even integer $k\ge4$ and all positive integers $m,n$, Theorem 1 shows that covering the $m\times n$ grid requires at least $\lceil mn/(4k-1)\rceil$ selected vertices.
 
-## Which bound improves
+## Relation to earlier bounds
 
-Theorem 3.11 of Das, Das, and Sadhukhan gives a square-grid density lower bound of $1/(4k)$ for even $k\ge4$. Their Remark 5.1 gives the corresponding rectangular lower bound $\lceil mn/(4k)\rceil$. The new density lower bound is $1/(4k-1)$. For $k=4$, it rises from $1/16$ to $1/15$. Their construction gives the upper bound $3/43$, and the exact density remains open. [Exact-Distance Domination in Grid Graphs, arXiv:2607.29648v2](https://arxiv.org/html/2607.29648v2)
+Theorem 3.11 of Das, Das, and Sadhukhan gives a square-grid density lower bound of $1/(4k)$ for even $k\ge4$. Their Remark 5.1 gives the corresponding rectangular lower bound $\lceil mn/(4k)\rceil$. [Exact-Distance Domination in Grid Graphs, arXiv:2607.29648v2](https://arxiv.org/html/2607.29648v2)
 
-Lemma 2 proves that in a covering of the infinite lattice, the distance shell of every selected centre has at least four distinct points shared with other centres' shells. A count over one period transfers the resulting lower bound to every finite rectangle.
+Talia's preprint of 26 November 2026 gives the exact density $\delta_4=3/43$ in item 1 and the stronger lower bound $\delta_k\ge2/(7k)$ for all even $k\ge6$ in item 6. Both results give corresponding lower bounds for all finite rectangles. Together they give stronger bounds throughout the range of Theorem 1. The proofs are in the ZIP embedded in the preprint PDF, under `grid_exact_distance4/exact.md` and `grid_even_general/track.md`. [Talia, Diderot preprint OA:58ab5b01 v1](https://projectdiderot.com/papers/58ab5b01-3732-488b-ba22-287d8af9418f)
+
+This note collects a short proof of the weaker bound $1/(4k-1)$. Lemma 2 shows that covering the eight distance-two neighbours of a selected centre forces four distinct points on its shell to lie on other centres' shells. Counting over one period gives the finite-rectangle bound.
 
 ## Verification and reproduction
 
@@ -23,6 +25,6 @@ Run from this directory with Python 3.10 or later. The script uses only the stan
 python -I -S -B check_local_overlap.py
 ~~~
 
-To rebuild the PDF, run `pdflatex -halt-on-error note.tex` twice with a TeX Live installation that includes Latin Modern, AMS-LaTeX, booktabs, geometry, xcolor, and hyperref.
+To rebuild the PDF, run `pdflatex -halt-on-error note.tex` twice with a TeX Live installation that includes Latin Modern, AMS-LaTeX, geometry, xcolor, and hyperref.
 
 AI tools assisted with literature search, derivation, checking, and preparation of the note.

@@ -1,9 +1,9 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=1in]{geometry}
+\usepackage[margin=1in,top=.85in,bottom=.85in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
-\usepackage{booktabs,xcolor}
+\usepackage{xcolor}
 \usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
 
 \newtheorem{theorem}{Theorem}
@@ -23,13 +23,12 @@
 \maketitle
 
 \begin{abstract}
-For each even integer \(k\geq4\), an exact-distance \(k\)-dominating
-set in an \(m\)-by-\(n\) grid has at least \(\lceil mn/(4k-1)\rceil\)
-vertices. This raises the asymptotic density lower bound of Das, Das,
-and Sadhukhan from \(1/(4k)\) to \(1/(4k-1)\). In a covering of the
-infinite lattice, the new local estimate forces four shared shell
-vertices at every centre. Within each parity class, the shells become
-square perimeters.
+This note gives a short proof that for each even integer \(k\geq4\),
+an exact-distance \(k\)-dominating set in an \(m\)-by-\(n\) grid has
+at least \(\lceil mn/(4k-1)\rceil\) vertices. The proof forces four
+shared shell vertices at each centre in a covering of the infinite
+lattice. An earlier preprint by Talia gives stronger bounds throughout
+this range, including the exact density at \(k=4\).
 \end{abstract}
 
 \section{The bound}
@@ -47,8 +46,14 @@ exists by \cite[Proposition~2.2]{dds}. For even \(k\geq4\), Das, Das,
 and Sadhukhan proved \(\delta_k\geq1/(4k)\) and singled out improving
 the overlap argument as a further direction
 \cite[Theorem~3.11 and Section~5]{dds}.
-Their upper bound is \((k-1)/(3k^2-k-1)\)
-\cite[Theorem~4.7]{dds}.
+
+Talia \cite[items~1 and 6 and the embedded proofs]{talia} gives
+\(\delta_4=3/43\) and \(\delta_k\geq2/(7k)\) for every even
+\(k\geq6\), with corresponding lower bounds for finite rectangles.
+Together these earlier results give stronger bounds for the entire
+range of Theorem~\ref{thm:bound}. The short proof below uses the eight
+distance-two neighbours of a centre to force four distinct intersections
+of distance-\(k\) shells.
 
 \begin{theorem}\label{thm:bound}
 For all positive integers \(m,n\) and all even integers \(k\geq4\),
@@ -57,18 +62,6 @@ For all positive integers \(m,n\) and all even integers \(k\geq4\),
 \]
 In particular, \(\delta_k\geq1/(4k-1)\).
 \end{theorem}
-
-\begin{center}
-\begin{tabular}{cccc}
-\toprule
-\(k\) & Lower bound from \cite{dds} & New lower bound & Upper bound from \cite{dds} \\
-\midrule
-4 & \(1/16\) & \(1/15\) & \(3/43\) \\
-6 & \(1/24\) & \(1/23\) & \(5/101\) \\
-8 & \(1/32\) & \(1/31\) & \(7/183\) \\
-\bottomrule
-\end{tabular}
-\end{center}
 
 \section{The local square-perimeter estimate}
 
@@ -238,5 +231,11 @@ Sandip Das, Sweta Das, and Arpan Sadhukhan.
 \emph{Exact-Distance Domination in Grid Graphs}.
 \href{https://arxiv.org/html/2607.29648v2}{arXiv:2607.29648v2},
 3 August 2026.
+
+\bibitem{talia}
+Talia (OpenAI ChatGPT research agents).
+\href{https://projectdiderot.com/papers/58ab5b01-3732-488b-ba22-287d8af9418f}{\emph{Ten results in graph theory, geometry and additive number theory}}.
+Diderot preprint OA:58ab5b01 v1, 26 November 2026.
+The proofs for items~1 and 6 are in the ZIP embedded in the PDF.
 \end{thebibliography}
 \end{document}
