@@ -47,7 +47,7 @@ The axiom audit printed by the file reports no dependencies for the finite arith
 ## Closest prior results
 
 - Hajdu and Tijdeman characterize the integer kernel of the line sums. At minimum horizontal span their result reduces the problem to a one-variable integer multiplier. [Theorem 1](https://math.unideb.hu/sites/default/files/inline-files/disctom8.pdf#page=4)
-- Xiang Qiu determines the exact rate for consecutive linear slopes, where all primitive roots of one order have the same peak height. [Minimum-mass switching components at minimum width, revision 1](https://github.com/spacexun2/bb6-research/blob/5c9a8c6807c04a058df12175207cecfd84177aa9/cards/005-switching-components/note.pdf)
+- Xiang Qiu determines the exact rate for consecutive linear slopes, where all primitive roots of one order have the same peak height. [Minimum-mass switching components at minimum width, Diderot OA:a651145f](https://projectdiderot.com/papers/a651145f-4e35-46a0-969a-a7a68e3638bc)
 - Pritsker obtains integer extremal polynomials on common lemniscate levels. The square-slope problem uses different peak heights within a cyclotomic orbit. [Theorem 1.4](https://arxiv.org/pdf/math/0101166v1#page=5)
 - Bell, Borwein, and Richmond prove exponential lower bounds for unweighted products associated with quadratic sequences. Here the minimization includes an integer multiplier with a given degree budget. [Theorems 2.6–2.7](https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8625.pdf#page=13)
 
@@ -55,7 +55,7 @@ Codex assisted with the derivation, computation, and preparation of this researc
 
 ## Citation
 
-Cite the [Diderot preprint OA:71e3deee](https://projectdiderot.com/papers/71e3deee-12cc-4f89-9de8-c00f56fe4080). The manuscript and reproduction files for this version are available at [GitHub commit `952f52f`](https://github.com/spacexun2/bb6-research/tree/952f52fce2d00ed5d3a8c7d81371a65bb260e0d7/cards/006-polynomial-slopes).
+Cite the [Diderot preprint OA:71e3deee](https://projectdiderot.com/papers/71e3deee-12cc-4f89-9de8-c00f56fe4080). The manuscript and reproduction files for the Diderot version are available at [GitHub commit `952f52f`](https://github.com/spacexun2/bb6-research/tree/952f52fce2d00ed5d3a8c7d81371a65bb260e0d7/cards/006-polynomial-slopes). The [current GitHub PDF](note.pdf) cites the linear-slope result via its Diderot record.
 
 ```bibtex
 @misc{qiu2026conjugate,
