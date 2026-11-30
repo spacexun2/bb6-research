@@ -2,7 +2,7 @@
 
 **Xiang Qiu · 30 November 2026**
 
-[English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_next_peak.py) · [Independent peak check](crosscheck_next_peak.py) · [Lean certificate for order 48](lean/Order48.lean)
+**[Diderot preprint (OA:71e3deee)](https://projectdiderot.com/papers/71e3deee-12cc-4f89-9de8-c00f56fe4080)** · [English PDF](note.pdf) · [LaTeX source](note.tex) · [Finite array verifier](verify_witnesses.py) · [Square-period certificate](verify_next_peak.py) · [Independent peak check](crosscheck_next_peak.py) · [Lean certificate for order 48](lean/Order48.lean)
 
 Fix the horizontal span at the smallest value that permits two integer multisets to have identical projections. This note asks how increasing the available height changes the least nonzero mass of the difference. For directions \((1,f(j))\) from a fixed integer polynomial of degree at least two, the note gives upper and lower bounds on the exponential rate, an exact small-budget regime, and a necessary and sufficient condition for subexponential mass. For square slopes, it proves that treating individual roots of unity independently underestimates the rate throughout a range of budgets.
 
@@ -52,3 +52,17 @@ The axiom audit printed by the file reports no dependencies for the finite arith
 - Bell, Borwein, and Richmond prove exponential lower bounds for unweighted products associated with quadratic sequences. Here the minimization includes an integer multiplier with a given degree budget. [Theorems 2.6–2.7](https://matwbn.icm.edu.pl/ksiazki/aa/aa86/aa8625.pdf#page=13)
 
 Codex assisted with the derivation, computation, and preparation of this research note. Separate AI reviewers checked the proofs and the exact certificates.
+
+## Citation
+
+Cite the [Diderot preprint OA:71e3deee](https://projectdiderot.com/papers/71e3deee-12cc-4f89-9de8-c00f56fe4080). The manuscript and reproduction files for this version are available at [GitHub commit `952f52f`](https://github.com/spacexun2/bb6-research/tree/952f52fce2d00ed5d3a8c7d81371a65bb260e0d7/cards/006-polynomial-slopes).
+
+```bibtex
+@misc{qiu2026conjugate,
+  author = {Qiu, Xiang},
+  title = {Conjugate constraints on minimum-mass switching components},
+  year = {2026},
+  howpublished = {Diderot preprint {OA:71e3deee}},
+  url = {https://projectdiderot.com/papers/71e3deee-12cc-4f89-9de8-c00f56fe4080}
+}
+```
