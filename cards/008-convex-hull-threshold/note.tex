@@ -1,0 +1,186 @@
+\documentclass[10pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[margin=0.85in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Uniqueness at the threshold for a three-object convex hull},
+  pdfauthor={Xiang Qiu},pdfsubject={Equality in a planar convex hull area bound}}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}[proposition]{Corollary}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\TK}{\cite{Khandhawit}}
+
+\title{Uniqueness at the threshold for a three-object convex hull}
+\author{Xiang Qiu\\{\small Independent researcher}}
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+In Khandhawit's Theorem~2.7 \TK, it \textquotedblleft remains open\textquotedblright{} whether the
+second minimizing angle pair at \(a=a_c\) attains the hull area bound.
+We exclude this pair by testing the supporting lines equality would
+require. This answers the equality question at a single parameter.
+The minimum area and the known bounds for Moser's worm problem stay
+the same. The public results examined did not include this endpoint exclusion.
+
+\begin{proposition}\label{prop:threshold}
+Let \(L\) be a unit segment, \(T\) an equilateral triangle of side
+\(1/2\), and \(R(a)\) a rectangle of sides \(a\) and \(b=(1-a)/2\).
+At \(a=a_c\), in the notation of \TK, every placement with reduced
+angles \((\phi_\times(a_c),\theta_*(a_c))\) has convex hull area
+strictly greater than \(A_*(a_c)\).
+\end{proposition}
+
+Here \(\theta_*(a)\) solves
+\(\sin\theta+(\sqrt3-4b)\cos\theta=\sqrt3 a\) in \((0,\pi/6)\).
+Put \(A_*(a)=\tfrac14\cos(\pi/6-\theta_*(a))\).
+The crossing angle \(\phi_\times(a)\) solves
+\(2\sin\phi=\cos(\pi/6+\theta_*(a)-\phi)\) between \(\theta_*(a)\) and
+\(\pi/6\). The threshold \(a_c\) is the unique \(a\in[1/3,1)\) with
+\((a\sin\phi_\times(a)+b\cos\phi_\times(a))/2=A_*(a)\).
+These are \TK, (37)--(38) and (41)--(44).
+
+\begin{proof}
+Set \(a=a_c\), \(\phi=\phi_\times(a)\), \(\theta=\theta_*(a)\), and
+\[
+ d=\phi-\theta,\qquad c=\cos\phi,\quad s=\sin\phi,\qquad
+ C=\cos d,\quad S=\sin d,\qquad z=\sqrt3 .
+\]
+By \TK, Lemmas~2.2--2.3 and Proposition~2.4, we have
+\(0<\theta<\phi<\pi/6\) and \(15/32<a<1/2\).
+Take \(L\) horizontal before rotating the coordinates, with \(L_2\) to
+the right of \(L_1\). In rectangle coordinates \((u,v)\) along
+\(e_\phi,e_\phi^\perp\), with the origin translated, we have
+\(L_1=(0,s)\), \(L_2=(c,0)\). First take the actual triangle direction
+to be \(\theta\) modulo \(2\pi/3\). With \(T_1,T_2,T_3\) in the
+order defined by the sides from \(T_1\) in directions \(\theta\) and
+\(\theta+\pi/3\), the differences in rectangle coordinates are
+\begin{equation}\label{eq:vertices}
+ T_2-T_1=(C/2,-S/2),\qquad
+ T_3-T_1=((C+zS)/4,(zC-S)/4).
+\end{equation}
+
+Write \(K=\conv(L\cup T\cup R(a))\). The threshold equation \TK, (44), gives
+\(A_*(a)=B_a(\phi)=(as+bc)/2\), using (41).
+As \(L\subset K\), the widths \(w_v(K),w_u(K)\) in the two rectangle
+directions are at least \(s,c\), respectively. Lemma~1.6(a) gives
+\[
+ \area(K)\geq\tfrac12(aw_v(K)+bw_u(K))
+          \geq\tfrac12(as+bc)=A_*(a).
+\]
+Suppose equality holds. Both coefficients are positive, so
+\(K\subset[0,c]\times[0,s]\),
+and the same lemma requires \(R(a)\) to meet the supporting line
+of every positive-length edge of \(K\).
+There is also equality in the height bound
+\(g(\theta)=A_*(a)\) in \TK, (12), (38) and Proposition~2.1.
+In the original horizontal frame the successive height differences
+from \(T_1\) to \(T_2\) and from \(T_2\) to \(T_3\) are
+\(\sin\theta/2>0\) and \((z\cos\theta-\sin\theta)/4>0\).
+The latter follows from \(\tan\theta<1/\sqrt3<z\).
+Thus Lemma~1.6(b), applied to \(\overline{T_1T_3}\), gives
+\begin{equation}\label{eq:hull}
+ K=\conv\{L_1,L_2,T_1,T_3\}.
+\end{equation}
+
+The crossing equation \(G_a(\phi)=B_a(\phi)\) in \TK, (41)--(43),
+yields \(s=\tfrac12\cos(\pi/6-d)=(zC+S)/4\).
+By \eqref{eq:vertices}, \(v(T_3)-v(T_2)=s\), so the enclosing box forces
+\[
+ v(T_2)=0,\qquad v(T_3)=s,\qquad v(T_1)=S/2.
+\]
+The strict inequality we need is \(s-S/2>b\).
+Indeed, \TK, (37), gives
+\[
+ \sin\theta=za-(z-4b)\cos\theta>za-(z-4b)=(2-z)(1-a)>\tfrac18 .
+\]
+Here \(z-4b>0\) follows from \(z>17/10\) and \(b<17/64\), and the
+last inequality follows from \(z<7/4\) and \(a<1/2\).
+Since \(0<d<\pi/6-\theta\),
+\[
+ S<\sin(\pi/6-\theta)<\tfrac12-\tfrac z{16}<\tfrac25,\qquad
+ C>\sqrt{21}/5>\tfrac9{10}.
+\]
+Consequently
+\begin{equation}\label{eq:gap}
+ s-\frac S2=\frac{zC-S}{4}>
+ \frac{(17/10)(9/10)-2/5}{4}
+ =\frac{113}{400}>\frac{17}{64}>b .
+\end{equation}
+
+The upper support \(v=s\) contains the two distinct points \(L_1,T_3\).
+Indeed, \(u(T_3)>u(T_1)\geq 0=u(L_1)\) by \eqref{eq:vertices}.
+The support therefore contains an edge, so the rectangle must reach
+\(v=s\). The lower support \(v=0\) contains \(L_2,T_2\).
+If these points are distinct, this support also contains an edge, forcing
+the rectangle to reach both lines. Its height \(b<s\) makes that
+impossible. The remaining case is \(T_2=L_2\).
+
+In this case the line of \(\overline{T_1T_2}\) is \(W=0\), where
+\(W(u,v)=S(u-c)+Cv\). Equations \eqref{eq:vertices} give
+\[
+ W(L_1)=Cs-Sc=\sin\theta>0,\qquad W(T_3)=z/4>0 .
+\]
+As \(W(T_1)=W(T_2)=0\), \eqref{eq:hull} says its intersection with
+\(K\) is precisely \(\overline{T_1T_2}\), a positive-length edge.
+This edge lies at \(v\le S/2\). Since the rectangle reaches \(v=s\),
+all its points have \(v\ge s-b>S/2\) by \eqref{eq:gap}.
+It cannot meet \(W=0\), because it is contained in \(K\) and the edge
+is the entire intersection of that line with \(K\). This contradicts
+the supporting-line contact condition. The argument includes collinear
+points on the horizontal faces, which matter only through whether the
+face has positive length, and treats the possible coincidence
+\(T_2=L_2\) explicitly.
+
+The reduced triangle angle has period \(\pi/3\), whereas the triangle
+itself has rotational period \(2\pi/3\). A half-turn about the midpoint
+of \(L\) takes \((u,v)\) to \((c-u,s-v)\), preserving the segment
+and the rectangle direction modulo \(\pi\). It takes the triangle
+direction to \(\theta+\pi\equiv\theta+\pi/3\pmod{2\pi/3}\).
+This is an area-preserving bijection of placements for the two actual
+directions. Reflection across the line of \(L\) covers simultaneous
+sign reversal of the angles. Thus every placement in the stated
+reduced angle pair is covered.
+\end{proof}
+
+\begin{corollary}
+The minimizing placements at \(a=a_c\) form a single orbit under
+Euclidean isometries, represented by \(\widehat X(a_c)\) from \TK,
+(53).
+\end{corollary}
+
+\begin{proof}
+Proposition~2.6 of \TK\ provides a diagonal placement attaining
+\(A_*(a_c)\). Propositions~2.1 and~2.5 restrict any placement attaining
+\(A_*(a_c)\) to one of the two reduced angular minimizers.
+Proposition~\ref{prop:threshold} leaves only the diagonal pair
+\((\theta_*(a_c),\theta_*(a_c))\), for which Proposition~2.6 also gives
+uniqueness at the fixed actual directions. The half-turn and reflection above send the other
+representatives of the reduced angles to this placement.
+\end{proof}
+
+\paragraph{Evidence.}
+The proof uses the inequalities and contact arguments above.
+The accompanying exact algebraic certificate checks the threshold
+arithmetic, orientations and support inequalities. A separate numerical
+translation search reports best sampled areas \(0.2321192568\) for the
+diagonal control and \(0.2364019883\) for the second pair. These values
+are numerical checks of the two cases.
+
+\paragraph{Use of AI tools.}
+Xiang Qiu directed the research and takes responsibility for the claims
+and citations. OpenAI Codex developed the support-line proof, prepared
+the exact algebraic certificate, and drafted the note. Anthropic Claude
+independently implemented the numerical translation search. A separate
+OpenAI Codex session checked the proof independently. No human expert
+has reviewed the proof line by line, and the proof has not been formally
+verified.
+
+\begin{thebibliography}{9}
+\bibitem{Khandhawit} T. Khandhawit,
+\emph{Minimum-area convex hulls of three objects and Moser's worm problem},
+\href{https://arxiv.org/abs/2612.00211v1}{arXiv:2612.00211v1}, 2026.
+\end{thebibliography}
+\end{document}

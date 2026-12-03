@@ -1,0 +1,20 @@
+a_c   = 0.49535757063755
+theta*= 0.14309330390211
+phi_x = 0.51716870292803
+A*    = 0.232119256787
+
+control: first pair (phi,psi)=(theta,theta) variants should reach A*
+(th,th)            min area = 0.2321192568  excess over A* = +0.000e+00  spread over restarts = 8.2e-04
+(th,th+pi/3)       min area = 0.2321192568  excess over A* = +0.000e+00  spread over restarts = 2.8e-17
+(-th,-th)          min area = 0.2321192568  excess over A* = -2.776e-17  spread over restarts = 5.6e-17
+(-th,-th+pi/3)     min area = 0.2321192568  excess over A* = +2.776e-17  spread over restarts = 2.8e-17
+
+second pair (phi_x, theta*) variants
+(ph,th)            min area = 0.2364019883  excess over A* = +4.283e-03  spread over restarts = 2.0e-09
+(ph,th+pi/3)       min area = 0.2364019883  excess over A* = +4.283e-03  spread over restarts = 1.9e-13
+(-ph,-th)          min area = 0.2364019883  excess over A* = +4.283e-03  spread over restarts = 4.4e-11
+(-ph,-th+pi/3)     min area = 0.2364019883  excess over A* = +4.283e-03  spread over restarts = 3.2e-11
+(ph,-th)           min area = 0.2405921850  excess over A* = +8.473e-03  spread over restarts = 2.0e-04
+(ph,-th+pi/3)      min area = 0.2405921820  excess over A* = +8.473e-03  spread over restarts = 8.0e-05
+(-ph,th)           min area = 0.2405921822  excess over A* = +8.473e-03  spread over restarts = 3.7e-05
+(-ph,th+pi/3)      min area = 0.2405921872  excess over A* = +8.473e-03  spread over restarts = 1.5e-05
