@@ -1,0 +1,9 @@
+upper.json SHA-256 6cc119c2fdfcfefdbe0c23fb979df5804db818c1f2e6bff8e1b078097f157b26
+n depth bags-by-depth trees terminal-cliques carrier-tests edge-tests
+1 0 - 0 1 0 0
+2 2 2/8 3 8 10 8
+3 3 4/32/21 9 49 46 53
+4 3 4/48/92 18 127 130 207
+5 3 4/64/206 29 246 264 525
+6 4 6/46/170/580 147 656 972 1784
+PASS: upper bounds only

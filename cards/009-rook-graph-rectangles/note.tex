@@ -6,6 +6,7 @@
 \hypersetup{pdftitle={The sharp rectangle bound for tree-decompositions of the rook graph},pdfauthor={Xiang Qiu}}
 \newtheorem{theorem}{Theorem}
 \newtheorem{corollary}{Corollary}
+\newtheorem{proposition}{Proposition}
 \newcommand{\itw}{\operatorname{itw}^{*}}
 \title{The sharp rectangle bound for\\ tree-decompositions of the rook graph}
 \author{Xiang Qiu\\{\small Independent researcher}}
@@ -16,7 +17,8 @@
 Illingworth et al.\ \cite[Lemma 5.6, pp.~30--31]{IT} showed that
 every tree-decomposition of the \(n\times n\) rook graph has a bag
 containing a coordinate square of side at least \(\lceil n/4\rceil\).
-Their three-part star gives an upper bound of \(\lceil n/3\rceil\).
+Their three-part star bounds the guaranteed side above by
+\(\lceil n/3\rceil\).
 We determine exactly which rectangles are guaranteed on an arbitrary
 rectangular board and apply the result to iterated treewidth.
 
@@ -127,20 +129,25 @@ needed. Side one is always guaranteed.
 For \(m=n\) we obtain \(\lceil n/3\rceil\), answering the
 optimal-constant question on page~31 of \cite{IT}.
 
+\section*{Iterated treewidth}
+Write \(s=\min(m,n)\), \(Q=3/\sqrt{2}\) and
+\(f(m,n)=\itw(G_{m,n})\). The starred parameter is zero on complete
+graphs. Otherwise it is one plus the minimum, over all tree-decompositions,
+of the largest value on a bag-induced subgraph \cite[p.~4]{IT}.
+It is monotone under induced subgraphs \cite[Lemma 2.3]{IT}.
+
 \begin{corollary}\label{iteration}
-For \(s=\min(m,n)\) we have
+For all positive integers \(m,n\),
 \[
- \itw(G_{m,n})\ge 2\lceil\log_6 s\rceil .
+ f(m,n)\ge\max\big\{2\lceil\log_6 s\rceil,\,
+           1+\lceil\log_Q((Q-2)s)\rceil\big\}.
 \]
 \end{corollary}
 \begin{proof}
-Write \(f(m,n)=\itw(G_{m,n})\). The starred parameter is zero
-on complete graphs. Otherwise it is one plus the minimum, over all
-tree-decompositions, of the largest value on a bag-induced subgraph
-\cite[p.~4]{IT}. It is monotone under induced subgraphs
-\cite[Lemma 2.3]{IT}. A coordinate rectangle induces a rook graph.
-Thus the two orientations of the sufficiency argument give, for
-\(m,n\ge2\),
+For \(s=1\) the maximum is zero. For \(s\ge2\) a four-cycle on
+two rows and two columns is induced, so \(f(m,n)\ge2\) since
+\(\itw\le1\) characterizes chordal graphs \cite[p.~4]{IT}.
+For \(s\ge2\) the two orientations of Theorem~\ref{rectangle}'s proof give
 \[
  \begin{aligned}
  f(m,n)&\ge1+f(\lceil m/3\rceil,\lceil n/2\rceil),\\
@@ -150,10 +157,7 @@ Thus the two orientations of the sufficiency argument give, for
 The two rectangle sizes are guaranteed for all positive \(m,n\),
 even when a side is one. The two bags may differ.
 
-If \(s=1\) the graph is complete. For \(2\le s\le6\) two rows
-and two columns induce a chordless four-cycle, so \(f(m,n)\ge2\)
-by the characterization of \(\itw\le1\) as chordality
-\cite[p.~4]{IT}. For \(s>6\) the first rectangle still has both
+For \(s>6\) the first rectangle still has both
 sides at least two. Applying the second inequality to it gives
 \[
  f(m,n)\ge2+f(\lceil m/6\rceil,\lceil n/6\rceil),
@@ -161,15 +165,255 @@ sides at least two. Applying the second inequality to it gives
 since \(\lceil\lceil x/d\rceil/e\rceil=\lceil x/(de)\rceil\)
 for positive integers \(d,e\). If \(6^{j-1}<s\le6^j\) with
 \(j\ge2\), then \(6^{j-2}<\lceil s/6\rceil\le6^{j-1}\).
-Induction on \(j\) proves the bound.
+Induction on \(j\) proves the first bound.
+
+For the second bound, we use both cross rectangles in the \emph{same}
+bag. In any decomposition orient the board so that \(m\le n\) and
+choose the bag in Theorem~\ref{rectangle} by counting columns.
+Let \(a_r,a_c,b_r,b_c\) be the row and column counts of \(A,B\).
+The two rectangles have sizes
+\[
+ (m-a_r)\times(n-b_c),\qquad(m-b_r)\times(n-a_c).
+\]
+We can trim these to \(p_i\times q_i\), \(i=1,2\), where
+\[
+ p_1=b_r,\quad p_2=m-b_r,\quad
+ q_1=\max\{a_c,\lceil n/3\rceil\},\quad q_2=n-q_1 .
+\]
+Indeed the projections are disjoint in each coordinate and
+\(a_c,b_c\le\lfloor2n/3\rfloor\). Thus \(u_i=p_i/m\) and
+\(v_i=q_i/n\) each sum to one, with \(1/3\le v_i\le2/3\).
+We omit zero-row rectangles from weighted sums.
+
+Put \(X=1/m+1/n\), \(Z=1/\sqrt{mn}\), using subscripts for
+the corresponding quantities on the two rectangles. Then
+\[
+ \begin{aligned}
+ \sum u_iX_i&\le 2/m+n^{-1}\sum u_i/v_i
+                  \le 2/m+3/n\le 2X+Z,\\
+ \sum u_iZ_i&=Z\sum\sqrt{u_i/v_i}
+                  \le Z\sqrt{1/v_1+1/v_2}\le QZ .
+ \end{aligned}
+\]
+Here \(1/n\le Z\), and Cauchy--Schwarz gives the second line
+since \(v_1v_2\ge2/9\). Both quantities are symmetric, so each
+subproblem can be reoriented. For \(j\ge0\) set
+\[
+ P_j=2^jX+c_jZ,\qquad c_j=(Q^j-2^j)/(Q-2).
+\]
+As \(c_{j+1}=2^j+Qc_j\), the weighted mean of the two child
+values of \(P_j\) is at most the parent value of \(P_{j+1}\).
+
+We claim \(f(m,n)\le d\) implies \(P_{d-1}\ge1\) for \(d\ge1\).
+When \(s=1\), \(X\ge1\), which also covers the entire base case
+\(d=1\) by the four-cycle argument. If \(s\ge2\) and \(f\le d+1\),
+choose a decomposition with every bag of value at most \(d\).
+Both nonempty choices, or the sole nonempty choice, induce rook
+graphs of value at most \(d\). By induction each has \(P_{d-1}\ge1\).
+Taking the weighted mean gives \(P_d\ge1\) on the board.
+For \(s\ge2\), putting \(j=f(m,n)-1\) now gives
+\[
+ s\le 2^{j+1}+c_j\le Q^j/(Q-2),
+\]
+since \(X\le2/s,\ Z\le1/s\) and \(2(Q-2)\le1\). Taking logarithms
+and rounding up proves the claim of the corollary.
 \end{proof}
 
 The lower and upper bounds in \cite[Corollaries 5.7 and 5.5]{IT}
 are \(\log_4 s\) and \(2\lceil\log_2 s\rceil\), respectively.
 With the same upper bound, Corollary~\ref{iteration} reduces the
 limiting ratio of upper to lower bounds from \(4\) to
-\(\log_2 6\approx2.585\) as \(s\to\infty\). A single step can
-give more for small boards, for example \(f(4,4)\ge1+f(2,2)\ge3\).
+\(2\log_2 Q\approx2.170\) as \(s\to\infty\).
+
+\newpage
+\section*{The limit of choosing one rectangle}
+At each round an adversary presents a tree-decomposition with every
+bag a proper subset of the current board. We choose a nonempty
+coordinate rectangle in any one bag and continue on that rectangle.
+Play stops on a clique. Write \(h(m,n)\) for the number of rounds
+we can guarantee. Thus \(h=0\) if \(s=1\), and otherwise
+\[
+ h(m,n)=1+\min_{(T,W)}\ \max_{x,\,\varnothing\ne R\times C\subseteq W_x}
+                       h(|R|,|C|).
+\]
+The board shrinks at each step. A legal decomposition exists by
+omitting one of two nonadjacent cells from each of two adjacent bags.
+By induced monotonicity and induction on area, \(h\le f\).
+
+\begin{proposition}
+On square boards, \(h(s,s)=\log_Q s+O(1)\).
+\end{proposition}
+\begin{proof}
+Starting with \(h=0\Rightarrow X\ge1\), the same weighted induction
+gives \(h\le d\Rightarrow P_d\ge1\). Indeed every available
+rectangle in an optimal decomposition has value at most \(d-1\)
+when \(h=d>0\). Hence \(s\le Q^{h(s,s)}/(Q-2)\).
+
+For the upper bound, while both dimensions exceed six, use a tree
+with three neighbours of the centre, each bearing two leaves.
+Distribute rows as evenly as possible over the three branches,
+then over the two leaves of each branch. Do the same for columns.
+Place each cell on the entire path between its row and column
+leaves, possibly a single node. The respective leaves cover each
+row and column clique, and every cell has connected support.
+Each branch has rows and columns, so every node misses some cell
+whose two leaves lie in a single branch away from that node.
+
+At an internal node, deleting the node partitions the leaves into
+three classes. In a rectangle in its bag the row and column leaves
+use disjoint classes. The ideal proportions of the three classes are
+\((1/3,1/3,1/3)\) at the centre and \((2/3,1/6,1/6)\) at its
+neighbours. Each class and its complement differ from their ideal
+counts by less than one, since the rounding errors are at most
+\(2/3\) for a branch and \(1/3+1/2\) for a leaf. Thus the next
+dimensions satisfy
+\[
+ m'\le pm+1,\quad n'\le qn+1,\qquad pq\le 2/9,
+\]
+where \(p\) is the share of the row classes and \(q=1-p\).
+At a leaf, either all rows or all columns of the rectangle must
+be assigned to it.
+There we can use \((p,q)=(1/6,1)\) or \((1,1/6)\), with no
+rounding error on the unrestricted side.
+
+Every share below one is at most \(5/6\), so \(m'-6\le p(m-6)\)
+and likewise for columns. While both new dimensions exceed six,
+\[
+ 1\le(m'-6)(n'-6)\le Q^{-2}(m-6)(n-6).
+\]
+Starting at \(s>6\), at most \(\lfloor\log_Q(s-6)\rfloor+1\)
+rounds bring the shorter side down to six or less. Then the path
+bags in Theorem~\ref{rectangle}, splitting the shorter side evenly
+up to rounding, either give a clique or at most half that side
+rounded up. Three more rounds suffice.
+\end{proof}
+To improve the logarithmic coefficient by this approach one must
+exploit more of the bag-induced graph than a single rectangle.
+
+\newpage
+\section*{Small boards}
+\begin{proposition}
+For \(n=1,\ldots,6\), the values of \(f(n,n)\) are respectively
+\(0,2,3,3,3,4\).
+\end{proposition}
+\begin{proof}
+View a set of cells as the edges of a bipartite graph \(B\) on
+the rows and columns. Its induced rook graph is the line graph
+\(L(B)\). A cycle in \(B\) gives an induced cycle of length at
+least four in \(L(B)\), so \(\itw(L(B))\ge2\) in this case.
+The one-cell board is complete, and the two-by-two board is a
+four-cycle.
+
+In any decomposition of \(L(B)\) anchor each nonisolated vertex of
+\(B\) at a node holding all its incident edges, possible by the
+clique property. Each edge appears along the path between its anchors.
+On the three-by-three board take the median of the three row anchors.
+Every branch there contains at most one row anchor, so from each
+column anchor at least two row paths meet the median. Its bag has
+at least six edges on six vertices and hence a cycle. This gives
+\(f(3,3)\ge3\), inherited by larger boards.
+
+We need one more observation. If \(B\) has \(p\ge3\) vertices and
+no isolates, some bag contains all edges crossing a partition into
+three nonempty groups of size at most \(p/2\). To see this, append a
+distinct leaf at each vertex's anchor, copying the bag. In the tree
+spanned by these leaves suppress degree-two nodes. A node minimizing
+the sum of distances to the leaves has no branch with more than
+\(p/2\) leaves, since moving into a branch with \(d\) leaves changes
+the sum by \(p-2d\). It is a node of the original tree with at least
+three branches in the reduced tree. While there are more than three groups, merge the
+two smallest, whose sum is at most \(p/2\). Every path between
+different final groups passes through the chosen node.
+
+Apply this observation to \(K_{6,6}\). A group with at least three
+rows has at most three columns, so the crossing edges contain
+\(K_{3,3}\). The same holds with the sides reversed. Otherwise each
+group has two rows and two columns. The crossing graph is then
+\(H\), obtained by removing the three diagonal two-by-two blocks.
+It has 24 edges, and on each side there are three pairs of twins
+with the same four neighbours. Each pair has the index of its block.
+
+For both \(K_{3,3}\) and \(H\), apply the observation again to any
+decomposition of the line graph. In \(K_{3,3}\) the group sizes
+are \(3,2,1\) or \(2,2,2\). At most three edges are internal to
+the groups in either case, so at least six crossing edges force a cycle.
+
+For \(H\), suppose the crossing edges form a forest. A group
+containing twins and at most two vertices of the opposite side
+would leave at least two common neighbours outside, giving a
+crossing four-cycle. A group of five is impossible. After transposing,
+let it have \(p\ge3\) rows and \(5-p\) columns. If it has at most
+five internal edges, these rows send at least \(4p-5\ge2p+1\)
+edges to outside columns, on just \(2p+1\) vertices. Otherwise it
+contains a complete three-by-two block. Its rows avoid the indices
+of its columns and hence include twins.
+
+A group of four contains at most three edges, since a complete
+two-by-two block on three indices must have twins on one side.
+A group of six contains at most eight edges, since three rows and
+three columns each require at least two indices and these sets
+cannot be disjoint. Groups of sizes one, two and three contain
+at most zero, one and two edges. Thus the remaining sizes
+\((6,4,2),(6,3,3),(4,4,4)\) allow at most \(12,12,9\) internal
+edges respectively. At least twelve crossing edges on twelve vertices
+contradict the forest assumption. Both line graphs therefore have
+value at least three. Since an edge subset gives an induced subgraph
+of the line graph, \(f(6,6)\ge4\).
+
+\newpage
+\noindent\emph{Upper bounds.}
+A bipartite forest costs at most one more round. Use its nonisolated
+vertices as nodes, each holding the clique of incident edges, and
+link the components into a tree. Each cell occurs at adjacent nodes.
+
+For order five use the star of Theorem~\ref{rectangle} with rows
+\(12|34|5\) and columns \(ab|cd|e\). Write \(Z\) for its centre
+bag. Moving the selected group to the front on each side puts each
+leaf bag inside the template \(L\) of cells in rows \(1,2\) or
+columns \(a,b\). For each template route cells along paths between
+their row and column leaves as in Proposition~1. The table gives
+the two children of each internal node. In both trees join \(H\)
+also to leaf \(1\).
+
+\begin{center}
+\small
+\begin{tabular}{c|cc|cc}
+ &\multicolumn{2}{c|}{\(Z\)}&\multicolumn{2}{c}{\(L\)}\\
+Node & Children & Deletion order & Children & Deletion order\\ \hline
+A & \(e,4\)&\texttt{123ab4}&\(e,2\)&\texttt{1abcd2}\\
+B & \(A,b\)&\texttt{125a4b3}&\(A,d\)&\texttt{abc2d1}\\
+C & \(d,5\)&\texttt{12abc5}&\(B,c\)&\texttt{ab2cd1}\\
+D & \(C,2\)&\texttt{1ab5cd2}&\(C,b\)&\texttt{345a2bcd1}\\
+E & \(D,c\)&\texttt{ab5d1c2}&\(D,5\)&\texttt{234a5bcd1}\\
+F & \(B,E\)&\texttt{24a5b3cd1}&\(E,4\)&\texttt{235a4bcd1}\\
+G & \(F,a\)&\texttt{45ab3cd1}&\(F,3\)&\texttt{245a3bcd1}\\
+H & \(G,3\)&\texttt{ab3cd1}&\(G,a\)&\texttt{2345abcd1}
+\end{tabular}
+\end{center}
+At each internal node the bag consists of the template edges
+between different branches. In the indicated order each listed
+vertex has degree one when deleted, and no edge remains at the end.
+Thus every internal bag is a forest, as is any restriction to fewer
+cells. Leaf bags are cliques. This gives three rounds for order five
+and hence also for orders three and four.
+
+For order six use the path in Theorem~\ref{rectangle} with a \(3+3\)
+row split. Each bag consists of two disjoint rectangles. Only the
+pivot column gives edges between them. At the next level use a
+clique bag for that column, joining it to the pivot bags of the
+two separate paths, each splitting three rows into \(1+2\).
+This preserves connected support on the pivot column. Repeat
+the joining procedure inside each resulting path bag, keeping a
+single row as a clique and splitting two rows into \(1+1\).
+A one-column side needs only the pivot clique. Each \(1+1\) path
+bag is a forest of two stars joined at the pivot column, so a fourth
+round suffices. The same \(1+1\) path gives two rounds for order two.
+
+To check all 1,287 bags in \texttt{upper.json}, run
+\texttt{python upper\_verify.py} in the note directory.
+Running \texttt{python six\_check.py} checks the crossing argument
+on all 70,455 eligible partitions of twelve vertices and all 75 of six.
+\end{proof}
 
 \small
 \noindent\textbf{Evidence and use of AI.}
@@ -182,6 +426,16 @@ review of version 1.0. Codex wrote out the proofs, separate AI
 sessions checked them independently, and Claude Code rederived
 the arguments. There has been no human expert review or formal
 verification.
+
+In an external review of version 1.1, OpenAI's ChatGPT suggested
+the potential bound, the limit of the single-rectangle method and
+the exact small-board values. Codex wrote out the proofs and
+separate sessions checked them independently. Claude Code rederived
+the arguments and checked the recursive decompositions with its own
+program.
+
+\medskip
+\noindent\textit{v1.2 (2026-12-11).}
 
 \begin{thebibliography}{1}
 \bibitem{IT} F. Illingworth, N. Karol, C.-H. Liu, P. Micek, B. Mohar,

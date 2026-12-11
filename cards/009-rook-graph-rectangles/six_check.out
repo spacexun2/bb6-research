@@ -1,0 +1,14 @@
+Control H, two blocks 6+6: 8 edges, forest
+Inner graph H: 24 edges
+(6, 5, 1)  partitions=5544  cyclic=5544  forests=0  outer_K33=5544  outer_H=0
+(6, 4, 2)  partitions=13860  cyclic=13860  forests=0  outer_K33=13860  outer_H=0
+(6, 3, 3)  partitions=9240  cyclic=9240  forests=0  outer_K33=9240  outer_H=0
+(5, 5, 2)  partitions=8316  cyclic=8316  forests=0  outer_K33=8316  outer_H=0
+(5, 4, 3)  partitions=27720  cyclic=27720  forests=0  outer_K33=27720  outer_H=0
+(4, 4, 4)  partitions=5775  cyclic=5775  forests=0  outer_K33=4425  outer_H=1350
+Total H: 70455 partitions, all cyclic
+Inner graph K33: 9 edges
+(3, 2, 1)  partitions=60  cyclic=60  forests=0
+(2, 2, 2)  partitions=15  cyclic=15  forests=0
+Total K33: 75 partitions, all cyclic
+PASS: all shape counts match the multinomial formula
