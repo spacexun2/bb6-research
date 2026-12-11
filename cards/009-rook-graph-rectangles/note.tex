@@ -1,0 +1,126 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm}
+\usepackage[hmargin=1in,vmargin=0.94in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The sharp rectangle bound for tree-decompositions of the rook graph},pdfauthor={Xiang Qiu}}
+\newtheorem*{proposition}{Proposition}
+\title{The sharp rectangle bound for\\ tree-decompositions of the rook graph}
+\author{Xiang Qiu\\{\small Independent researcher}}
+\date{11 December 2026}
+\begin{document}
+\maketitle
+
+Illingworth et al.\ \cite[Lemma 5.6, pp.~30--31]{IT} showed that
+in every tree-decomposition of the rook graph, some bag contains
+a coordinate square of side at least \(\lceil n/4\rceil\).
+Their three-part star construction gives an upper bound of
+\(\lceil n/3\rceil\). They ask whether \(1/3\) is optimal.
+One can attain this guarantee by changing just the grouping of
+the components in their proof. The bramble, the two cross rectangles
+and the star construction below are all theirs.
+
+Write \([n]=\{1,\dots,n\}\). In the rook graph \(G=K_n\square K_n\)
+two distinct cells of \([n]^2\) are adjacent if they agree in one
+coordinate. For a bag \(W\) put
+\[
+ s(W)=\max\{\min(|R|,|C|):R,C\subseteq[n],\ R\times C\subseteq W\}.
+\]
+The row and column sets need not be intervals.
+
+\begin{proposition}
+For every integer \(n\ge1\),
+\[
+ \min_{(T,(W_x))}\ \max_{x\in V(T)}s(W_x)=\lceil n/3\rceil ,
+\]
+where the minimum is over all tree-decompositions of \(G\).
+\end{proposition}
+
+\begin{proof}
+For a vertex set or subgraph \(D\), let \(P_1(D),P_2(D)\) be
+its row and column projections and put
+\(w(D)=|P_1(D)|+|P_2(D)|\).
+Two connected subgraphs of weight greater than \(n\) must touch,
+meaning that they intersect or an edge joins them. Indeed, if they
+did not touch, their projections would be disjoint in each coordinate
+and their combined weight would be at most \(2n\).
+
+In any tree-decomposition the nodes whose bags meet a connected
+subgraph form a subtree. This follows from connectedness of the
+nodes carrying each vertex and coverage of each edge by a bag.
+Touching subgraphs give intersecting subtrees. The subtrees for
+connected subgraphs of weight greater than \(n\) therefore have
+a common node \(x\). To see this, root the tree and take the
+deepest among the nearest-to-root nodes of these finitely many
+subtrees. On a root path to a point shared by its subtree and
+any other, the chosen node lies between the other subtree's
+nearest node and that shared point.
+
+Every component \(D_i\) of \(G-W_x\) thus has weight at most \(n\).
+The components have disjoint projections in each coordinate, so
+their weights add and total at most \(2n\).
+
+\medskip
+\noindent\emph{Grouping.}
+We can group the components into two unions \(A,B\) each of weight
+at most \(4n/3\), improving the threshold \(3n/2\) used in
+\cite[Lemma 5.6]{IT}. If the total is at most \(4n/3\), leave
+one group empty. Otherwise it suffices to form one group of weight
+in \([2n/3,4n/3]\), since the rest then weighs at most \(4n/3\).
+A component of weight at least \(2n/3\) works alone since its
+weight is at most \(n\). If there is no such component, add
+components in any order until the weight reaches \(2n/3\).
+Both the preceding sum and the last summand are less than
+\(2n/3\), so the resulting weight is less than \(4n/3\).
+
+\medskip
+\noindent\emph{The rectangles.}
+Every cell outside \(W_x\) lies in \(A\) or \(B\). Consequently
+\(W_x\) contains both
+\[
+ ([n]\setminus P_1(A))\times([n]\setminus P_2(B))
+ \quad\text{and}\quad
+ ([n]\setminus P_1(B))\times([n]\setminus P_2(A)).
+\]
+If each rectangle had a side shorter than \(n/3\), we would have
+\begin{align*}
+ &|P_1(A)|>2n/3\quad\text{or}\quad |P_2(B)|>2n/3,\\
+ &|P_1(B)|>2n/3\quad\text{or}\quad |P_2(A)|>2n/3 .
+\end{align*}
+Disjointness rules out two large projections in the same coordinate.
+The remaining choices force both projections of one group to exceed
+\(2n/3\), contradicting its weight bound. Thus some rectangle has
+both sides at least \(n/3\), hence at least \(\lceil n/3\rceil\).
+
+\medskip
+\noindent\emph{Sharpness.}
+Following \cite[Figure 4]{IT}, split \([n]\) into three sets
+\(S_1,S_2,S_3\) of sizes differing by at most one. Take a star with
+central bag \([n]^2\setminus\bigcup_i(S_i\times S_i)\) and leaf bags
+\[
+ L_i=(S_i\times[n])\cup([n]\times S_i).
+\]
+Empty leaves may be omitted, and for \(n=1\) a single bag suffices.
+Each row and each column lies in the corresponding leaf bag.
+A cell with both coordinates in the same part occurs just at its
+leaf. Every other cell occurs at its two leaves and the center.
+This is a tree-decomposition. A rectangle in \(L_i\) has all rows
+or all columns in \(S_i\). In the center, the parts met by the
+rows and those met by the columns are disjoint, so one side meets at
+most one of the three parts. In either case the shorter side has
+size at most \(\lceil n/3\rceil\).
+\end{proof}
+
+\small
+\noindent\textbf{Evidence and use of AI.}
+Xiang Qiu directed the work. Claude Code selected the question and
+checked the grouping argument. OpenAI Codex produced the proof and
+a separate session checked it against the cited preprint. This
+written argument has had no human expert review or formal verification.
+
+\begin{thebibliography}{1}
+\bibitem{IT} F. Illingworth, N. Karol, C.-H. Liu, P. Micek, B. Mohar,
+S. Norin, R. Steiner and D. R. Wood, \emph{Iterated Treewidth},
+\href{https://arxiv.org/abs/2612.04784v1}{arXiv:2612.04784v1} (2026).
+\end{thebibliography}
+\end{document}
