@@ -21,6 +21,10 @@ Their three-part star bounds the guaranteed side above by
 \(\lceil n/3\rceil\).
 We determine exactly which rectangles are guaranteed on an arbitrary
 rectangular board and apply the result to iterated treewidth.
+On an \(s\times s\) board, keeping one rectangle per round can
+guarantee at most \(\log_{3/\sqrt2}s+O(1)\) rounds. We also
+compute the starred iterated treewidth for square boards of
+orders one through six.
 
 Write \([n]=\{1,\ldots,n\}\). For positive integers \(m,n\), let
 \(G_{m,n}=K_m\square K_n\) have vertex set \([m]\times[n]\), with
@@ -185,21 +189,21 @@ Indeed the projections are disjoint in each coordinate and
 \(v_i=q_i/n\) each sum to one, with \(1/3\le v_i\le2/3\).
 We omit zero-row rectangles from weighted sums.
 
-Put \(X=1/m+1/n\), \(Z=1/\sqrt{mn}\), using subscripts for
+Put \(X=1/m+1/n\), \(Y=1/\sqrt{mn}\), using subscripts for
 the corresponding quantities on the two rectangles. Then
 \[
  \begin{aligned}
  \sum u_iX_i&\le 2/m+n^{-1}\sum u_i/v_i
-                  \le 2/m+3/n\le 2X+Z,\\
- \sum u_iZ_i&=Z\sum\sqrt{u_i/v_i}
-                  \le Z\sqrt{1/v_1+1/v_2}\le QZ .
+                  \le 2/m+3/n\le 2X+Y,\\
+ \sum u_iY_i&=Y\sum\sqrt{u_i/v_i}
+                  \le Y\sqrt{1/v_1+1/v_2}\le QY .
  \end{aligned}
 \]
-Here \(1/n\le Z\), and Cauchy--Schwarz gives the second line
+Here \(1/n\le Y\), and Cauchy--Schwarz gives the second line
 since \(v_1v_2\ge2/9\). Both quantities are symmetric, so each
 subproblem can be reoriented. For \(j\ge0\) set
 \[
- P_j=2^jX+c_jZ,\qquad c_j=(Q^j-2^j)/(Q-2).
+ P_j=2^jX+c_jY,\qquad c_j=(Q^j-2^j)/(Q-2).
 \]
 As \(c_{j+1}=2^j+Qc_j\), the weighted mean of the two child
 values of \(P_j\) is at most the parent value of \(P_{j+1}\).
@@ -215,7 +219,7 @@ For \(s\ge2\), putting \(j=f(m,n)-1\) now gives
 \[
  s\le 2^{j+1}+c_j\le Q^j/(Q-2),
 \]
-since \(X\le2/s,\ Z\le1/s\) and \(2(Q-2)\le1\). Taking logarithms
+since \(X\le2/s,\ Y\le1/s\) and \(2(Q-2)\le1\). Taking logarithms
 and rounding up proves the claim of the corollary.
 \end{proof}
 
@@ -329,16 +333,16 @@ Apply this observation to \(K_{6,6}\). A group with at least three
 rows has at most three columns, so the crossing edges contain
 \(K_{3,3}\). The same holds with the sides reversed. Otherwise each
 group has two rows and two columns. The crossing graph is then
-\(H\), obtained by removing the three diagonal two-by-two blocks.
+\(\Gamma\), obtained by removing the three diagonal two-by-two blocks.
 It has 24 edges, and on each side there are three pairs of twins
 with the same four neighbours. Each pair has the index of its block.
 
-For both \(K_{3,3}\) and \(H\), apply the observation again to any
+For both \(K_{3,3}\) and \(\Gamma\), apply the observation again to any
 decomposition of the line graph. In \(K_{3,3}\) the group sizes
 are \(3,2,1\) or \(2,2,2\). At most three edges are internal to
 the groups in either case, so at least six crossing edges force a cycle.
 
-For \(H\), suppose the crossing edges form a forest. A group
+For \(\Gamma\), suppose the crossing edges form a forest. A group
 containing twins and at most two vertices of the opposite side
 would leave at least two common neighbours outside, giving a
 crossing four-cycle. A group of five is impossible. After transposing,
@@ -435,7 +439,8 @@ the arguments and checked the recursive decompositions with its own
 program.
 
 \medskip
-\noindent\textit{v1.2 (2026-12-11).}
+\noindent\textit{v1.2 (2026-12-11).} Adds the second bound in
+Corollary~2 and Propositions~1 and~2.
 
 \begin{thebibliography}{1}
 \bibitem{IT} F. Illingworth, N. Karol, C.-H. Liu, P. Micek, B. Mohar,
