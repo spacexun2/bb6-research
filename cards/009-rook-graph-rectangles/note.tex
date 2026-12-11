@@ -12,21 +12,22 @@
 \maketitle
 
 Illingworth et al.\ \cite[Lemma 5.6, pp.~30--31]{IT} showed that
-in every tree-decomposition of the rook graph, some bag contains
-a coordinate square of side at least \(\lceil n/4\rceil\).
-Their three-part star construction gives an upper bound of
-\(\lceil n/3\rceil\). They ask whether \(1/3\) is optimal.
-One can attain this guarantee by changing just the grouping of
-the components in their proof. The bramble, the two cross rectangles
-and the star construction below are all theirs.
+in every tree-decomposition of the \(n\times n\) rook graph, some bag
+contains a coordinate square of side at least \(\lceil n/4\rceil\),
+while their three-part star construction gives an upper bound of
+\(\lceil n/3\rceil\), and they asked whether \(1/3\) is optimal. We
+show that \(\lceil n/3\rceil\) is indeed optimal by modifying only the
+grouping of the components in their proof. The touching-subgraph
+(bramble) argument, the two cross rectangles, and the star
+construction below are all theirs.
 
 Write \([n]=\{1,\dots,n\}\). In the rook graph \(G=K_n\square K_n\)
 two distinct cells of \([n]^2\) are adjacent if they agree in one
-coordinate. For a bag \(W\) put
+coordinate. For a bag \(W\) we maximize over arbitrary row and column
+sets \(R,C\) (which need not be intervals) and put
 \[
  s(W)=\max\{\min(|R|,|C|):R,C\subseteq[n],\ R\times C\subseteq W\}.
 \]
-The row and column sets need not be intervals.
 
 \begin{proposition}
 For every integer \(n\ge1\),
@@ -52,9 +53,10 @@ Touching subgraphs give intersecting subtrees. The subtrees for
 connected subgraphs of weight greater than \(n\) therefore have
 a common node \(x\). To see this, root the tree and take the
 deepest among the nearest-to-root nodes of these finitely many
-subtrees. On a root path to a point shared by its subtree and
-any other, the chosen node lies between the other subtree's
-nearest node and that shared point.
+subtrees. For any other subtree in this family, the path from the root to a
+node shared by the two subtrees passes from the other subtree's
+nearest-to-root node through the chosen node to that shared node, so
+the chosen node belongs to the other subtree as well.
 
 Every component \(D_i\) of \(G-W_x\) thus has weight at most \(n\).
 The components have disjoint projections in each coordinate, so
@@ -64,8 +66,8 @@ their weights add and total at most \(2n\).
 \noindent\emph{Grouping.}
 We can group the components into two unions \(A,B\) each of weight
 at most \(4n/3\), improving the threshold \(3n/2\) used in
-\cite[Lemma 5.6]{IT}. If the total is at most \(4n/3\), leave
-one group empty. Otherwise it suffices to form one group of weight
+\cite[Lemma 5.6]{IT}. If the total weight is at most \(4n/3\), we may
+leave one group empty. Otherwise it suffices to form one group of weight
 in \([2n/3,4n/3]\), since the rest then weighs at most \(4n/3\).
 A component of weight at least \(2n/3\) works alone since its
 weight is at most \(n\). If there is no such component, add
@@ -87,7 +89,8 @@ If each rectangle had a side shorter than \(n/3\), we would have
  &|P_1(A)|>2n/3\quad\text{or}\quad |P_2(B)|>2n/3,\\
  &|P_1(B)|>2n/3\quad\text{or}\quad |P_2(A)|>2n/3 .
 \end{align*}
-Disjointness rules out two large projections in the same coordinate.
+Disjointness rules out two projections exceeding \(2n/3\) in the
+same coordinate.
 The remaining choices force both projections of one group to exceed
 \(2n/3\), contradicting its weight bound. Thus some rectangle has
 both sides at least \(n/3\), hence at least \(\lceil n/3\rceil\).
@@ -101,11 +104,14 @@ central bag \([n]^2\setminus\bigcup_i(S_i\times S_i)\) and leaf bags
  L_i=(S_i\times[n])\cup([n]\times S_i).
 \]
 Empty leaves may be omitted, and for \(n=1\) a single bag suffices.
-Each row and each column lies in the corresponding leaf bag.
-A cell with both coordinates in the same part occurs just at its
-leaf. Every other cell occurs at its two leaves and the center.
-This is a tree-decomposition. A rectangle in \(L_i\) has all rows
-or all columns in \(S_i\). In the center, the parts met by the
+Each row and each column is contained in the leaf bag \(L_i\)
+corresponding to its part, so every edge is covered. A cell with both
+coordinates in the same part appears only in that leaf bag, whereas
+every other cell appears in its two corresponding leaf bags together
+with the central bag. Thus the nodes whose bags contain a given cell
+induce a connected subtree, and this defines a valid tree-decomposition.
+A rectangle in \(L_i\) has all rows
+or all columns in \(S_i\). In the central bag, the parts met by the
 rows and those met by the columns are disjoint, so one side meets at
 most one of the three parts. In either case the shorter side has
 size at most \(\lceil n/3\rceil\).
@@ -113,10 +119,13 @@ size at most \(\lceil n/3\rceil\).
 
 \small
 \noindent\textbf{Evidence and use of AI.}
-Xiang Qiu directed the work. Claude Code selected the question and
-checked the grouping argument. OpenAI Codex produced the proof and
-a separate session checked it against the cited preprint. This
-written argument has had no human expert review or formal verification.
+Xiang Qiu directed the work and takes responsibility for the claims
+and citations. AI systems (Anthropic's Claude Code and OpenAI Codex
+with its Sol model) assisted in identifying the question from recent
+preprints, producing and writing the proof, checking the grouping
+step, and reviewing the
+argument in a separate session against the cited preprint. This written
+argument has had no human expert review or formal verification.
 
 \begin{thebibliography}{1}
 \bibitem{IT} F. Illingworth, N. Karol, C.-H. Liu, P. Micek, B. Mohar,
