@@ -1,0 +1,26 @@
+DP 1x1 guaranteed widths by height: (1,)
+DP 1x2 guaranteed widths by height: (2,)
+DP 1x3 guaranteed widths by height: (3,)
+DP 1x4 guaranteed widths by height: (4,)
+DP 1x5 guaranteed widths by height: (5,)
+DP 1x6 guaranteed widths by height: (6,)
+DP 1x7 guaranteed widths by height: (7,)
+DP 1x8 guaranteed widths by height: (8,)
+DP 2x2 guaranteed widths by height: (2, 1)
+DP 2x3 guaranteed widths by height: (3, 1)
+DP 2x4 guaranteed widths by height: (4, 1)
+DP 2x5 guaranteed widths by height: (5, 1)
+DP 2x6 guaranteed widths by height: (6, 1)
+DP 2x7 guaranteed widths by height: (7, 1)
+DP 2x8 guaranteed widths by height: (8, 1)
+DP 3x3 guaranteed widths by height: (3, 1, 1)
+DP 3x4 guaranteed widths by height: (4, 2, 1)
+DP 3x5 guaranteed widths by height: (5, 2, 1)
+DP 4x4 guaranteed widths by height: (4, 2, 1, 1)
+boards=19 states=190798 orders_represented=43241394517377 thresholds=158
+literal trees=243 bags=1134 positive=207 negative=1089
+3x3 test in 4x7: row split, column split, star widths=[1, 4, 3]
+3x3 test in 7x4: row split, column split, star widths=[4, 2, 4]
+3x3 test in 6x6: row split, column split, star widths=[6, 3, 2]
+3x3 test in 6x7: row split, column split, star widths=[7, 4, 3]
+damaged decomposition rejected: coverage or connectedness
