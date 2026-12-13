@@ -11,6 +11,7 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{proposition}{Proposition}
 \newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\Q}{\mathbb Q}
 \newcommand{\C}{\mathbb C}
@@ -44,10 +45,10 @@ we determine the exponential rate of the minimum mass. The formula assigns
 weights to roots of unity subject to a bound on each cyclotomic orbit
 and one quadratic bound across all orbits. The upper bound uses simultaneous
 approximation of Taylor coefficients. The converse uses the discriminant
-and Schmidt's Subspace Theorem in fixed dimension. For square slopes,
-just beyond the entry of order~48, the slope of the rate is
-$-2/(81+2\sqrt{33})$. This gives a strict improvement over the
-cyclotomic construction.
+and Schmidt's Subspace Theorem in fixed dimension. We characterize
+when cyclotomic factors attain the optimum. For square slopes the rate
+leaves the cyclotomic bound at order~48, follows a strictly curved
+arc between two linear pieces and rejoins the bound at order~9.
 \end{abstract}
 
 \section{The problem and the answer}
@@ -109,7 +110,8 @@ intervals of equality. In particular, with $u_+=\max(u,0)$, define
  F_+(\lambda)=\sum_q p_q(A_q-\lambda)_+.
 \]
 The cyclotomic construction of \cite[\S4]{previous} gives an upper rate
-$\lambda_+(c)$ defined by $F_+(\lambda_+(c))=sc$. It attains the exact
+$\lambda_+(c)$, the unique solution in $(0,\log2]$ of
+$F_+(\lambda_+(c))=sc$. It attains the exact
 rate if at least half the roots of each orbit with $A_q>\lambda_+(c)$
 attain its maximum \cite[\S6.1]{previous}. Indeed for $c>0$ one can
 then spread $p_q$ evenly over the maxima in each such orbit and set
@@ -117,22 +119,46 @@ all other weights to zero. Every weight is at most two, so both
 constraints hold and \eqref{dual} gives the matching lower bound.
 At $c=0$ one can use weight one at the root $1$ alone.
 For square slopes this test first fails at order~48.
+Corollary~\ref{equality} gives a necessary and sufficient condition
+that also accounts for orbits at the threshold.
 
 \begin{theorem}\label{square}
-Let $f(j)=j^2$, $a=A_{48}$ and $c_*=\tfrac12 F_+(a)$.
-For $0\le c-c_*\le(81+2\sqrt{33})/40000$,
-\begin{equation}\label{slope}
- \lambda_f(c)=a-\frac{2(c-c_*)}{81+2\sqrt{33}},\qquad
- \lambda_+(c)=a-\frac{2(c-c_*)}{93}.
+Let $f(j)=j^2$. Set $a=A_{48}$, $c_*=\tfrac12F_+(a)$ and
+$\Delta=a-A_9$. Write
+\[
+ \delta_0=\frac{\Delta}{1+2/\sqrt{33}},\qquad
+ \delta_1=\frac{\Delta}{1+1/(3\sqrt2)},\qquad
+ D(\delta)=4\delta^2+6(\Delta-\delta)^2.
+\]
+The following four pieces give the rate parametrically. For
+$0\le\delta\le a-0.361$, let $b(\delta)=B(a-\delta)-2c_*$, where
+$B$ is the degree cost in \eqref{cost}. Then
+\begin{equation}\label{four}
+ b(\delta)=
+ \begin{cases}
+  (81+2\sqrt{33})\delta
+       & 0\le\delta\le\delta_0,\\
+  87\delta-6\Delta+\sqrt{39D(\delta)}
+       & \delta_0\le\delta\le\delta_1,\\
+  93\delta-(6-3\sqrt2)(\Delta-\delta)
+       & \delta_1\le\delta\le\Delta,\\
+  93\delta+6(\delta-\Delta)
+       & \Delta\le\delta\le a-0.361 .
+ \end{cases}
 \end{equation}
-In particular $\lambda_f(c)<\lambda_+(c)$ throughout the indicated
-interval to the right of $c_*$.
+At $c=c_*+b(\delta)/2$ the rate is $\lambda_f(c)=a-\delta$.
+It lies strictly below $\lambda_+(c)$ for $0<\delta<\Delta$ and
+equals it at $\delta=0$ and throughout the fourth piece.
+The function $b$ is strictly convex on the second piece and the
+joins at $\delta_0,\delta_1$ are $C^1$.
 \end{theorem}
 
-The value $c_*\simeq2.891129$ was the included endpoint in
-\cite[Theorem~2]{previous}. The interval in Theorem~\ref{square}
-has length about $0.00231223$. We do not identify its right endpoint
-as a change of slope.
+The value $c_*\simeq2.891129$ is the included endpoint in
+\cite[Theorem~2]{previous}. The decimal comes from the independent
+stationary-point certificate in \cite[\S8]{previous}. Order~9 starts
+to affect the optimum at $\delta_0$, even though its peak only reaches
+the target at $\Delta$. The intervening curved arc rules out a
+piecewise affine description of the whole rate.
 
 \paragraph{Proof outline.}
 We first express the required degree as a minimum. Simultaneous
@@ -142,8 +168,8 @@ concentrate near several algebraic points. We prove it for irreducible
 factors of growing degree by a discriminant estimate. For bounded
 degree we take powers and all low-degree shifts before applying the
 Subspace Theorem. A separate argument then permits unbounded
-multiplicities. Finally we derive \eqref{dual} and compute the
-right-hand slope at $c_*$. Only the explicit square-slope example
+multiplicities. Finally we derive \eqref{dual} and match the
+costs and weights on each of the four pieces in \eqref{four}. Only the explicit square-slope example
 requires a finite computation.
 
 \section{The degree needed for a target rate}\label{costsec}
@@ -284,8 +310,10 @@ Choose $r$ so the constant is below $\eps/3$ and then $K$ so the
 absolute tail past $K$ is below $\eps/3$. Apply \eqref{fourier} to
 $xy^{f(j)}$ and average. If the average on the left exceeds $\eps$,
 then $|\sum_{j<m}y^{k f(j)}|>\eta m$ for some $1\le k\le K$ and a
-fixed $\eta>0$. With $y=e(\theta)$ and $a_s$ the leading coefficient of
-$f$, Lemma~\ref{weyl} gives $\|r' k a_s\theta\|\ll_{f,\eps}m^{-s}$
+fixed $\eta>0$. Write $y=e(\theta)$, $0\le\theta<1$.
+If $\theta=0$ then $y=1$ is already a root of unity. Otherwise
+$k\theta f$ has degree $s$. With $a_s$ the leading coefficient of $f$,
+Lemma~\ref{weyl} gives $\|r' k a_s\theta\|\ll_{f,\eps}m^{-s}$
 for some bounded positive integer $r'$. This proves localization.
 The limit at any fixed peak shows that only finitely many $a_i$ exceed
 $\eps$.
@@ -392,6 +420,13 @@ circular mean of $\log|P|$, by factoring $P$ and taking means of its
 linear factors. It is additive under multiplication and nonnegative
 on nonzero integer polynomials.
 
+For comparison, Evertse and Hirata-Kohno
+\cite[Theorem~1.1(ii)]{eh} give finiteness for a Wirsing system
+when the sum of the approximation exponents prescribed for individual
+conjugates of a degree-$n$ number, relative to its Mahler measure,
+exceeds $2n$. Here several roots near one center contribute the
+square of their combined depth, including all cross terms.
+
 \begin{lemma}\label{local}
 Uniformly over all nonzero $P\in\Z[Y]$ of degree $n\ge1$ with
 $P(\zeta_i)\ne0$ for all $i$, as $t\to\infty$,
@@ -437,7 +472,8 @@ $t_j\to\infty$, we can pass to limits
  \qquad \sum_i b_i^2>2nh .
 \end{equation}
 Indeed, failure means a positive excess bounded away from zero.
-The first inequality in \eqref{L} then bounds $H(P_j)/t_j$.
+The first inequality in \eqref{L} then bounds $H(P_j)/t_j$,
+and $2nh<\sum_i b_i^2\le(\sum_i b_i)^2\le n^2$ gives $h<n/2$.
 For a fixed polynomial avoiding $S$ all the depths tend to zero,
 so we may take the $P_j$ pairwise distinct.
 
@@ -525,6 +561,8 @@ of the monic $p$, checked on $1,Y,\ldots,Y^{n-1}$. It holds throughout
 $B$. A general $p$ on $B$ has simple roots since the discriminant is
 nonzero at the $p_j$. No single root is common to all $p$ on $B$,
 as two distinct monic irreducibles over $\Q$ are coprime.
+The smooth locus is a nonempty Zariski open set over $\C$.
+It meets the nonempty simple-root open set by irreducibility of $B$.
 
 On a small connected coordinate ball in the smooth simple-root locus
 of $B$, the roots can be labeled by holomorphic functions. None is
@@ -554,9 +592,13 @@ Thus $W$ contains $(k+1)n=N$ independent vectors. This contradicts
 properness and finishes the fixed-degree case, including $n=1$.
 
 \paragraph{Arbitrary multiplicities.}
-Any failure of uniformity for irreducible factors would have a
-subsequence of fixed degrees or one with degrees tending to infinity.
-Both are excluded. Write an arbitrary $P$ as its integer content
+For $\eta>0$, if $n>2/\eta$ and $t>(2\log2)/\eta$,
+\eqref{disc} gives an error divided by $n^2$ of at most
+$1/n+(\log2)/t<\eta$. For the finitely many degrees
+$1\le n\le2/\eta$, the fixed-degree argument gives a threshold
+for each. Taking their maximum together with $(2\log2)/\eta$
+gives a single threshold for all irreducible factors.
+Write an arbitrary $P$ as its integer content
 times primitive irreducibles $P_j$ of degrees $n_j$, listed with
 repetitions. With $\bb=(b_i)_i$, additivity and Cauchy--Schwarz give
 \[
@@ -567,6 +609,43 @@ repetitions. With $\bb=(b_i)_i$, additivity and Cauchy--Schwarz give
 for all sufficiently large $t$, since the content has nonnegative
 logarithmic measure. This proves \eqref{L}.
 \end{proof}
+
+\begin{proposition}\label{sharp}
+The constant $2$ in \eqref{L} is best possible, even for a fixed pair
+of conjugate roots of unity and powers of quadratic polynomials.
+\end{proposition}
+\begin{proof}
+Let $\zeta=e(1/5)$, $S=\{\zeta,\bar\zeta\}$, and let $p_j/q_j$ be
+the continued fraction convergents of the irrational number
+$\xi=\zeta+\bar\zeta=2\cos(2\pi/5)$. For any positive integers $r_j$
+put
+\[
+ P_j(Y)=(q_jY^2-p_jY+q_j)^{r_j},\qquad
+ n_j=2r_j,\qquad t_j=2\log q_j-C.
+\]
+For all large $j$, $|p_j/q_j|<2$. The two roots of the quadratic
+are on the unit circle and avoid $S$. The roots of $Y^2-uY+1$
+depend analytically on $u$ near $\xi$ because they are simple there.
+Thus $|\xi-p_j/q_j|<q_j^{-2}$ puts one root within $K q_j^{-2}$
+of each center for a fixed $K$. Choose $C$ with $\rho\ee^C>K$.
+Each of these roots has depth one at its center, so both $b_i(P_j)$
+equal $r_j$. Since $H(P_j)=r_j\log q_j$,
+\[
+ \frac{\sum_i b_i(P_j)^2}{n_jH(P_j)/t_j}
+ =\frac{t_j}{\log q_j}\longrightarrow 2,\qquad
+ \frac{n_jH(P_j)/t_j}{n_j^2}\longrightarrow \frac14 .
+\]
+The second limit rules out absorbing any reduction in the constant
+into the uniform error, also when $r_j\to\infty$.
+\end{proof}
+
+The exclusions in Lemma~\ref{local} matter. For $S=\{1\}$ the
+polynomial $Y-1$ has zero height and depth one. To see why algebraicity
+matters, take a Liouville number $\xi\in(-2,2)$ and its two associated
+centers solving $Y^2-\xi Y+1=0$. Both are transcendental. With
+$|\xi-p_j/q_j|<q_j^{-j}$, $q_j\to\infty$, $r_j=1$ and
+$t_j=j\log q_j-C$, the same construction has squared depth sum two
+while $2n_jH(P_j)/t_j\to0$.
 
 \section{The converse and the limit}\label{lower}
 
@@ -671,7 +750,8 @@ constraint. At $h=0$ with finite cost, use $a_i-\lambda\le z_q$.
 To get equality, we first show that the linear term in the maximum
 in \eqref{cost} can be dropped when taking the minimum. Fix $z$ and
 write $J(h)=\sum x_i^2/(2h)$ and $L(h)=\sum x_i$. On compact subintervals
-of $0<h<\lambda$ the sums are finite, and
+of $0<h<\lambda$ the sums are finite. Since $u\mapsto(u_+)^2$
+is $C^1$, differentiation gives everywhere in that interval
 \[
  J'(h)=\frac{L(h)-J(h)}h .
 \]
@@ -727,93 +807,171 @@ equality for one of them. Division by $W>0$ proves \eqref{dual}.
 The remaining assertions follow from Proposition~\ref{primal}.
 \end{proof}
 
-\section{Square slopes immediately beyond order 48}\label{squares}
+\begin{corollary}\label{equality}
+Let $0<\lambda\le\log2$ and $k_q=|\{i\in S_q:a_i=A_q\}|$.
+The cyclotomic cost is exact precisely when
+\begin{equation}\label{criterion}
+ B(\lambda)=F_+(\lambda)
+ \quad\Longleftrightarrow\quad
+ \sum_{A_q>\lambda}\left(\frac{p_q^2}{k_q}-2p_q\right)
+ \le \sum_{A_q=\lambda}k_q .
+\end{equation}
+\end{corollary}
+\begin{proof}
+To reach $F_+(\lambda)$ in \eqref{support} one must put the full
+$p_q$ on maxima in every strictly active orbit and no weight where
+$a_i<\lambda$. By Cauchy--Schwarz the least contribution of each
+strictly active orbit to $\sum_i(w_i^2-2w_i)$ is $p_q^2/k_q-2p_q$,
+attained by equal weights on its maxima. An orbit with $A_q=\lambda$
+can contribute as little as $-k_q$, attained by weight one on each
+maximum. All other orbits must vanish. These choices respect the orbit
+caps and give a nonzero family even at $\lambda=\log2$. They meet
+the quadratic constraint if and only if the displayed inequality holds.
+\end{proof}
 
-For $f(j)=j^2$, put
+\section{Square slopes from order 48 through order 9}\label{squares}
+
+Put $f(j)=j^2$ and retain $a,\Delta,\delta_0,\delta_1,D$ from
+Theorem~\ref{square}. Let
 \[
- T=\{1,3,4,5,7,8,11,12,13,15,16,20,24\},\qquad a=A_{48}.
+ T=\{1,3,4,5,7,8,11,12,13,15,16,20,24\}.
 \]
-We use the separation in \cite[\S6.2]{previous} together with a
-finer count of the maximizing roots. Appendix~\ref{cert} gives
-the verification. We have $0.36898<a<0.36899$, $A_q>a$ for $q\in T$,
-and $A_q<0.3689$ for $q\notin T\cup\{48\}$. Grouping the orders by
-$p_q/k_q$ gives the following counts.
+Appendix~\ref{cert} tightens the separation of \cite[\S6.2]{previous}.
+In particular
+\[
+ 0.36898<a<0.36899,\qquad
+ 0.36743<A_9<0.36744,\qquad 0.00154<\Delta<0.00156.
+\]
+We have $A_q>a$ on $T$ and $A_q<0.361$ for $q\notin T\cup\{48,9\}$.
+For these fifteen listed orders, any nonmaximal peak is more than
+$0.015$ below its orbit maximum. Recall that $p_q=\varphi(q)$ and
+$k_q$ counts the primitive roots at which $a_i=A_q$.
 \begin{center}
-\begin{tabular}{clrr}
+\begin{tabular}{lrrr}
 \toprule
-$p_q/k_q$ & Orders $q$ & $\sum p_q$ & $\sum k_q$\\
+Orders $q$ & $p_q/k_q$ & $\sum p_q$ & $\sum k_q$\\
 \midrule
-1 & $1,3,4,7,8,11,12$ & 29 & 29\\
-2 & $5,13,15,16,20,24$ & 48 & 24\\
-4 & $48$ & 16 & 4\\
+$1,3,4,7,8,11,12$ & 1 & 29 & 29\\
+$5,13,15,16,20,24$ & 2 & 48 & 24\\
+$48$ & 4 & 16 & 4\\
+$9$  & 1 & 6 & 6\\
 \bottomrule
 \end{tabular}
 \end{center}
-At each listed order, every nonmaximal peak, if any, lies more than
-$10^{-3}$ below its orbit maximum. The four maximizing primitive
-numerators modulo $48$ are $11,13,35,37$.
 
 \begin{proof}[Proof of Theorem~\ref{square}]
-Take $\lambda=a-\delta$ with $0\le\delta\le1/20000$.
-The table gives
-\[
- 2c_*=\sum_{q\in T}p_q(A_q-a),\qquad F_+(\lambda)=2c_*+93\delta .
-\]
-
-For the lower bound on $B$, give the maximizing roots in $T$ weight
-$p_q/k_q$ each. Give the four maxima of order 48 weight
-$w=1+\sqrt{33}/2$ each. All other weights vanish.
-The orbit constraints hold since $w<4$, and
-\[
- \sum_i(w_i^2-2w_i)=-29+4(w^2-2w)=0 .
-\]
-Thus \eqref{support} yields
-\begin{equation}\label{sqbound}
- B(\lambda)\ge 2c_*+(77+4w)\delta
-              = 2c_*+(81+2\sqrt{33})\delta .
+Take $\lambda=a-\delta$ with $0\le\delta\le a-0.361$.
+The table gives $2c_*=\sum_{q\in T}p_q(A_q-a)$ and
+\begin{equation}\label{cyclosq}
+ F_+(\lambda)-2c_*=93\delta+6(\delta-\Delta)_+.
 \end{equation}
-This is sharp at $\delta=0$ by $B\le F_+$.
+The orders in $T$ contribute $-29$ to the left side of
+\eqref{criterion}. For $0<\delta<\Delta$, order~48 adds $32$,
+leaving an excess of $3$ with no ties. At $\delta=\Delta$ the six
+tied peaks of order~9 absorb this excess. For $\delta>\Delta$ they
+contribute $-6$, so the net excess is $-3$. At $\delta=0$ the
+order-48 peaks are tied and $T$ alone already satisfies the criterion.
+This proves equality at zero and on piece IV, and strict inequality
+$B(\lambda)<F_+(\lambda)$ in between. Since $F_+$ is strictly decreasing,
+the latter is equivalent to $\lambda_f(c)<\lambda_+(c)$ at $2c=B(\lambda)$.
 
-For $\delta>0$, take in \eqref{cost}
+\paragraph{Matching costs and weights.}
+For $0<\delta<\Delta$ set $d=\Delta-\delta$. For a positive height
+$h$ write $X=\delta/h$ and $Y=d/h$. On the maximizing roots of $T$
+take $w_i=p_q/k_q$ and put
 \[
- h_*=\frac{2\delta}{\sqrt{33}},\qquad
- z_q=\begin{cases}
- A_q-\lambda-(p_q/k_q-1)h_* & q\in T,\\
- 0 & q\notin T .
+ z_q=A_q-\lambda-(p_q/k_q-1)h\qquad(q\in T).
+\]
+Give each of the four maxima of order~48 weight $w$ and each of the
+six maxima of order~9 weight $u$. All remaining weights and all
+$z_q$ outside $T\cup\{48\}$ are zero. The choices of $h=h_*$,
+$w,u,z_{48}$ are as follows, with adjacent rows agreeing at a join.
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{clcccc}
+\toprule
+Piece & Range & $h_*$ & $w$ & $u$ & $z_{48}/h_*$\\
+\midrule
+I & $0<\delta\le\delta_0$ & $2\delta/\sqrt{33}$ & $1+X$ & $0$ & $0$\\
+II & $\delta_0\le\delta\le\delta_1$ & $\sqrt{D(\delta)/39}$ & $1+X$ & $1-Y$ & $0$\\
+III & $\delta_1\le\delta<\Delta$ & $\sqrt2\,d$ & $4$ & $1-Y$ & $X-3$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On I, $X=\sqrt{33}/2$ and $Y\ge1$. On II,
+$4X^2+6Y^2=39$ and $X/Y=\delta/d$ increases from
+$\sqrt{33}/2$ to $3\sqrt2$. Thus $X$ increases from $\sqrt{33}/2$
+to $3$ while $Y$ decreases from $1$ to $1/\sqrt2$. On III,
+$Y=1/\sqrt2$ and $X\ge3$. These statements follow by substituting
+the two breakpoints, which satisfy $0<\delta_0<\delta_1<\Delta$.
+In particular $w\le4$, $0\le u\le1$, and the orbit caps hold.
+All $z_q$ are nonnegative, since $h_*\le2\delta/\sqrt{33}<\delta$
+and, in III, $z_{48}=\delta-3h_*\ge0$.
+
+Here $h_*<(7/20)\Delta<0.000546$, whence
+$\lambda-h_*>0.36743-0.000546>0.361$. This excludes all other
+orders. Within $T$ the largest residual before a peak gap is
+subtracted is at most $2h_*$. At order~48 it is $\delta+h_*$
+on I and II, and $4h_*$ on III. Each of these bounds is below
+$0.015$. At order~9 the residual is $(h_*-d)_+$. We conclude that
+\begin{equation}\label{residual}
+ x_i=h_* w_i\qquad\text{for every }i.
+\end{equation}
+On IV and at zero one takes $h_*=0$ and $z_q=(A_q-\lambda)_+$.
+Then $\lambda-h_*\ge0.361$ with equality only at the last endpoint,
+where the excluded orders still have strictly smaller peaks.
+
+The quadratic constraint is tight on I--III. Indeed, its excess is
+\[
+ \sum_i(w_i^2-2w_i)
+ =-29+4(w^2-2w)+6(u^2-2u)
+ =\begin{cases}
+ 4X^2-33 &\text{on I},\\
+ 4X^2+6Y^2-39 &\text{on II},\\
+ 6Y^2-3 &\text{on III},
  \end{cases}
 \]
-Since $1/3<h_*/\delta<7/20$, the $z_q$ on $T$ are positive and
-$\lambda-h_*>0.36898-27/400000>0.3689$. There are two different
-gap checks. On $T$ the largest residual before subtracting a peak
-gap is at most $2h_*$. At order 48 we have $z_{48}=0$ and the
-residual at a maximum is $\delta+h_*$. Both satisfy
+which vanishes in each case. By \eqref{residual}, both terms in the
+maximum in \eqref{cost} equal $h_* W$. Every positive $z_q$ has a
+saturated orbit cap. Multiplying $a_i-\lambda=z_q-h_*+x_i$ by $w_i$
+at positive weights and summing gives
 \[
- 2h_*<\frac{2(7/20)}{20000}<10^{-3},
- \qquad
- \delta+h_*<\frac{27}{400000}<10^{-3}.
+ \sum_i w_i(a_i-\lambda)=\sum_q p_q z_q+h_* W .
 \]
-Hence only the maxima in the table contribute to the residuals.
-There $x_i=h_* w_i$, since $\delta+h_*=h_*w$. In particular
-\begin{align*}
- \sum_q p_q z_q&=2c_*+77\delta-48h_*,\\
- \sum_i x_i&=81h_*+4\delta,\\
- \frac{\sum_i x_i^2}{2h_*}
- &=\frac{125h_*^2+4(\delta+h_*)^2}{2h_*}=81h_*+4\delta .
-\end{align*}
-The last equality uses $33h_*^2=4\delta^2$. Substitution gives
-equality in \eqref{sqbound}. Inverting $B(\lambda)=2c$ proves
-the first formula in \eqref{slope}. At the same budget the value
-of $\delta$ for the cyclotomic bound is $2(c-c_*)/93$, still in
-the checked interval since $81+2\sqrt{33}<93$. This proves the
-second formula and strict separation.
-\end{proof}
+Thus the feasible cost and the weight bound coincide. In particular
+\begin{equation}\label{obj}
+ b(\delta)=77\delta+4w\delta-6u d .
+\end{equation}
 
-The construction alone already improves the old upper bound. To see
-this at a fixed $c>c_*$ in the stated interval, take a target slightly
-above the first value in \eqref{slope} and still below the second.
-The displayed construction then leaves strict degree slack in
-Section~\ref{upper}. The concentration lemma is needed to identify
-the exact rate.
+On I, \eqref{obj} gives $(81+2\sqrt{33})\delta$.
+On II it gives
+\[
+ 81\delta-6d+\frac{4\delta^2+6d^2}{h_*}
+ =87\delta-6\Delta+\sqrt{39D(\delta)} .
+\]
+On III the value is $93\delta-(6-3\sqrt2)d$.
+Together with \eqref{cyclosq} this proves all four formulas.
+
+\paragraph{Curvature and slopes.}
+The weights agree at $\delta_0$ and $\delta_1$, so \eqref{obj} gives
+continuity there. On the interior of II, differentiation gives
+\begin{equation}\label{bend}
+ b'=87+4X-6Y,\qquad
+ b''=\frac{24\sqrt{39}\,\Delta^2}{D(\delta)^{3/2}}>0 ,
+\end{equation}
+since $2DD''-(D')^2=96\Delta^2$. At the two joins, $b'$ matches
+$81+2\sqrt{33}$ and $99-3\sqrt2$, respectively. At $\Delta$
+the two values agree, but the slope increases from $99-3\sqrt2$ to
+$99$. In particular $b$ increases throughout. Where differentiable,
+\[
+ \frac{dc}{d\delta}=\frac{b'}{2},\qquad
+ \frac{d\lambda_f}{dc}=-\frac{2}{b'} .
+\]
+On II the rate itself has second derivative $4b''/(b')^3>0$
+with respect to $c$. In particular the curvature persists after
+changing from a target rate to a budget.
+\end{proof}
 
 \section{Scope and checks}
 
@@ -825,20 +983,50 @@ estimates connecting the certificates to the peaks in
 Appendix~\ref{cert}. The general theorems have no formal verification.
 
 \paragraph{Remark on motivation.}
-The idea of accounting for simultaneous local constraints was prompted
-by work of OpenAI on arithmetic tensor geometry and adelic comparison
-\cite{tensor,adelic}. For the roots of unity used here, an alternative
-approach to the fixed-degree estimate would combine the
-bounded-degree height inequality announced in \cite[Theorem~A]{vojta}
-on the projective line with a discriminant bound. No assertion from
-these preprints is required for any result above.
+Work of OpenAI on arithmetic tensor geometry and adelic comparison
+\cite{tensor,adelic} prompted the simultaneous treatment of local
+constraints. None of the results here relies on those preprints or
+on the height inequality announced in \cite[Theorem~A]{vojta}.
+
+For clarity, a possible alternative using that inequality for roots
+of unity would require keeping the diagonal term in \eqref{disc}.
+For an irreducible $P$ of fixed degree $n$ with root $\beta$, put
+$F=\Q(\beta)$. Before replacing the diagonal by $n$, use
+$\sum_{\gamma,i}v_i(\gamma)^2\le\sum_i b_i(P)$ to obtain
+\[
+ t\sum_i b_i(P)^2\le 2(n-1)H(P)+n(n-1)\log2
+ -\log|\disc P|+t\sum_i b_i(P).
+\]
+On the projective line over $\Q$ take the reduced divisor of the
+complete orbits of the centers. For degree $n$ the proposed height
+inequality, after multiplication by $n$, would give
+\[
+ t\sum_i b_i(P)\le(2+\eps)H(P)+\log|\disc F|+O_{S,n,\eps}(1).
+\]
+Indeed the full finite-place count dominates the truncated one,
+and the product formula leaves the archimedean proximities, which
+bound the left side up to a fixed additive constant. The exceptional
+set on the line is finite. The comparison $|\disc F|\le|\disc P|$
+then cancels the discriminant terms in the required direction.
+For $P=\sum_{j=0}^n a_jY^j$ the lattice spanned by $1$ and
+$a_n\beta^j+\cdots+a_{n-j+1}\beta$ for $1\le j<n$ consists of
+algebraic integers, as is seen using $P(\beta)=0$ at the finite
+places with $|\beta|_v>1$. Its discriminant is $\disc P$ by the
+triangular change of basis. For $H(P)/t\le n/2$ one could then let
+$t\to\infty$ followed by $\eps\downarrow0$, and for larger ratios
+\eqref{L} is immediate. The fixed-degree proof in
+Section~\ref{concentration} instead uses only the classical Subspace
+Theorem for its Diophantine input.
 
 \paragraph{AI assistance.}
 OpenAI Codex developed and wrote the argument and prepared the
-verification program. Separate AI sessions reviewed the concentration
-estimate, the full curve and the weight formulation. A further
-independent AI review checked the proof and the finite computation.
-The draft awaits external review by a human specialist.
+verification program. Separate AI sessions reviewed the initial
+concentration estimate, the curve and the weight formulation.
+An independent AI review checked the proof and computation.
+In an external review of the earlier draft, OpenAI's ChatGPT proposed
+the equality criterion, the sharpness example and the four pieces
+of Theorem~\ref{square}. Codex worked through the proofs and extended
+the exact checks. The draft awaits independent human review.
 
 \appendix
 \section{Verification of the square-slope data}\label{cert}
@@ -860,26 +1048,32 @@ with $r=3/4$ gives
 \]
 The last summand bounds $\sum_{k\ge4}(3/4)^k/\sqrt k$.
 For $q\ge176$ the bounds $\frac12\log(4/3)<0.144$,
-$\sqrt{2/q}<0.107$, $\sqrt2>1.41$, $\sqrt3>1.73$ give $A_q<0.3689$.
+$\sqrt{2/q}<0.107$, $\sqrt2>1.41$ and $\sqrt3>1.73$ give
+\[
+ A_q<\frac{375446601}{1040768000}<0.36074<0.361 .
+\]
 
 \paragraph{Finite reduction.}
 Let $M_{a'}$ be the multiset of $a'j^2\bmod q$ over one period.
 Multiplying $a'$ by a unit square permutes the indices, and a change
 of sign can be absorbed by conjugating the free phase. There are
 368 signed-square classes over $1\le q<176$, including a single
-class for $q=1$. For $q\notin T\cup\{48\}$ the verifier bounds
-every representative's peak strictly below $0.3689$.
-At each of the fourteen remaining orders it checks a phase witness
-above a rational lower threshold $l_q$ and uses a rational upper
-threshold $u_q$. We have $(l_{48},u_{48})=(0.36898,0.36899)$ and
-$l_q>u_{48}$ on $T$.
+class for $q=1$. For $q\notin T\cup\{48,9\}$ in this range the program
+checks every representative against the strict upper bound $0.361$.
+At each of the fifteen listed orders it certifies the peak between
+rational levels $l_q,u_q$, with a phase witness above $l_q$.
+The thresholds from \cite[\S6.2]{previous} have
+$(l_{48},u_{48})=(0.36898,0.36899)$ and $l_q>u_{48}$ on $T$.
+At order~9 there is one signed-square class of size six. Its
+representative $1$ at phase $622/1536$ gives the lower witness
+for $(l_9,u_9)=(0.36743,0.36744)$.
 
 For each representative the program tests whether $r\mapsto v\pm r$
 carries its residue multiset to the witness multiset for some
 $v\bmod q$. Translation changes the free phase, so a match proves
 equality of the two maxima. For matches it verifies the upper
 threshold $u_q$. For every other representative it checks the
-strict upper bound $l_q-10^{-3}$. This proves the peak gap and counts
+strict upper bound $l_q-0.015$. This proves the peak gap and counts
 all the maximizers, even when they occupy several signed-square
 classes. For example $r\mapsto12-r$ identifies the multisets for
 $5$ and $7$ modulo 24. At order 48 the witness uses $a'=11$ and
@@ -910,17 +1104,50 @@ positive argument $z$, the sum through degree 128 is a lower bound.
 Twice the next term bounds the tail because $z/130<1/2$ for every
 checked argument.
 
-The final checks use rational pairs for $u+v\sqrt{33}$. With
-$\delta$ normalized to one, the program checks the two residual
-costs, equality of the primal and dual coefficients and strict
-improvement over $93$. The two peak-gap checks use the actual upper
-limit $\delta=1/20000$. Decimal output is for orientation only.
-The \href{https://github.com/spacexun2/bb6-research/tree/codex/010-finite-budget-curve-review/cards/010-finite-budget-curve}{code and reproduction instructions}
-give the command and the required companion files.
+\paragraph{Algebraic checks.}
+On pieces I--III the program divides the residuals and the excess
+budget by $h_*>0$. Write $E$ for the displayed excess of the
+quadratic constraint in Section~\ref{squares}. With $z=z_{48}/h_*$
+the normalized cost using the linear residual is
+$77X-48+16z+W$. The program checks that the normalized weight
+objective $77X+4wX-6uY$ minus this cost is identically $E$,
+and that $\sum_i w_i^2-2W=E$. These are polynomial identities in
+$X,Y$ of degree at most two in each variable after the substitutions
+in the table. Evaluation on $\{-1,0,1\}^2$ proves them identically
+by interpolation. In particular the test uses the polynomial
+extensions of each piece, without applying a sign test at the grid
+points. The range checks justify each choice of positive part on its
+actual interval. Piece IV is checked by the orbit counts and
+\eqref{criterion}.
+
+At the two smooth joins the program substitutes $X=\sqrt{33}/2,Y=1$
+and $X=3,Y=\sqrt2/2$, respectively. The value comparisons use
+$h_*=1$ by homogeneity. For each polynomial of degree at most two
+in a radical, values at $-1,0,1$ give its coefficients exactly.
+Reduction by $t^2=33$ or $t^2=2$ then checks the identities for
+values and derivatives. The program also checks the curvature
+numerator in \eqref{bend}, the corner at $\Delta$, and the rational
+bounds on the residuals and $\lambda-h_*$. Decimal output is for
+orientation only.
+
+To reproduce the checks, use the verifier supplied with the same
+revision of the paper. In the directory containing the verifier run
+\begin{center}
+\texttt{python -I -B verify\_order48\_right.py}
+\end{center}
+Keep \texttt{verify\_peaks.py} and \texttt{verify\_next\_peak.py}
+in the \href{https://github.com/spacexun2/bb6-research/tree/17676cd5b194d8896a5cc228914760184c640752/cards/006-polynomial-slopes}{companion directory}
+specified in the README.
 
 \begin{thebibliography}{9}
 \small
 \setlength{\itemsep}{0pt}
+
+\bibitem{eh}
+J.-H.~Evertse and N.~Hirata-Kohno,
+\href{https://pub.math.leidenuniv.nl/~evertsejh/00-EH.pdf\#page=3}{\emph{Wirsing systems and resultant inequalities}},
+in \emph{Number Theory for the Millennium}, vol.~I,
+A.~K.~Peters, 2002, 449--461, Theorem~1.1(ii).
 
 \bibitem{gt}
 B.~Green and T.~Tao,
