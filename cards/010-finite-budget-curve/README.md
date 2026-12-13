@@ -23,7 +23,7 @@ The first two joins have matching derivatives. At $\Delta$ the derivative of $b$
 
 ## Reproduce the finite checks
 
-Use a checkout of this branch with both sibling directories intact. From the directory containing this README, run
+Use a checkout of this repository with both sibling directories intact. From the directory containing this README, run
 
 ```sh
 python -I -B verify_order48_right.py
