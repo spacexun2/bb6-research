@@ -130,9 +130,8 @@ $\Delta=a-A_9$. Write
  \delta_1=\frac{\Delta}{1+1/(3\sqrt2)},\qquad
  D(\delta)=4\delta^2+6(\Delta-\delta)^2.
 \]
-The following four pieces give the rate parametrically. For
-$0\le\delta\le a-0.361$, let $b(\delta)=B(a-\delta)-2c_*$, where
-$B$ is the degree cost in \eqref{cost}. Then
+The following four pieces determine the rate parametrically on
+$0\le\delta\le a-0.361$. Define
 \begin{equation}\label{four}
  b(\delta)=
  \begin{cases}
@@ -146,31 +145,37 @@ $B$ is the degree cost in \eqref{cost}. Then
        & \Delta\le\delta\le a-0.361 .
  \end{cases}
 \end{equation}
-At $c=c_*+b(\delta)/2$ the rate is $\lambda_f(c)=a-\delta$.
-It lies strictly below $\lambda_+(c)$ for $0<\delta<\Delta$ and
-equals it at $\delta=0$ and throughout the fourth piece.
-The function $b$ is strictly convex on the second piece and the
-joins at $\delta_0,\delta_1$ are $C^1$.
+Then at budget $c=c_*+b(\delta)/2$ the rate is $\lambda_f(c)=a-\delta$
+(equivalently, $B(a-\delta)=2c_*+b(\delta)$ for the degree cost $B$ of
+Section~\ref{costsec}). The rate lies strictly below $\lambda_+(c)$ for
+$0<\delta<\Delta$ and equals it at $\delta=0$ and throughout the fourth
+piece. The function $b$ is strictly convex on the second piece, and the
+joins at $\delta_0$ and $\delta_1$ are $C^1$.
 \end{theorem}
 
 The value $c_*\simeq2.891129$ is the included endpoint in
-\cite[Theorem~2]{previous}. The decimal comes from the independent
-stationary-point certificate in \cite[\S8]{previous}. Order~9 starts
-to affect the optimum at $\delta_0$, even though its peak only reaches
-the target at $\Delta$. The intervening curved arc rules out a
-piecewise affine description of the whole rate.
+\cite[Theorem~2]{previous}, with the decimal taken from the independent
+stationary-point certificate in \cite[\S8]{previous}. The rate leaves
+$\lambda_+$ linearly at order~48. Just past $\delta_0$, order~9
+begins to carry positive weight and the curve bends, even though
+the target rate reaches $A_9$ only at $\Delta$. The strictly convex
+arc ends at $\delta_1$, where the order-48 cap becomes tight.
+The rate then rejoins $\lambda_+$ linearly at $\Delta$, where $b'$
+jumps by $3\sqrt2$. In particular, $\lambda_f$ is not piecewise affine.
 
 \paragraph{Proof outline.}
 We first express the required degree as a minimum. Simultaneous
 integer approximation gives one direction. The key to the converse
 is a bound on how strongly the zeros of an integral polynomial can
 concentrate near several algebraic points. We prove it for irreducible
-factors of growing degree by a discriminant estimate. For bounded
-degree we take powers and all low-degree shifts before applying the
-Subspace Theorem. A separate argument then permits unbounded
-multiplicities. Finally we derive \eqref{dual} and match the
-costs and weights on each of the four pieces in \eqref{four}. Only the explicit square-slope example
-requires a finite computation.
+factors of growing degree by a discriminant estimate, and for bounded
+degree by taking powers and all low-degree shifts before applying the
+Subspace Theorem. A Cauchy--Schwarz estimate then permits unbounded
+multiplicities. We also show sharpness of the concentration constant,
+derive \eqref{dual} together with the exactness criterion for cyclotomic
+factors, and match the costs and weights on all four pieces in
+\eqref{four}. Only the explicit square-slope example requires a finite
+computation.
 
 \section{The degree needed for a target rate}\label{costsec}
 
@@ -623,8 +628,9 @@ put
  P_j(Y)=(q_jY^2-p_jY+q_j)^{r_j},\qquad
  n_j=2r_j,\qquad t_j=2\log q_j-C.
 \]
-For all large $j$, $|p_j/q_j|<2$. The two roots of the quadratic
-are on the unit circle and avoid $S$. The roots of $Y^2-uY+1$
+For any fixed $C$ and all sufficiently large $j$, we have $t_j>0$
+and $|p_j/q_j|<2$. The two roots of the quadratic are on the unit
+circle and avoid $S$. The roots of $Y^2-uY+1$
 depend analytically on $u$ near $\xi$ because they are simple there.
 Thus $|\xi-p_j/q_j|<q_j^{-2}$ puts one root within $K q_j^{-2}$
 of each center for a fixed $K$. Choose $C$ with $\rho\ee^C>K$.
@@ -861,6 +867,8 @@ $9$  & 1 & 6 & 6\\
 
 \begin{proof}[Proof of Theorem~\ref{square}]
 Take $\lambda=a-\delta$ with $0\le\delta\le a-0.361$.
+Since $s=2$, Proposition~\ref{primal} reduces the rate formula to
+showing $B(\lambda)-2c_*=b(\delta)$ with $b$ as in \eqref{four}.
 The table gives $2c_*=\sum_{q\in T}p_q(A_q-a)$ and
 \begin{equation}\label{cyclosq}
  F_+(\lambda)-2c_*=93\delta+6(\delta-\Delta)_+.
@@ -906,8 +914,9 @@ to $3$ while $Y$ decreases from $1$ to $1/\sqrt2$. On III,
 $Y=1/\sqrt2$ and $X\ge3$. These statements follow by substituting
 the two breakpoints, which satisfy $0<\delta_0<\delta_1<\Delta$.
 In particular $w\le4$, $0\le u\le1$, and the orbit caps hold.
-All $z_q$ are nonnegative, since $h_*\le2\delta/\sqrt{33}<\delta$
-and, in III, $z_{48}=\delta-3h_*\ge0$.
+On $T$ we have $A_q>a$, $p_q/k_q\le2$ and
+$h_*\le2\delta/\sqrt{33}<\delta$, so $z_q>0$.
+On III we also have $z_{48}=\delta-3h_*\ge0$.
 
 Here $h_*<(7/20)\Delta<0.000546$, whence
 $\lambda-h_*>0.36743-0.000546>0.361$. This excludes all other
@@ -934,24 +943,25 @@ The quadratic constraint is tight on I--III. Indeed, its excess is
 \]
 which vanishes in each case. By \eqref{residual}, both terms in the
 maximum in \eqref{cost} equal $h_* W$. Every positive $z_q$ has a
-saturated orbit cap. Multiplying $a_i-\lambda=z_q-h_*+x_i$ by $w_i$
-at positive weights and summing gives
+saturated orbit cap. At every positive weight we have $x_i=h_*w_i>0$,
+so $a_i-\lambda=z_q-h_*+x_i$. Multiplying by $w_i$, summing, and using
+$\sum_i w_ix_i=h_*\sum_i w_i^2=2h_*W$ gives
 \[
  \sum_i w_i(a_i-\lambda)=\sum_q p_q z_q+h_* W .
 \]
-Thus the feasible cost and the weight bound coincide. In particular
+The cost and weight bound therefore agree. By \eqref{support},
 \begin{equation}\label{obj}
- b(\delta)=77\delta+4w\delta-6u d .
+ B(\lambda)-2c_*=77\delta+4w\delta-6u d .
 \end{equation}
 
-On I, \eqref{obj} gives $(81+2\sqrt{33})\delta$.
-On II it gives
+This gives $(81+2\sqrt{33})\delta$ on I and $93\delta-(6-3\sqrt2)d$
+on III. On II it gives
 \[
  81\delta-6d+\frac{4\delta^2+6d^2}{h_*}
  =87\delta-6\Delta+\sqrt{39D(\delta)} .
 \]
-On III the value is $93\delta-(6-3\sqrt2)d$.
-Together with \eqref{cyclosq} this proves all four formulas.
+With \eqref{cyclosq} on IV this proves $B(a-\delta)-2c_*=b(\delta)$
+throughout.
 
 \paragraph{Curvature and slopes.}
 The weights agree at $\delta_0$ and $\delta_1$, so \eqref{obj} gives
@@ -1019,14 +1029,13 @@ Section~\ref{concentration} instead uses only the classical Subspace
 Theorem for its Diophantine input.
 
 \paragraph{AI assistance.}
-OpenAI Codex developed and wrote the argument and prepared the
-verification program. Separate AI sessions reviewed the initial
-concentration estimate, the curve and the weight formulation.
-An independent AI review checked the proof and computation.
-In an external review of the earlier draft, OpenAI's ChatGPT proposed
-the equality criterion, the sharpness example and the four pieces
-of Theorem~\ref{square}. Codex worked through the proofs and extended
-the exact checks. The draft awaits independent human review.
+In an external review of an earlier draft, OpenAI's ChatGPT proposed
+the equality criterion of Corollary~\ref{equality}, the sharpness
+example of Proposition~\ref{sharp}, and the four-piece continuation
+of Theorem~\ref{square}. OpenAI Codex developed the proofs, wrote
+the manuscript, and implemented the finite checks. Independent AI
+systems reviewed the arguments and code, and the paper has not
+undergone human peer review.
 
 \appendix
 \section{Verification of the square-slope data}\label{cert}
