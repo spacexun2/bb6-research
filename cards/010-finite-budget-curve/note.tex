@@ -1,0 +1,967 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[letterpaper,hmargin=1in,vmargin=0.76in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\input{glyphtounicode}
+\pdfgentounicode=1
+\hypersetup{pdftitle={The finite-budget curve for minimum-mass switching components with polynomial slopes},
+            pdfauthor={Xiang Qiu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}{Proposition}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\disc}{\operatorname{disc}}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\pos}[1]{\left(#1\right)_+}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\bb}{\boldsymbol b}
+\title{The finite-budget curve for minimum-mass\\
+       switching components with polynomial slopes}
+\author{Xiang Qiu}
+\date{13 December 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.35em}
+{\centering\small\itshape Pre-release candidate draft awaiting external review\par}
+\vspace{-0.6em}
+
+\begin{abstract}
+How small can the difference between two integer images be if they have
+identical line sums in many directions? We fix the minimum horizontal span for
+slopes $f(0),\ldots,f(m-1)$, where $f$ has integer coefficients, degree
+$s\ge2$, and is nonnegative and strictly increasing on the nonnegative integers.
+For every finite limit of the extra vertical span times $(\log m)/m$,
+we determine the exponential rate of the minimum mass. The formula assigns
+weights to roots of unity subject to a bound on each cyclotomic orbit
+and one quadratic bound across all orbits. The upper bound uses simultaneous
+approximation of Taylor coefficients. The converse uses the discriminant
+and Schmidt's Subspace Theorem in fixed dimension. For square slopes,
+just beyond the entry of order~48, the slope of the rate is
+$-2/(81+2\sqrt{33})$. This gives a strict improvement over the
+cyclotomic construction.
+\end{abstract}
+
+\section{The problem and the answer}
+
+Fix $f\in\Z[T]$ of degree $s\ge2$, nonnegative and strictly increasing
+on $\Z_{\ge0}$. For integers $m\ge2$ and $d\ge0$ put
+$H_m=\sum_{j=0}^{m-1}f(j)$. A switching component is a nonzero integer
+array $U$ on
+\[
+  \{0,\ldots,m\}\times\{0,\ldots,H_m+d\}
+\]
+such that $\sum_{y-f(j)x=b} U(x,y)=0$ for all $0\le j<m$ and $b\in\Z$.
+Write $L_{f,m}(d)$ for the minimum of $\|U\|_1=\sum_{x,y}|U(x,y)|$.
+The two images can be taken to be the positive and negative parts of $U$.
+Their masses are equal. The horizontal span $m$ is the smallest possible,
+and $d$ is the extra vertical span at this width. All logarithms are natural.
+
+Let $S_q$ be the set of primitive $q$th roots of unity, $p_q=|S_q|=\varphi(q)$,
+and $S_1=\{1\}$. We index all roots of unity by $i$, writing $i\in S_q$
+for $\zeta_i\in S_q$. Define the periodic peaks
+\begin{equation}\label{peaks}
+ a_i=\frac1q\log\max_{|x|=1}\prod_{j=0}^{q-1}|1-x\zeta_i^{f(j)}|,
+ \qquad A_q=\max_{i\in S_q}a_i.
+\end{equation}
+Complex conjugation preserves $a_i$. Other algebraic conjugacies need
+not do so.
+
+\begin{theorem}\label{main}
+Suppose $d_m$ are nonnegative integers and $d_m\log m/m\to c<\infty$.
+The following limit exists and is given by the maximum below.
+\begin{equation}\label{dual}
+ \lambda_f(c)=\lim_{m\to\infty}\frac{\log L_{f,m}(d_m)}{m}
+ =\max_w\frac{\sum_i w_i a_i-sc}{W},\qquad W=\sum_i w_i .
+\end{equation}
+Here $w$ ranges over nonzero, finitely supported families of nonnegative
+real numbers satisfying
+\begin{equation}\label{constraints}
+ \sum_{i\in S_q}w_i\le p_q\quad(q\ge1),
+ \qquad \sum_i w_i^2\le 2W .
+\end{equation}
+For each finite $c$ the rate is positive. It decreases continuously
+from $\log 2$ to zero as $c$ runs from zero to infinity.
+\end{theorem}
+
+The first constraint comes from exact zeros. An integer polynomial
+vanishing at one primitive root must vanish with the same multiplicity
+throughout its orbit. A small value on a short arc can also be achieved
+by placing zeros close to its center. The second constraint measures how
+much concentration this permits across all the centers together.
+For instance, a weight larger than two is possible if the other
+weights absorb its excess in the sum $\sum_i(w_i^2-2w_i)$.
+
+For consecutive linear slopes the peaks are constant within each orbit
+and the whole curve is known \cite[Theorem~1]{linear}. For polynomial
+slopes, \cite[Theorems~1 and~2]{previous} gave general bounds and
+intervals of equality. In particular, with $u_+=\max(u,0)$, define
+\[
+ F_0(\lambda)=\sum_i(a_i-\lambda)_+,\qquad
+ F_+(\lambda)=\sum_q p_q(A_q-\lambda)_+.
+\]
+The cyclotomic construction of \cite[\S4]{previous} gives an upper rate
+$\lambda_+(c)$ defined by $F_+(\lambda_+(c))=sc$. It attains the exact
+rate if at least half the roots of each orbit with $A_q>\lambda_+(c)$
+attain its maximum \cite[\S6.1]{previous}. Indeed for $c>0$ one can
+then spread $p_q$ evenly over the maxima in each such orbit and set
+all other weights to zero. Every weight is at most two, so both
+constraints hold and \eqref{dual} gives the matching lower bound.
+At $c=0$ one can use weight one at the root $1$ alone.
+For square slopes this test first fails at order~48.
+
+\begin{theorem}\label{square}
+Let $f(j)=j^2$, $a=A_{48}$ and $c_*=\tfrac12 F_+(a)$.
+For $0\le c-c_*\le(81+2\sqrt{33})/40000$,
+\begin{equation}\label{slope}
+ \lambda_f(c)=a-\frac{2(c-c_*)}{81+2\sqrt{33}},\qquad
+ \lambda_+(c)=a-\frac{2(c-c_*)}{93}.
+\end{equation}
+In particular $\lambda_f(c)<\lambda_+(c)$ throughout the indicated
+interval to the right of $c_*$.
+\end{theorem}
+
+The value $c_*\simeq2.891129$ was the included endpoint in
+\cite[Theorem~2]{previous}. The interval in Theorem~\ref{square}
+has length about $0.00231223$. We do not identify its right endpoint
+as a change of slope.
+
+\paragraph{Proof outline.}
+We first express the required degree as a minimum. Simultaneous
+integer approximation gives one direction. The key to the converse
+is a bound on how strongly the zeros of an integral polynomial can
+concentrate near several algebraic points. We prove it for irreducible
+factors of growing degree by a discriminant estimate. For bounded
+degree we take powers and all low-degree shifts before applying the
+Subspace Theorem. A separate argument then permits unbounded
+multiplicities. Finally we derive \eqref{dual} and compute the
+right-hand slope at $c_*$. Only the explicit square-slope example
+requires a finite computation.
+
+\section{The degree needed for a target rate}\label{costsec}
+
+For $0<\lambda\le\log 2$, choose $0\le h<\lambda$ and finitely supported
+$z_q\ge0$. The parameter $h$ allows growth of the multiplier on the
+circle. The parameter $z_q$ records a scaled multiplicity of the $q$th
+cyclotomic factor. The remaining suppression at an individual root is
+\[
+ x_i=(a_i-\lambda+h-z_q)_+,\qquad i\in S_q.
+\]
+Define
+\begin{equation}\label{cost}
+ B(\lambda)=\min_{h,z}
+ \left[\sum_q p_qz_q+
+ \max\left\{\sum_i x_i,\ \frac{\sum_i x_i^2}{2h}\right\}\right].
+\end{equation}
+At $h=0$ the quotient is zero if all $x_i=0$ and $+\infty$ otherwise.
+The minimum at $h=0$ alone is $F_+(\lambda)$.
+
+\begin{proposition}\label{primal}
+The function $B$ is continuous and strictly decreasing from infinity
+to zero on $(0,\log2]$. Under the hypotheses of Theorem~\ref{main},
+the limiting rate is the unique $\lambda$ satisfying $B(\lambda)=sc$.
+\end{proposition}
+
+We first justify the minimization, using two facts proved in
+Section~\ref{localization}. For every $v>0$ only finitely many peaks exceed
+$v$, and $F_0(v)\to\infty$ as $v\downarrow0$. Since
+$z_q+x_i\ge(a_i-\lambda+h)_+$, each candidate cost is at least
+$F_0(\lambda-h)$. Choose $0<\tau<\lambda$ with
+$F_0(\tau)>F_+(\lambda)$. It suffices to minimize over
+$0\le h\le\lambda-\tau$ and the finitely many orders with $A_q>\tau$,
+since any $z_q$ above $(A_q-\lambda+h)_+$ can be reduced to this value.
+The cost is lower semicontinuous, including at $h=0$, so the minimum
+is attained on a compact set.
+
+The cost is jointly convex in $(\lambda,h,z)$ on the original domain.
+Indeed, one may use variables $x_i\ge0$, $x_i\ge a_i-\lambda+h-z_q$
+and the convex perspective $\sum x_i^2/(2h)$, since both terms in the
+maximum are nondecreasing in each $x_i$. Interpolating two minimizers
+requires only the union of their finite supports and the orders active
+at either endpoint. Any excess $z_q$ can be removed after interpolation.
+Thus $B$ is convex. It is nonincreasing by inspection and continuous in
+the interior. The inequalities $F_0\le B\le F_+$ give divergence at
+zero, positivity in the interior and continuity at $\log2$, where
+$B=0$. Comparing an interior point to the chord from a smaller argument
+to $\log2$ gives strict decrease. The finite reduction here is for
+each fixed target, with no uniform cutoff as $\lambda\downarrow0$.
+
+\section{The multiplier and its short arcs}\label{localization}
+
+We prove the facts from \cite[\S\S2--4]{previous} needed below.
+The polynomial representation is the minimum-width case
+of Hajdu and Tijdeman \cite[Theorem~1]{ht}. Write
+$U(X,Y)=\sum_{x,y}U(x,y)X^xY^y$. Its line sums in direction $(1,f(j))$
+are the coefficients of $U(Y^{-f(j)},Y)$. Thus every factor
+$1-XY^{f(j)}$ divides $U$ in $\Q(Y)[X]$, hence in $\Z[Y][X]$ by
+primitivity. These factors are distinct and nonassociate irreducibles.
+By additivity of degrees the admissible polynomials are precisely
+\[
+ U=P_mQ,\qquad P_m(X,Y)=\prod_{j=0}^{m-1}(1-XY^{f(j)}),\qquad
+ 0\ne Q\in\Z[Y],\quad \deg Q\le d .
+\]
+Both extreme columns are nonzero. This also proves minimality of the
+span, since any smaller support can be translated to start at zero.
+The choice $Q=1$ gives mass $2^m$ by the signs at each $X$-degree,
+and integrality guarantees a minimum.
+
+Put $\T=\{y:|y|=1\}$ and $w_m(y)=\max_{x\in\T}|P_m(x,y)|$.
+The constant coefficient in $X$ gives $w_m(y)\ge1$. By the triangle
+inequality and Fourier coefficient extraction,
+\begin{equation}\label{norm}
+ \max_{\T} w_m |Q|\le\|P_mQ\|_1
+ \le (m+1)(H_m+\deg Q+1)\max_{\T} w_m |Q|.
+\end{equation}
+The logarithm of the prefactor is $O_f(\log m)$ for $\deg Q=O(m)$.
+
+\subsection{Localization}
+
+For fixed $\zeta_i\in S_q$ the sequence $\zeta_i^{f(j)}$ is $q$-periodic.
+The maximum over one period is attained at a phase where no factor
+vanishes. Complete periods and the finitely many possible remainders
+give $\log w_m(\zeta_i)=ma_i+O_{f,q}(1)$. For any $\eps>0$, there
+exists $\sigma>0$ such that for all large $m$
+\begin{equation}\label{lowarc}
+ m^{-1}\log w_m(\zeta_i\ee^{iu})\ge a_i-\eps
+ \qquad (|u|\le\sigma m^{-s}).
+\end{equation}
+At the maximizing phase each factor changes by at most
+$|u|\max_{j<m} f(j)=O_f(\sigma)$, which gives the claim by comparison
+with the smallest modulus in the period. Conversely, for fixed $B_0>0$,
+\begin{equation}\label{higharc}
+ m^{-1}\log w_m(\zeta_i\ee^{iu})\le a_i+O_{f,q,B_0}(m^{-1})
+ \qquad (|u|\le B_0m^{-s}).
+\end{equation}
+In a full block starting at $j_0$ divisible by $q$, absorb
+$\ee^{iu f(j_0)}$ into $x$. The remaining phase errors are at most
+$|u|\max_{0\le r<q}|f(j_0+r)-f(j_0)|=O_{f,q,B_0}(m^{-1})$.
+The block modulus is therefore at most $\exp(qa_i)+O_{f,q,B_0}(m^{-1})$,
+uniformly in $x$. The last incomplete block is bounded by $2^q$.
+
+For every $\eps>0$, all points where $m^{-1}\log w_m>\eps$ lie
+within angular distance $B_0 m^{-s}$ of a fixed finite set of roots of
+unity, for some $B_0=B_0(f,\eps)$. We include the elementary inverse
+Weyl estimate used here, following \cite[Lemma~4.4]{gt}. Write
+$e(v)=\exp(2\pi i v)$ and $\|v\|$ for distance to the nearest integer.
+
+\begin{lemma}\label{weyl}
+Let $p$ be a real polynomial of degree $l\ge1$ with leading coefficient
+$\alpha$. If $|\sum_{j=0}^{M-1}e(p(j))|\ge\eta M$ for a fixed $\eta>0$,
+then some integer $1\le r\ll_{l,\eta}1$ satisfies
+$\|r\alpha\|\ll_{l,\eta} M^{-l}$.
+\end{lemma}
+\begin{proof}
+The geometric sum gives the linear case. For $l\ge2$ we may assume
+$M$ sufficiently large. Expanding the square, the sum over
+$1\le u<M$ of the moduli of the correlations
+$\sum_{j<M-u}e(p(j+u)-p(j))$ is at least $(\eta^2 M^2-M)/2$.
+Thus $\gg_{l,\eta}M$ shifts give correlations and lengths of size
+$\gg_{l,\eta}M$ in modulus. By induction and pigeonholing the bounded
+integer multiplier, one fixed positive integer $a\ll_{l,\eta}1$ gives
+$\|al\alpha u\|\ll_{l,\eta} M^{1-l}$ for $\gg_{l,\eta}M$ shifts.
+Two such shifts differ by a positive $v\ll_{l,\eta}1$. Let $\beta$
+represent $val\alpha$ modulo one with $|\beta|\ll_{l,\eta} M^{1-l}$.
+For each of the selected shifts, $\beta u$ is bounded and lies within
+$O_{l,\eta}(M^{1-l})$ of an integer. One such integer occurs for two
+shifts separated by $\gg_{l,\eta}M$, giving $|\beta|\ll_{l,\eta}M^{-l}$.
+Take $r=val$.
+\end{proof}
+
+For $|z|=1$ and $0<r<1$, the identity
+$|1-rz|^2=(1-r)^2+r|1-z|^2$ gives
+\begin{equation}\label{fourier}
+ \log|1-z|\le-\tfrac12\log r-\sum_{k\ge1}\frac{r^k}{k}\Re(z^k).
+\end{equation}
+Choose $r$ so the constant is below $\eps/3$ and then $K$ so the
+absolute tail past $K$ is below $\eps/3$. Apply \eqref{fourier} to
+$xy^{f(j)}$ and average. If the average on the left exceeds $\eps$,
+then $|\sum_{j<m}y^{k f(j)}|>\eta m$ for some $1\le k\le K$ and a
+fixed $\eta>0$. With $y=e(\theta)$ and $a_s$ the leading coefficient of
+$f$, Lemma~\ref{weyl} gives $\|r' k a_s\theta\|\ll_{f,\eps}m^{-s}$
+for some bounded positive integer $r'$. This proves localization.
+The limit at any fixed peak shows that only finitely many $a_i$ exceed
+$\eps$.
+
+\subsection{Divergence of the peak sum}
+
+The phase average of $\log|1-e(u)|$ is zero, and its Fourier coefficient
+at an integer $k>0$ is $-1/(2k)$. These facts follow by letting
+$r\uparrow1$ in the series for $\log|1-re(u)|$. For $r\ge1/2$ the
+squared-modulus identity above supplies an integrable lower bound,
+and $\log2$ is an upper bound. In particular $0\le a_i\le\log2$ and
+$a(1)=\log2$, where $a(\zeta_i)=a_i$.
+
+Since $s\ge2$, some $f(j+1)-f(j)>1$. Let $p$ be a prime divisor of
+that difference. The map $f$ on residues modulo $p$ has a collision,
+so for some $1\le b<p$ its distribution has a nonzero Fourier coefficient
+$C=p^{-1}\sum_{j<p}e(bf(j)/p)$. For $q=p^\nu$, $\nu\ge1$, take
+$\zeta_i=e(a/q)$ with $a\equiv b\bmod p$. The normalized logarithm
+of the period product in \eqref{peaks}, as a function of the phase
+$x=e(u)$, has mean zero and Fourier coefficient
+$-C/(2p^{\nu-1})$ at $p^{\nu-1}$. Subtracting the function from its
+maximum gives a nonnegative function of mean $a_i$. Its Fourier
+coefficients have modulus at most its mean. Consequently
+$a_i\ge|C|/(2p^{\nu-1})$ at $p^{\nu-1}$ roots for each $\nu$.
+This proves $F_0(0+)=\infty$.
+
+\section{An integer multiplier at the prescribed cost}\label{upper}
+
+Put $t=s\log m$ and $D_m=m/t$, so $d_m/D_m\to sc$ and each arc in
+\eqref{higharc} has half-angle $B_0\ee^{-t}$. Fix $\lambda,h,z$ as
+in \eqref{cost}. Suppose first that $h>0$ and fix
+\[
+ D>\max\left\{\sum_i x_i,\ \frac1{2h}\sum_i x_i^2\right\}.
+\]
+Choose the coefficients of an auxiliary polynomial of degree at most
+$N_m=\lfloor D D_m\rfloor$ independently from
+$\{0,\ldots,\lfloor\exp(mh)\rfloor\}$. The logarithm of the number of
+choices is $mD_m(Dh+o(1))$.
+
+For each $x_i>0$ consider the Taylor coefficients
+$T_{i,j}R=R^{(j)}(\zeta_i)/j!$ with $0\le j<x_iD_m$.
+At real points use one real coordinate. At each nonreal conjugate pair
+use the real and imaginary parts at one point. The thresholds agree
+within the pair, so in total there is one real coordinate per listed
+root and order of differentiation. The binomial formula bounds each
+coordinate by $\exp(mh+O(D_m))$ in absolute value. Partition its range
+into intervals of length $\exp(mh-mx_i+jt)$. The log number of boxes
+in the product is at most
+\begin{equation}\label{boxes}
+ \sum_i\sum_{0\le j<x_iD_m}\bigl(mx_i-jt+O(D_m+1)\bigr)
+ =mD_m\left(\frac12\sum_i x_i^2+o(1)\right).
+\end{equation}
+Only finitely many peaks contribute. The errors $O(m)$ from rounding
+the sums and $O(D_m^2)$ from the coordinate bounds are both $o(mD_m)$.
+
+Two distinct choices therefore lie in the same box for all sufficiently
+large $m$. Let $R$ be their difference. It is a nonzero integer polynomial
+with $\log\max_{\T}|R|\le mh+o(m)$. At each selected root,
+\begin{equation}\label{approx}
+ \log|R(y)|\le m(h-x_i)+o(m)
+ \qquad (|y-\zeta_i|\le B_0\ee^{-t}).
+\end{equation}
+Indeed up to the threshold the interval length, with at most a factor
+$\sqrt2$, is multiplied by $B_0^j\ee^{-jt}$. For the remaining
+coefficients use the binomial bound and $jt\ge mx_i$. The powers of the
+fixed $B_0$ and the number of terms cost only $\exp(o(m))$.
+
+Write $\Phi_q$ for the $q$th cyclotomic polynomial. Set
+\[
+ Q=R\prod_q\Phi_q^{\lceil z_qD_m\rceil}.
+\]
+The added factors cost $\exp(o(m))$ on the whole circle. On the arc
+at a primitive $q$th root their log contribution is at most
+$-mz_q+o(m)$, by the simple zero of $\Phi_q$. Localize with threshold
+$(\lambda-h)/2$ and include all paid orders and all selected centers
+in the finite set. On the arcs use \eqref{higharc}, \eqref{approx}
+and $a_i+h-z_q-x_i\le\lambda$, using the global bound on $R$ when
+$x_i=0$. On the complement the rate is at most
+$(\lambda+h)/2+o(1)$. We have proved
+\[
+ \log\|P_mQ\|_1\le m\lambda+o(m),\qquad
+ \deg Q\le D_m\left(D+\sum_q p_qz_q\right)+O(1)
+\]
+by \eqref{norm}. When $h=0$ and the cost is finite, take $R=1$ and
+omit $D$. In particular $sc>B(\lambda)$ suffices for the upper rate
+$\lambda$. For $c>0$ take targets decreasing to the inverse value from
+above. For $c=0$ use $Q=1$.
+
+\section{Concentration at algebraic points}\label{concentration}
+
+Let $S=\{\zeta_i\}$ be a fixed finite conjugation-invariant set of
+distinct algebraic numbers on $\T$. Choose $0<\rho<1$ so the open
+disks of radius $\rho$ about them are disjoint. For a nonzero complex
+polynomial $P$ of degree $n$, put
+\[
+ H(P)=\log|\lc P|+\sum_{\beta}\log^+|\beta|,\qquad
+ b_i(P)=\sum_\beta v_i(\beta),\qquad
+ v_i(\beta)=\min\left\{1,\frac{\log^+(\rho/|\beta-\zeta_i|)}{t}\right\}.
+\]
+Here $t>0$, $\log^+x=\max(0,\log x)$ with $\log^+0=0$, and we put
+$v_i(\zeta_i)=1$. Roots $\beta$ are counted with multiplicity.
+The quantity $H$ is the logarithmic Mahler measure. It equals the
+circular mean of $\log|P|$, by factoring $P$ and taking means of its
+linear factors. It is additive under multiplication and nonnegative
+on nonzero integer polynomials.
+
+\begin{lemma}\label{local}
+Uniformly over all nonzero $P\in\Z[Y]$ of degree $n\ge1$ with
+$P(\zeta_i)\ne0$ for all $i$, as $t\to\infty$,
+\begin{equation*}\tag{L}\label{L}
+ \sum_i b_i(P)\le n,\qquad
+ \sum_i b_i(P)^2\le \frac{2nH(P)}{t}+o_{S,\rho}(n^2).
+\end{equation*}
+Thus for each $\eta>0$ the error may be taken to be $\eta n^2$
+once $t$ is sufficiently large in terms of $S,\rho,\eta$ alone.
+\end{lemma}
+
+\begin{proof}
+The first inequality follows from disjointness. We start the second
+with primitive irreducible polynomials.
+
+\paragraph{Growing degree.}
+Write $B_\beta=\max(1,|\beta|)$. For two distinct roots,
+\[
+ \log|\beta-\gamma|
+ \le\log 2+\log B_\beta+\log B_\gamma
+     -t\sum_i\min\{v_i(\beta),v_i(\gamma)\}.
+\]
+If the minimum is positive for some $i$, both roots lie within
+$\rho\exp(-t\min\{v_i(\beta),v_i(\gamma)\})$ of that center.
+Otherwise the inequality is the triangle inequality. Sum over
+ordered pairs of distinct roots and add $(2n-2)\log|\lc P|$.
+Since $\min(u,v)\ge uv$ on $[0,1]^2$ and
+$\sum_{\beta,i}v_i(\beta)^2\le n$, the nonzero integer discriminant gives
+\begin{equation}\label{disc}
+ t\left(\sum_i b_i(P)^2-n\right)
+ \le 2(n-1)H(P)+n(n-1)\log 2-\log|\disc P|.
+\end{equation}
+This proves the required estimate along every sequence with both
+$n,t\to\infty$. The diagonal loss $n$ must still be handled at fixed
+degree.
+
+\paragraph{Fixed degree.}
+Suppose that \eqref{L} fails for some fixed $n$. Along a sequence of
+primitive irreducibles $P_j$ with positive leading coefficients and
+$t_j\to\infty$, we can pass to limits
+\begin{equation}\label{failure}
+ b_i(P_j)\longrightarrow b_i,\qquad H(P_j)/t_j\longrightarrow h,
+ \qquad \sum_i b_i^2>2nh .
+\end{equation}
+Indeed, failure means a positive excess bounded away from zero.
+The first inequality in \eqref{L} then bounds $H(P_j)/t_j$.
+For a fixed polynomial avoiding $S$ all the depths tend to zero,
+so we may take the $P_j$ pairwise distinct.
+
+We use Schmidt's Subspace Theorem in the version of
+Waldschmidt \cite[Theorem~5.2, p.~8]{wald}. For $N\ge2$, let
+$L_1,\ldots,L_N$ be independent linear forms in $N$ variables with
+real algebraic coefficients. For fixed $\epsilon>0$ the nonzero
+$v\in\Z^N$ satisfying
+\[
+ \prod_{\ell=1}^N |L_\ell(v)|\le\|v\|_\infty^{-\epsilon}
+\]
+lie in finitely many proper rational linear subspaces.
+
+Choose a large integer $k$ to be fixed below and set $N=(k+1)n$.
+For each fixed $0\ne R\in\Z[Y]$ of degree $<n$, let $v_j(R)$ be the
+coefficient vector of $P_j^kR$ in degrees $0,\ldots,N-1$. With
+$T_{i,r}P=P^{(r)}(\zeta_i)/r!$ we have
+\begin{align}
+ \|v_j(R)\|_\infty &\le C_{k,n,R}\exp(kH(P_j)),\notag\\
+ |T_{i,r}(P_j^kR)| &\le C_{k,n,R,S}
+       \exp\bigl(kH(P_j)-t_j(kb_i(P_j)-r)\bigr)
+       \qquad(0\le r<N).\label{jets}
+\end{align}
+The first bound follows by multiplying the coefficient norms of
+linear factors. For the second, each term of the Taylor coefficient
+loses at most $r$ of the $kn$ distance factors, each of depth at most
+one. For the other factors use
+$|\zeta_i-\beta|\le2 B_\beta\exp(-t_jv_i(\beta))$.
+The coefficients of the fixed $R$ and all combinatorial factors
+are absorbed into the constant.
+
+Take the forms $T_{i,r}$ for $0\le r<\lfloor kb_i\rfloor$.
+Their number is at most $kn<N$. They are independent over $\C$
+by Hermite interpolation. The kernel consists of multiples of the
+product of the prescribed powers of $Y-\zeta_i$.
+Since $P_j\in\Z[Y]\subset\R[Y]$, conjugation permutes its roots
+with multiplicity. The common radius gives $b_i=b_{\bar i}$, hence
+$\lfloor kb_i\rfloor=\lfloor kb_{\bar i}\rfloor$. At conjugate
+nonreal centers we can therefore replace each pair of forms by its
+real and imaginary parts on real vectors. This invertible change of
+basis over $\C$ gives independent real algebraic forms satisfying the
+same bounds. Retain the real forms at real centers and complete to $N$
+forms with coordinate projections. This choice is independent of $j,R$.
+
+Using \eqref{jets} and $\log0=-\infty$, we obtain
+\begin{align*}
+ \limsup_j\frac1{t_j}\log\prod_{\ell=1}^N |L_\ell(v_j(R))|
+ &\le Nkh-\sum_i\sum_{0\le r<\lfloor kb_i\rfloor}(kb_i-r)\\
+ &=k^2\left(nh-\tfrac12\sum_i b_i^2\right)+O_{n,S}(k).
+\end{align*}
+By \eqref{failure} we may fix $k$ so the upper bound is at most
+$-2\delta<0$. The limits in \eqref{failure} are chosen first, and
+$k$ is fixed before we apply the Subspace Theorem. As
+$\log\|v_j(R)\|_\infty\le(kh+1)t_j$ eventually, we may use
+$\epsilon=\delta/(2(kh+1))$, also when $h=0$. For each fixed $R$
+and all sufficiently large $j$ the vector lies in a union of proper
+subspaces $W_1,\ldots,W_M$ independent of $R$.
+
+\paragraph{Eliminating the exceptional subspaces.}
+The case $M=0$ is already impossible with $R=1$. Use all $R$ with
+coefficient vectors in $\{0,\ldots,M\}^n$ and take $j$ large enough
+for this finite list of nonzero vectors. For fixed $j$ the map
+$R\mapsto P_j^kR$ is linear and injective since $P_j\ne0$.
+If the inverse image of each $W_\ell$ were proper, each would cover at
+most $(M+1)^{n-1}$ grid points, by solving one nontrivial linear
+equation for a coordinate. Together they would cover at most
+\[
+ M(M+1)^{n-1}<(M+1)^n
+\]
+points, yet the union contains the full grid, including zero. Thus
+one subspace contains the whole image. Complexifying and passing to
+an infinite subsequence gives a fixed proper $W\subset\C[Y]_{<N}$ with
+\begin{equation}\label{inclusion}
+  P_j^k\C[Y]_{<n}\subset W
+\end{equation}
+for all $j$ on that subsequence. Here subscripts bound the degree strictly.
+
+Divide by the leading coefficient to obtain monic $p_j$. Take a
+positive-dimensional irreducible component $B$ of their complex
+Zariski closure containing infinitely many $p_j$. Such a component
+exists since the closure has finitely many components and a
+zero-dimensional algebraic set is finite. The inclusion
+$p^k\C[Y]_{<n}\subset W$ is a polynomial condition on the coefficients
+of the monic $p$, checked on $1,Y,\ldots,Y^{n-1}$. It holds throughout
+$B$. A general $p$ on $B$ has simple roots since the discriminant is
+nonzero at the $p_j$. No single root is common to all $p$ on $B$,
+as two distinct monic irreducibles over $\Q$ are coprime.
+
+On a small connected coordinate ball in the smooth simple-root locus
+of $B$, the roots can be labeled by holomorphic functions. None is
+constant on any open patch. Otherwise the algebraic condition
+$p(\beta_0)=0$ for one fixed $\beta_0$ would hold on a full-dimensional
+open patch and hence on the irreducible $B$. Each root function thus
+has nonzero differential on a dense open set. Take a point common
+to these finitely many sets and a tangent vector outside all the
+kernels. A line in the local coordinates gives a holomorphic curve
+$p(u)$ in $B$ with that tangent. Write $p=p(0)$ and
+$q=\frac{d}{du}p(u)|_{u=0}$. At every root $\beta$ of $p$ we have
+$q(\beta)=-p'(\beta)\beta'(0)\ne0$ by differentiating the root
+identity. In particular $\gcd(p,q)=1$.
+
+For $0\le\ell\le k$ put $V_\ell=[u^\ell]p(u)^k$. We have
+\[
+ V_\ell\equiv \binom{k}{\ell}p^{k-\ell}q^\ell
+                   \pmod {p^{k-\ell+1}},\qquad
+ V_\ell\C[Y]_{<n}\subset W .
+\]
+The congruence follows by counting factors of positive $u$-degree,
+and the inclusion follows by taking coefficients in the linear
+equations of $W$. If $\sum_\ell V_\ell R_\ell=0$ with $\deg R_\ell<n$,
+choose the largest $\ell$ with $R_\ell\ne0$. Divide by $p^{k-\ell}$
+and reduce modulo $p$. Coprimality gives $p\mid R_\ell$, a contradiction.
+Thus $W$ contains $(k+1)n=N$ independent vectors. This contradicts
+properness and finishes the fixed-degree case, including $n=1$.
+
+\paragraph{Arbitrary multiplicities.}
+Any failure of uniformity for irreducible factors would have a
+subsequence of fixed degrees or one with degrees tending to infinity.
+Both are excluded. Write an arbitrary $P$ as its integer content
+times primitive irreducibles $P_j$ of degrees $n_j$, listed with
+repetitions. With $\bb=(b_i)_i$, additivity and Cauchy--Schwarz give
+\[
+ \frac{\|\sum_j\bb(P_j)\|_2^2}{\sum_j n_j}
+ \le\sum_j\frac{\|\bb(P_j)\|_2^2}{n_j}
+ \le\frac{2H(P)}t+\eta\sum_j n_j
+\]
+for all sufficiently large $t$, since the content has nonnegative
+logarithmic measure. This proves \eqref{L}.
+\end{proof}
+
+\section{The converse and the limit}\label{lower}
+
+We refine the disjoint-arc estimate of \cite[\S5]{linear} and
+\cite[\S3]{previous} using the depths in Section~\ref{concentration}.
+Here the polynomial may have exact center roots. On the arc
+$I_i=\{\zeta_i\ee^{iu}:|u|\le\sigma\ee^{-t}\}$ with normalized angular
+measure, for fixed $\sigma>0$ and all sufficiently large $t$ we claim
+\begin{equation}\label{average}
+ \av_{I_i}\log|Q|\ \ge\
+ H(Q)-t b_i(Q)-O_{\rho,\sigma}(\deg Q).
+\end{equation}
+For $|\beta|>2$ use $|y-\beta|\ge|\beta|/2$. For bounded roots
+$|\beta|\le2$ we have $\log^+|\beta|\le\log2$. Write
+$r=|\beta-\zeta_i|$. If $r\ge2\sigma\ee^{-t}$ then
+$|y-\beta|\ge r/2$. For $r\ge\rho\ee^{-t}$ we have
+$\log r\ge\log\rho-tv_i(\beta)$, and otherwise $v_i=1$ and
+$\log r\ge -t+\log(2\sigma)$.
+
+If $r<2\sigma\ee^{-t}$, the fraction of the arc within
+$\ee^{-t-u}$ of $\beta$ is at most $\min(1,C_\sigma\ee^{-u})$
+for $u\ge0$. Indeed the chord diameter of this portion is at most
+$2\ee^{-t-u}$ and angular distance on the short arc is at most
+$\pi/2$ times chord distance. Integrating this tail gives mean log
+distance at least $-t-O_\sigma(1)$. In this case
+\[
+ t v_i(\beta)\ge t-\log^+(2\sigma/\rho),
+\]
+which also covers $2\sigma>\rho$. Thus each root contributes at least
+$\log^+|\beta|-t v_i(\beta)-O_{\rho,\sigma}(1)$. Adding the leading
+coefficient proves \eqref{average}.
+
+\begin{proof}[Completion of the proof of Proposition~\ref{primal}]
+Take a subsequence of minimizing multipliers $Q=Q_m$ along which
+$m^{-1}\log\|P_mQ\|_1$ tends to its lower limit $\lambda\in[0,\log2]$.
+Pass to a further subsequence with $H(Q)/m\to h$. This is possible
+with $0\le h\le\lambda$ by \eqref{norm}, $w_m\ge1$, and the mean
+formula for $H$. Recall that $t=s\log m$ and $D_m=m/t$.
+
+Take any fixed finite union $S$ of full cyclotomic orbits. For
+$\eps>0$ choose $\sigma$ common to their arcs in \eqref{lowarc}.
+By \eqref{norm} each arc has
+$\log |Q|\le m(\lambda-a_i+\eps+o(1))$.
+Inserting this bound into \eqref{average} and using $\deg Q=O(D_m)$
+gives
+\[
+ \liminf_m b_i(Q)/D_m\ge (a_i-\lambda+h-\eps)_+ .
+\]
+The disks do not depend on $\eps$. Summing over $S$, using
+$\sum_{i\in S}b_i(Q)\le\deg Q\le d_m$ and then sending
+$\eps\downarrow0$, we find
+\[
+ \sum_{i\in S}(a_i-\lambda+h)_+\le sc.
+\]
+The divergence proved in Section~\ref{localization} rules out $h=\lambda$
+by enlarging $S$. In particular $\lambda>0$.
+
+Now take $S$ to consist of all complete orbits with $A_q>\lambda-h$.
+For each such $q$ remove the full power of $\Phi_q$ dividing $Q$:
+\[
+ Q=\left(\prod_{q:S_q\subseteq S}\Phi_q^{r_q}\right)R .
+\]
+Then $R\in\Z[Y]$ avoids the centers of $S$ and $H(R)=H(Q)$.
+By disjointness $b_i(Q)=r_q+b_i(R)$ for $i\in S_q\subseteq S$.
+On a further subsequence let
+\[
+ r_q/D_m\to z_q,\qquad \deg R/D_m\to D,\qquad b_i(R)/D_m\to u_i .
+\]
+All these quantities are bounded. Set $z_q=0$ on the omitted orbits.
+The arc bounds imply $u_i\ge(a_i-\lambda+h-z_q)_+=x_i$
+on $S$, and $x_i=0$ outside $S$. By \eqref{L},
+\[
+ \sum_{i\in S}u_i\le D,\qquad \sum_{i\in S}u_i^2\le 2Dh .
+\]
+Indeed $tD_m=m$, and the error after division by $D_m^2$ tends
+to zero uniformly since $\deg R=O(D_m)$. Constant remainders
+have all depths zero. This also works for empty $S$.
+If $h=0$ the second bound forces all the $x_i$ to vanish.
+Thus $B(\lambda)\le\sum_qp_qz_q+D\le sc$. Strict decrease of $B$
+bounds the lower limit from below by the inverse value. The construction
+of Section~\ref{upper} bounds the upper limit from above by that same
+value.
+\end{proof}
+
+\section{From the degree minimum to weights}\label{weights}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+For fixed $0<\lambda\le\log2$ we prove
+\begin{equation}\label{support}
+ B(\lambda)=\max_w\sum_i w_i(a_i-\lambda)
+\end{equation}
+under the constraints \eqref{constraints}. For any admissible weights
+and $h>0$,
+\begin{align*}
+ \sum_i w_i(a_i-\lambda)
+ &\le \sum_qp_qz_q-hW+\sum_i w_ix_i\\
+ &\le \sum_qp_qz_q+\frac1{2h}\sum_i x_i^2 .
+\end{align*}
+The last step uses $w_ix_i\le hw_i^2/2+x_i^2/(2h)$ and the quadratic
+constraint. At $h=0$ with finite cost, use $a_i-\lambda\le z_q$.
+
+To get equality, we first show that the linear term in the maximum
+in \eqref{cost} can be dropped when taking the minimum. Fix $z$ and
+write $J(h)=\sum x_i^2/(2h)$ and $L(h)=\sum x_i$. On compact subintervals
+of $0<h<\lambda$ the sums are finite, and
+\[
+ J'(h)=\frac{L(h)-J(h)}h .
+\]
+Starting where $J<L$, decrease $h$ until first equality or until
+zero. The quadratic cost does not increase. If equality is never met,
+all $x_i(0)$ must be zero, since otherwise $J$ would be unbounded.
+The zero endpoint then has no residual cost. At any point with $J\ge L$
+there is nothing to change. Thus each finite quadratic cost bounds some
+full cost from above. The minima agree, and every minimizer of the full
+problem minimizes the quadratic problem as well.
+
+\paragraph{Positive height.}
+If a minimizer has $h>0$, then $J'=0$ with $z$ fixed.
+Set $w_i=x_i/h$. We have $\sum w_i^2=2W$. Optimization in
+$z_q\ge0$ gives
+\[
+ \sum_{i\in S_q}w_i\le p_q,\qquad
+ \sum_{i\in S_q}w_i=p_q\quad\text{if }z_q>0 .
+\]
+These variations use the original domain, without the optional
+truncation on $z_q$. If $W=0$, every $z_q$ would be zero and the
+peak at $1$ would give a positive $x_i$. Hence this is an admissible
+weight, and all inequalities above are equalities.
+
+\paragraph{Zero height and ties.}
+If a minimizer has $h=0$, the cost is $F_+(\lambda)$. Put
+$k_q=|\{i\in S_q:a_i=A_q\}|$. Give each maximizing root weight
+$p_q/k_q$ when $A_q>\lambda$ and weight $1$ when $A_q=\lambda$.
+Give all other roots weight zero. This is nonzero even at
+$\lambda=\log2$ and obeys the orbit constraints. To check the quadratic
+constraint, take small $h>0$ and put
+\[
+ z_q=A_q-\lambda-(p_q/k_q-1)h\quad(A_q>\lambda),\qquad
+ z_q=0\quad(A_q\le\lambda).
+\]
+By local finiteness, $h$ can be chosen so all indicated positive
+$z_q$ stay positive, and $x_i=hw_i$ for every $i$.
+On an orbit with $A_q>\lambda$ the increment of the quadratic
+objective from $F_+(\lambda)$ is
+\[
+ -p_q(p_q/k_q-1)h+\tfrac12 k_q(p_q/k_q)^2 h
+   =h\left(p_q-\frac{p_q^2}{2k_q}\right).
+\]
+For $A_q=\lambda$ the contribution is
+$\tfrac12 k_qh=h(k_q-\tfrac12 k_q)$, since the $k_q$ weights are one.
+Thus the total increment is $h(W-\tfrac12\sum_iw_i^2)$, necessarily
+nonnegative. The weights satisfy \eqref{constraints} and attain
+$F_+(\lambda)$ in \eqref{support}.
+
+Finally, at the unique solution of $B(\lambda)=sc$, \eqref{support}
+gives $\sum w_i a_i-sc\le\lambda W$ for every feasible family with
+equality for one of them. Division by $W>0$ proves \eqref{dual}.
+The remaining assertions follow from Proposition~\ref{primal}.
+\end{proof}
+
+\section{Square slopes immediately beyond order 48}\label{squares}
+
+For $f(j)=j^2$, put
+\[
+ T=\{1,3,4,5,7,8,11,12,13,15,16,20,24\},\qquad a=A_{48}.
+\]
+We use the separation in \cite[\S6.2]{previous} together with a
+finer count of the maximizing roots. Appendix~\ref{cert} gives
+the verification. We have $0.36898<a<0.36899$, $A_q>a$ for $q\in T$,
+and $A_q<0.3689$ for $q\notin T\cup\{48\}$. Grouping the orders by
+$p_q/k_q$ gives the following counts.
+\begin{center}
+\begin{tabular}{clrr}
+\toprule
+$p_q/k_q$ & Orders $q$ & $\sum p_q$ & $\sum k_q$\\
+\midrule
+1 & $1,3,4,7,8,11,12$ & 29 & 29\\
+2 & $5,13,15,16,20,24$ & 48 & 24\\
+4 & $48$ & 16 & 4\\
+\bottomrule
+\end{tabular}
+\end{center}
+At each listed order, every nonmaximal peak, if any, lies more than
+$10^{-3}$ below its orbit maximum. The four maximizing primitive
+numerators modulo $48$ are $11,13,35,37$.
+
+\begin{proof}[Proof of Theorem~\ref{square}]
+Take $\lambda=a-\delta$ with $0\le\delta\le1/20000$.
+The table gives
+\[
+ 2c_*=\sum_{q\in T}p_q(A_q-a),\qquad F_+(\lambda)=2c_*+93\delta .
+\]
+
+For the lower bound on $B$, give the maximizing roots in $T$ weight
+$p_q/k_q$ each. Give the four maxima of order 48 weight
+$w=1+\sqrt{33}/2$ each. All other weights vanish.
+The orbit constraints hold since $w<4$, and
+\[
+ \sum_i(w_i^2-2w_i)=-29+4(w^2-2w)=0 .
+\]
+Thus \eqref{support} yields
+\begin{equation}\label{sqbound}
+ B(\lambda)\ge 2c_*+(77+4w)\delta
+              = 2c_*+(81+2\sqrt{33})\delta .
+\end{equation}
+This is sharp at $\delta=0$ by $B\le F_+$.
+
+For $\delta>0$, take in \eqref{cost}
+\[
+ h_*=\frac{2\delta}{\sqrt{33}},\qquad
+ z_q=\begin{cases}
+ A_q-\lambda-(p_q/k_q-1)h_* & q\in T,\\
+ 0 & q\notin T .
+ \end{cases}
+\]
+Since $1/3<h_*/\delta<7/20$, the $z_q$ on $T$ are positive and
+$\lambda-h_*>0.36898-27/400000>0.3689$. There are two different
+gap checks. On $T$ the largest residual before subtracting a peak
+gap is at most $2h_*$. At order 48 we have $z_{48}=0$ and the
+residual at a maximum is $\delta+h_*$. Both satisfy
+\[
+ 2h_*<\frac{2(7/20)}{20000}<10^{-3},
+ \qquad
+ \delta+h_*<\frac{27}{400000}<10^{-3}.
+\]
+Hence only the maxima in the table contribute to the residuals.
+There $x_i=h_* w_i$, since $\delta+h_*=h_*w$. In particular
+\begin{align*}
+ \sum_q p_q z_q&=2c_*+77\delta-48h_*,\\
+ \sum_i x_i&=81h_*+4\delta,\\
+ \frac{\sum_i x_i^2}{2h_*}
+ &=\frac{125h_*^2+4(\delta+h_*)^2}{2h_*}=81h_*+4\delta .
+\end{align*}
+The last equality uses $33h_*^2=4\delta^2$. Substitution gives
+equality in \eqref{sqbound}. Inverting $B(\lambda)=2c$ proves
+the first formula in \eqref{slope}. At the same budget the value
+of $\delta$ for the cyclotomic bound is $2(c-c_*)/93$, still in
+the checked interval since $81+2\sqrt{33}<93$. This proves the
+second formula and strict separation.
+\end{proof}
+
+The construction alone already improves the old upper bound. To see
+this at a fixed $c>c_*$ in the stated interval, take a target slightly
+above the first value in \eqref{slope} and still below the second.
+The displayed construction then leaves strict degree slack in
+Section~\ref{upper}. The concentration lemma is needed to identify
+the exact rate.
+
+\section{Scope and checks}
+
+The formulas concern the exponential rate at fixed finite scaled
+budget. They do not determine each finite integer minimum or give an
+effective convergence rate. The analytic arguments are written proofs.
+The square-slope data use rational certificates, with the mathematical
+estimates connecting the certificates to the peaks in
+Appendix~\ref{cert}. The general theorems have no formal verification.
+
+\paragraph{Remark on motivation.}
+The idea of accounting for simultaneous local constraints was prompted
+by work of OpenAI on arithmetic tensor geometry and adelic comparison
+\cite{tensor,adelic}. For the roots of unity used here, an alternative
+approach to the fixed-degree estimate would combine the
+bounded-degree height inequality announced in \cite[Theorem~A]{vojta}
+on the projective line with a discriminant bound. No assertion from
+these preprints is required for any result above.
+
+\paragraph{AI assistance.}
+OpenAI Codex developed and wrote the argument and prepared the
+verification program. Separate AI sessions reviewed the concentration
+estimate, the full curve and the weight formulation. A further
+independent AI review checked the proof and the finite computation.
+The draft awaits external review by a human specialist.
+
+\appendix
+\section{Verification of the square-slope data}\label{cert}
+
+The program \texttt{verify\_order48\_right.py} reuses the interval
+routines and witnesses from \cite[\S6.2]{previous}. We give details so
+that the extent of the finite verification is explicit. In this
+appendix write $a'$ for a numerator coprime to $q$.
+
+\paragraph{Orders at least 176.}
+For $G_q(ka')=q^{-1}\sum_{j<q}e(ka'j^2/q)$, expanding the squared
+modulus and grouping the two indices by their difference $u$ leaves
+an inner sum zero unless $q\mid 2ku$. Thus
+$|G_q(ka')|^2\le\gcd(2k,q)/q\le2k/q$. Applying \eqref{fourier}
+with $r=3/4$ gives
+\[
+ A_q\le\frac12\log(4/3)+\sqrt{\frac2q}
+ \left(\frac34+\frac9{16\sqrt2}+\frac{27}{64\sqrt3}+\frac{81}{128}\right).
+\]
+The last summand bounds $\sum_{k\ge4}(3/4)^k/\sqrt k$.
+For $q\ge176$ the bounds $\frac12\log(4/3)<0.144$,
+$\sqrt{2/q}<0.107$, $\sqrt2>1.41$, $\sqrt3>1.73$ give $A_q<0.3689$.
+
+\paragraph{Finite reduction.}
+Let $M_{a'}$ be the multiset of $a'j^2\bmod q$ over one period.
+Multiplying $a'$ by a unit square permutes the indices, and a change
+of sign can be absorbed by conjugating the free phase. There are
+368 signed-square classes over $1\le q<176$, including a single
+class for $q=1$. For $q\notin T\cup\{48\}$ the verifier bounds
+every representative's peak strictly below $0.3689$.
+At each of the fourteen remaining orders it checks a phase witness
+above a rational lower threshold $l_q$ and uses a rational upper
+threshold $u_q$. We have $(l_{48},u_{48})=(0.36898,0.36899)$ and
+$l_q>u_{48}$ on $T$.
+
+For each representative the program tests whether $r\mapsto v\pm r$
+carries its residue multiset to the witness multiset for some
+$v\bmod q$. Translation changes the free phase, so a match proves
+equality of the two maxima. For matches it verifies the upper
+threshold $u_q$. For every other representative it checks the
+strict upper bound $l_q-10^{-3}$. This proves the peak gap and counts
+all the maximizers, even when they occupy several signed-square
+classes. For example $r\mapsto12-r$ identifies the multisets for
+$5$ and $7$ modulo 24. At order 48 the witness uses $a'=11$ and
+phase $894/1536$.
+
+\paragraph{Interval bounds.}
+For a phase $x=e(v)$ the period modulus is the product of
+$2\sin(\pi\|v+r/q\|)$ over $M_{a'}$. Each chord varies by at most
+$\pi/N$ from the center of a cell of width $1/N$.
+The program multiplies upper chord bounds capped at $2$, bisecting
+until each cell bound is strictly below a lower bound for the
+exponential of $q$ times the target level. The two closed halves cover
+their parent. Lower witnesses compare a lower product with an upper
+exponential at a single phase. Failure to separate within the depth
+limit raises an error.
+
+For clarity, the integer scale is $10^{12}$. Machin's identity
+$\pi=16\arctan(1/5)-4\arctan(1/239)$ and alternating sums bound
+$\pi$ between two consecutive scaled integers. Taking the lower one
+and rounding down the reduced argument costs at most $1.5$ units.
+On $[0,\pi/2]$ the sine series through degree 17 has error at most
+$(8/5)^{19}/19!<10^{-12}$. In the recurrence for its terms the
+multiplier is at most $(8/5)^2/6<1/2$. Rounding down at each of the
+eight steps costs less than two units per term including propagation.
+The Lipschitz constant one for sine and the factor two for a chord
+therefore allow 40 units of total error. For the exponential at a
+positive argument $z$, the sum through degree 128 is a lower bound.
+Twice the next term bounds the tail because $z/130<1/2$ for every
+checked argument.
+
+The final checks use rational pairs for $u+v\sqrt{33}$. With
+$\delta$ normalized to one, the program checks the two residual
+costs, equality of the primal and dual coefficients and strict
+improvement over $93$. The two peak-gap checks use the actual upper
+limit $\delta=1/20000$. Decimal output is for orientation only.
+The \href{https://github.com/spacexun2/bb6-research/tree/codex/010-finite-budget-curve-review/cards/010-finite-budget-curve}{code and reproduction instructions}
+give the command and the required companion files.
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{0pt}
+
+\bibitem{gt}
+B.~Green and T.~Tao,
+\emph{The quantitative behaviour of polynomial orbits on nilmanifolds},
+Ann. of Math. (2) 175 (2012), 465--540.
+\href{https://arxiv.org/pdf/0709.3562v6\#page=20}{arXiv:0709.3562v6, Lemma~4.4}.
+
+\bibitem{ht}
+L.~Hajdu and R.~Tijdeman,
+\href{https://math.unideb.hu/sites/default/files/inline-files/disctom8.pdf}{\emph{Algebraic aspects of discrete tomography}},
+J. Reine Angew. Math. 534 (2001), 119--128, Theorem~1.
+
+\bibitem{tensor}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{\emph{Arithmetic tensor geometry}},
+preprint dated 9 December 2026, revision \texttt{0a7d702}, Theorem~1.1.
+
+\bibitem{adelic}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}},
+preprint dated 9 December 2026, revision \texttt{0a7d702}, Theorem~A.1.
+
+\bibitem{vojta}
+OpenAI,
+\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
+preprint dated 11 December 2026, revision \texttt{0a7d702}, Theorem~A.
+
+\bibitem{linear}
+X.~Qiu,
+\href{https://projectdiderot.com/papers/a651145f-4e35-46a0-969a-a7a68e3638bc}{\emph{Minimum-mass switching components at minimum width}},
+Diderot preprint OA:a651145f (2026).
+
+\bibitem{previous}
+X.~Qiu,
+\href{https://projectdiderot.com/papers/71e3deee-12cc-4f89-9de8-c00f56fe4080}{\emph{Conjugate constraints on minimum-mass switching components}},
+Diderot preprint OA:71e3deee (2026).
+\href{https://github.com/spacexun2/bb6-research/tree/17676cd5b194d8896a5cc228914760184c640752/cards/006-polynomial-slopes}{Source and certificates at revision \texttt{17676cd}}.
+
+\bibitem{wald}
+M.~Waldschmidt,
+\href{https://webusers.imj-prg.fr/~michel.waldschmidt/articles/pdf/ProcConfPNG2013.pdf\#page=8}{\emph{Diophantine approximation with applications to dynamical systems}},
+ICPAM--LAE 2013, updated 25 January 2014, Theorem~5.2, p.~8.
+\end{thebibliography}
+\end{document}
