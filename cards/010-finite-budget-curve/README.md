@@ -2,7 +2,7 @@
 
 **Xiang Qiu · 13 December 2026**
 
-[English PDF](note.pdf) · [LaTeX source](note.tex) · [Exact square-slope checks](verify_order48_right.py) · [Earlier paper and companion scripts](../006-polynomial-slopes/)
+**[Diderot preprint (OA:2f61d30d)](https://projectdiderot.com/papers/2f61d30d-7ffe-4e3b-be64-f81a2a617d10)** · [English PDF](note.pdf) · [LaTeX source](note.tex) · [Exact square-slope checks](verify_order48_right.py) · [Earlier paper and companion scripts](../006-polynomial-slopes/)
 
 For each fixed polynomial in the setting of the earlier paper, this paper gives the limiting exponential rate at every finite scaled vertical budget. Theorem 1 expresses the rate as a maximum over weights on roots of unity. Each cyclotomic orbit has a weight cap, and a quadratic constraint couples all the orbits.
 
@@ -47,4 +47,18 @@ In this directory, with pdfLaTeX, Latin Modern, AMS-LaTeX, booktabs, geometry an
 ```sh
 pdflatex -halt-on-error note.tex
 pdflatex -halt-on-error note.tex
+```
+
+## Citation
+
+Cite the [Diderot preprint OA:2f61d30d](https://projectdiderot.com/papers/2f61d30d-7ffe-4e3b-be64-f81a2a617d10). The manuscript and reproduction files for this version are available at [GitHub commit `ce211af`](https://github.com/spacexun2/bb6-research/tree/ce211affafc19a4c96731442e22052890e79ef63/cards/010-finite-budget-curve).
+
+```bibtex
+@misc{qiu2026finitebudget,
+  author = {Qiu, Xiang},
+  title = {The finite-budget curve for minimum-mass switching components with polynomial slopes},
+  year = {2026},
+  howpublished = {Diderot preprint {OA:2f61d30d}},
+  url = {https://projectdiderot.com/papers/2f61d30d-7ffe-4e3b-be64-f81a2a617d10}
+}
 ```
