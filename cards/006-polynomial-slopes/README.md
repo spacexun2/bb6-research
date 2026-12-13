@@ -12,6 +12,8 @@ Let \(m\) be the number of directions, \(d_m\) the extra vertical span, and \(c=
 
 The proof uses a resultant bound adapted from the proof of Theorem 7 in Niedbala Giraudin's preprint. Among the orders that contribute, at least half of the primitive roots attain the peak for their order. Order 48 first violates this condition as the budget increases. Its peak is attained by four of sixteen primitive roots, and its contribution is zero at \(c_*\). Whether the formula remains exact beyond \(c_*\) is open here. [Preprint, Section 3.1](https://arxiv.org/html/2610.00386v3#S3.SS1)
 
+**Update.** [Note 010](../010-finite-budget-curve/) answers this question by showing that the cyclotomic formula gives a strict upper bound just beyond \(c_*\) and becomes exact again when the rate reaches \(A_9\).
+
 ## Reproduce
 
 Run from this directory with Python 3.9 or later. The scripts use only the standard library. Assertions must be enabled.

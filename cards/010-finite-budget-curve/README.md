@@ -1,10 +1,10 @@
 # The finite-budget curve for minimum-mass switching components with polynomial slopes
 
-**Review draft awaiting independent external review.** This revision is being prepared on the review branch. It has not been merged into `main` or uploaded to Diderot. Use the paper and verifier from the same revision.
+**Xiang Qiu · 13 December 2026**
 
-[Read the preprint](note.pdf) · [LaTeX source](note.tex) · [Exact square-slope checks](verify_order48_right.py) · [Earlier paper and companion scripts](../006-polynomial-slopes/)
+[English PDF](note.pdf) · [LaTeX source](note.tex) · [Exact square-slope checks](verify_order48_right.py) · [Earlier paper and companion scripts](../006-polynomial-slopes/)
 
-For each fixed polynomial in the setting of the earlier paper, the draft gives the limiting exponential rate at every finite scaled vertical budget. Theorem 1 expresses the rate as a maximum over weights on roots of unity. Each cyclotomic orbit has a weight cap, and a quadratic constraint couples all the orbits.
+For each fixed polynomial in the setting of the earlier paper, this paper gives the limiting exponential rate at every finite scaled vertical budget. Theorem 1 expresses the rate as a maximum over weights on roots of unity. Each cyclotomic orbit has a weight cap, and a quadratic constraint couples all the orbits.
 
 Section 5 shows that the constant 2 in the concentration estimate is sharp, even for powers of quadratics. Section 7 gives a necessary and sufficient condition for the cyclotomic upper bound to be attained. In particular, orbits exactly at the target level can change the answer.
 

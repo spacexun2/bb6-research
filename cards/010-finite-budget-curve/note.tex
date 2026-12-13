@@ -31,9 +31,6 @@
 
 \begin{document}
 \maketitle
-\vspace{-1.35em}
-{\centering\small\itshape Pre-release candidate draft awaiting external review\par}
-\vspace{-0.6em}
 
 \begin{abstract}
 How small can the difference between two integer images be if they have
@@ -993,48 +990,20 @@ estimates connecting the certificates to the peaks in
 Appendix~\ref{cert}. The general theorems have no formal verification.
 
 \paragraph{Remark on motivation.}
-Work of OpenAI on arithmetic tensor geometry and adelic comparison
-\cite{tensor,adelic} prompted the simultaneous treatment of local
-constraints. None of the results here relies on those preprints or
-on the height inequality announced in \cite[Theorem~A]{vojta}.
-
-For clarity, a possible alternative using that inequality for roots
-of unity would require keeping the diagonal term in \eqref{disc}.
-For an irreducible $P$ of fixed degree $n$ with root $\beta$, put
-$F=\Q(\beta)$. Before replacing the diagonal by $n$, use
-$\sum_{\gamma,i}v_i(\gamma)^2\le\sum_i b_i(P)$ to obtain
-\[
- t\sum_i b_i(P)^2\le 2(n-1)H(P)+n(n-1)\log2
- -\log|\disc P|+t\sum_i b_i(P).
-\]
-On the projective line over $\Q$ take the reduced divisor of the
-complete orbits of the centers. For degree $n$ the proposed height
-inequality, after multiplication by $n$, would give
-\[
- t\sum_i b_i(P)\le(2+\eps)H(P)+\log|\disc F|+O_{S,n,\eps}(1).
-\]
-Indeed the full finite-place count dominates the truncated one,
-and the product formula leaves the archimedean proximities, which
-bound the left side up to a fixed additive constant. The exceptional
-set on the line is finite. The comparison $|\disc F|\le|\disc P|$
-then cancels the discriminant terms in the required direction.
-For $P=\sum_{j=0}^n a_jY^j$ the lattice spanned by $1$ and
-$a_n\beta^j+\cdots+a_{n-j+1}\beta$ for $1\le j<n$ consists of
-algebraic integers, as is seen using $P(\beta)=0$ at the finite
-places with $|\beta|_v>1$. Its discriminant is $\disc P$ by the
-triangular change of basis. For $H(P)/t\le n/2$ one could then let
-$t\to\infty$ followed by $\eps\downarrow0$, and for larger ratios
-\eqref{L} is immediate. The fixed-degree proof in
-Section~\ref{concentration} instead uses only the classical Subspace
-Theorem for its Diophantine input.
+Work of OpenAI \cite{tensor,adelic} prompted the simultaneous treatment
+of local constraints. None of the results here relies on those preprints,
+and the fixed-degree argument in Section~\ref{concentration} uses only
+the classical Subspace Theorem.
 
 \paragraph{AI assistance.}
-In an external review of an earlier draft, OpenAI's ChatGPT proposed
-the equality criterion of Corollary~\ref{equality}, the sharpness
-example of Proposition~\ref{sharp}, and the four-piece continuation
-of Theorem~\ref{square}. OpenAI Codex developed the proofs, wrote
-the manuscript, and implemented the finite checks. Independent AI
-systems reviewed the arguments and code, and the paper has not
+Xiang Qiu directed the work and takes responsibility for the claims
+and citations. In an external review of an earlier draft, OpenAI's
+ChatGPT proposed the equality criterion of Corollary~\ref{equality},
+the sharpness example of Proposition~\ref{sharp}, and the four-piece
+continuation of Theorem~\ref{square}. OpenAI Codex developed the proofs,
+wrote the manuscript, and implemented the finite checks. Separate AI
+sessions, including Google's Gemini and Anthropic's Claude Code,
+reviewed the arguments and reran the verifier. The paper has not
 undergone human peer review.
 
 \appendix
@@ -1178,11 +1147,6 @@ preprint dated 9 December 2026, revision \texttt{0a7d702}, Theorem~1.1.
 OpenAI,
 \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{\emph{Adelic comparison for tensors and Hodge filtrations}},
 preprint dated 9 December 2026, revision \texttt{0a7d702}, Theorem~A.1.
-
-\bibitem{vojta}
-OpenAI,
-\href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026/paper.pdf}{\emph{Vojta's conjecture and strong Bombieri--Lang}},
-preprint dated 11 December 2026, revision \texttt{0a7d702}, Theorem~A.
 
 \bibitem{linear}
 X.~Qiu,
